@@ -1,0 +1,57 @@
+---
+name: ui-research
+description: Research tham khảo UI (component từ component.gallery, màn hình và luồng từ Mobbin) rồi ghi vào kho references/ của dự án theo quy ước chung. Dùng khi người dùng bảo "research <component/flow>", "kéo button/text field", "tìm flow login/onboarding", "thêm tham khảo", "crawl component.gallery", "lấy màn hình Mobbin".
+---
+
+# ui-research
+
+Skill này chỉ nói **cách làm**. Quy ước và quy trình nằm trong dự án, không chép lại ở đây.
+
+## Trước khi bắt đầu
+
+1. Dự án chưa có `references/conventions.js` hoặc `tools/refs.py`: dừng, dùng skill `ui-references-setup` (`sync`) trước.
+2. Đọc `references/README.md`, nhất là mục **Quy ước** và **Quy trình research**. Đọc `references/conventions.js` để biết giá trị hợp lệ.
+3. Làm đúng các bước trong "Quy trình research", theo thứ tự. Không tự chế bước khác.
+
+## Lấy dữ liệu theo nguồn
+
+**component.gallery** (`components/`):
+
+```bash
+python3 tools/refs.py crawl <slug> [<slug>…]
+```
+
+Mọi component **bắt buộc** có report theo khuôn chung (bước "Viết report" trong README), không có ngoại lệ. `check` báo FAIL nếu thiếu, nên crawl xong là viết report ngay:
+
+- Mở `url` của 5 đến 8 design system lớn trong chủ đề (Material, Carbon, Atlassian, Polaris, GOV.UK, Fluent…), đọc phần usage, states, anatomy.
+- Mỗi ý phải trích nguồn bằng số `refs`. Không có nguồn thì không viết.
+- Viết đúng khuôn hiển thị trong README (mục Report): mọi ý có `name` (tiêu đề ngắn) và `text` (chi tiết, `**từ khoá**` để in đậm); chỉ gắn `tone` cho ý nổi bật, thiếu thông tin thì `tone: "gap"`.
+
+```bash
+python3 tools/refs.py report components/<slug> <report.json>
+```
+
+**Mobbin** (`patterns/`), qua MCP plugin Mobbin:
+
+- Màn hình: `search_screens`. Luồng: `search_flows`. Luôn chỉ rõ platform (`ios`, `android`, `web`).
+- Mỗi kết quả thành 1 item theo khuôn trong README:
+  - `source`: `mobbin`; `type`: `screen` hoặc `flow`; `platform`: platform đã tìm.
+  - `owner`: tên app; `name`: tên màn hoặc tên luồng.
+  - `url`: link sạch `https://mobbin.com/screens/<id>` hoặc `https://mobbin.com/flows/<id>`.
+  - `images`: các `image_url` gốc. Flow: lấy **đủ mọi màn**, xếp theo `position` của Mobbin, vì trang chi tiết đánh số màn theo đúng thứ tự này. `add` tự tải về `img/` vì link hết hạn sau 30 ngày.
+  - `tags`: thành phần thấy trên màn (email, password, SSO…); `fetched`: ngày hôm nay `YYYY-MM-DD`.
+- Ghi danh sách item vào 1 file JSON tạm trong `$TMPDIR`, rồi:
+
+```bash
+python3 tools/refs.py add patterns/<slug> <file.json> [Title]
+```
+
+Kéo flow hoặc màn hình về xong thì **bắt buộc** chạy skill `ui-flow-review` cho chủ đề đó: `check` báo FAIL khi `patterns/` chưa có report đánh giá, và report cần viết lại mỗi khi chủ đề có thêm mục.
+
+**Nguồn khác:** chuyển về đúng khuôn như trên rồi `add`. Nguồn mới cần tải ảnh thì đề xuất thêm vào `download_sources` qua skill `ui-references-setup`, không tự sửa.
+
+## Kết thúc
+
+- `python3 tools/refs.py check` phải ra `ok` cho mọi chủ đề.
+- Báo người dùng: chủ đề nào, thêm bao nhiêu mục, có report chưa, link `references/index.html#<kind>/<slug>/1`. Flow thì kèm link trang chi tiết `#<kind>/<slug>/view/<số thứ tự mục>` và số màn.
+- Bị chặn mạng: báo host cần thêm vào Allowed egress hosts, không tìm đường vòng.

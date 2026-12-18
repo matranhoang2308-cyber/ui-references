@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UI references</title>
+<style>
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { font: 14px/1.5 system-ui, sans-serif; margin: 0; background: #f4f4f5; color: #18181b; display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
+  nav { background: #fff; border-right: 1px solid #e4e4e7; padding: 20px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  nav h1 { font-size: 16px; margin: 0 8px 12px; }
+  nav input { width: 100%; margin-bottom: 12px; }
+  nav h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #a1a1aa; margin: 16px 8px 4px; }
+  nav a { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: inherit; }
+  nav a:hover { background: #f4f4f5; }
+  nav a[aria-current="page"] { background: #18181b; color: #fff; }
+  nav a span { color: #a1a1aa; }
+  main { padding: 24px 32px; min-width: 0; }
+  main h2 { margin: 0 0 4px; font-size: 22px; }
+  .sub { color: #71717a; margin: 0 0 16px; }
+  .filters { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px; }
+  .filters input { max-width: 320px; }
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+  .chips button { font: inherit; font-size: 13px; padding: 4px 10px; border-radius: 999px; border: 1px solid #e4e4e7; background: #fff; color: inherit; cursor: pointer; }
+  .chips button span { color: #a1a1aa; margin-left: 4px; }
+  .chips button[aria-pressed="true"] { background: #18181b; border-color: #18181b; color: #fff; }
+  .chips button[aria-pressed="true"] span { color: #a1a1aa; }
+  .chips button:disabled { opacity: .4; cursor: default; }
+  input, select { font: inherit; padding: 6px 10px; border: 1px solid #d4d4d8; border-radius: 8px; background: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  figure { margin: 0; background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px #0001; }
+  .shots { display: flex; gap: 6px; }
+  .shots img, .noimg { display: block; flex: 1; min-width: 0; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #e4e4e7; background: #fafafa; }
+  .shots.phone { overflow-x: auto; scroll-snap-type: x mandatory; }
+  /* phone screens: at most 3 visible, the rest scroll sideways; 1-2 screens grow to fill */
+  .shots.phone img { aspect-ratio: 9/19; flex: 1 0 calc((100% - 12px) / 3); scroll-snap-align: start; }
+  .noimg { display: grid; place-items: center; color: #a1a1aa; }
+  figcaption { margin-top: 10px; display: flex; justify-content: space-between; gap: 8px; }
+  figcaption span { color: #71717a; text-align: right; }
+  .meta { margin-top: 2px; font-size: 12px; color: #a1a1aa; }
+  figure a { color: inherit; }
+  .pager { display: flex; gap: 4px; justify-content: center; margin: 28px 0 8px; flex-wrap: wrap; }
+  .pager a { min-width: 34px; padding: 6px 10px; text-align: center; border-radius: 8px; background: #fff; border: 1px solid #e4e4e7; text-decoration: none; color: inherit; }
+  .pager a[aria-current="page"] { background: #18181b; color: #fff; border-color: #18181b; }
+  .pager a[aria-disabled="true"] { opacity: .4; pointer-events: none; }
+  .empty { color: #71717a; padding: 40px 0; text-align: center; }
+  .report { background: #fff; border-radius: 14px; padding: 4px 24px 4px; margin-bottom: 20px; box-shadow: 0 1px 3px #0001; }
+  .report summary { cursor: pointer; font-weight: 600; font-size: 17px; padding: 14px 0; }
+  .report .sum { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 4px 0 8px; }
+  .report .sum div { background: #f4f4f5; border-radius: 8px; padding: 10px 14px; font-size: 12px; color: #71717a; }
+  .report .sum b { display: block; font-size: 22px; font-weight: 600; color: #18181b; }
+  .report h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #d4d4d8; }
+  .report h3 i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: #f4f4f5; display: grid; place-items: center; font-size: 13px; }
+  .report table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  .report th, .report td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e4e4e7; }
+  .report th { font-size: 12px; font-weight: 500; color: #71717a; }
+  .report th small { display: block; font-weight: 400; }
+  .report td.row { width: 18%; font-weight: 600; font-size: 13px; }
+  .report td.cite { width: 64px; }
+  .report .none { color: #a1a1aa; }
+  .it { padding: 10px 0; border-top: 1px solid #f4f4f5; }
+  .it:first-of-type, td > .it { border-top: 0; padding: 0; }
+  .it .h { margin: 0; font-weight: 600; font-size: 14px; display: flex; gap: 6px; }
+  .it .h::before { content: attr(data-icon); width: 16px; flex: none; text-align: center; }
+  .it .d { margin: 2px 0 0 22px; font-size: 13px; color: #71717a; line-height: 1.5; }
+  .it .d b { color: #18181b; font-weight: 600; }
+  .it .ev { margin-left: 22px; }
+  td > .it .h { font-size: 13px; }
+  .t-do { color: #16a34a; } .t-dont { color: #dc2626; } .t-gap .h { color: #a1a1aa; }
+  .it.t-do .h, .it.t-dont .h { color: #18181b; } .it.t-do .h::before { color: #16a34a; } .it.t-dont .h::before { color: #dc2626; }
+  .dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 14px; }
+  .dodont > div { border-left: 3px solid; padding-left: 14px; }
+  .dodont h4 { margin: 0 0 6px; font-size: 12px; }
+  .do-box { border-color: #86efac; } .dont-box { border-color: #fca5a5; }
+  .ev { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .goal { background: #f4f4f5; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
+  .goal small { display: block; font-size: 12px; color: #71717a; }
+  .goal .it .h { font-size: 15px; } .goal .it .h::before, .stages .it .h::before { display: none; } .goal .it .d, .goal .it .ev, .stages .it .d, .stages .it .ev { margin-left: 0; }
+  .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 22px; counter-reset: st; }
+  .stages > div { position: relative; counter-increment: st; }
+  .stages > div::before { content: counter(st, decimal-leading-zero); font-size: 12px; color: #a1a1aa; }
+  .stages > div + div::after { content: "›"; position: absolute; left: -16px; top: 14px; color: #a1a1aa; font-size: 18px; }
+  .stages .it { border: 0; padding: 0; }
+  .chip { display: inline-block; font-size: 12px; padding: 1px 8px; margin: 0 4px 4px 0; border: 1px solid #d4d4d8; border-radius: 6px; font-weight: 400; }
+  .shot img { display: block; height: 64px; aspect-ratio: 9/19; object-fit: cover; object-position: top; border-radius: 4px; border: 1px solid #e4e4e7; }
+  .shot:hover img { outline: 2px solid #2563eb; }
+  .cite a { text-decoration: none; color: #2563eb; margin-left: 2px; font-size: 12px; }
+  .report ol.src { columns: 2; column-gap: 32px; margin: 0; padding-left: 22px; }
+  .report .note { color: #a1a1aa; font-size: 12px; margin: 16px 0 14px; }
+  /* viewer: full-screen dark overlay, image centered, controls pinned to screen edges */
+  #viewer { border: 0; padding: 0; margin: 0; width: 100vw; height: 100vh; max-width: none; max-height: none; background: transparent; }
+  #viewer::backdrop { background: #000d; }
+  .v-box { position: fixed; inset: 0; display: grid; place-items: center; }
+  #v-img { display: block; max-width: calc(100vw - 240px); max-height: calc(100vh - 160px); object-fit: contain; border-radius: 8px; background: #fff; }
+  #viewer button { position: fixed; display: grid; place-items: center; width: 64px; height: 64px; font: inherit; font-size: 28px; color: #fff; background: #18181b; border: 1px solid #ffffff55; border-radius: 6px; cursor: pointer; }
+  #viewer button:hover:not(:disabled) { background: #3f3f46; }
+  #viewer button:disabled { opacity: .3; cursor: default; }
+  #v-close { top: 32px; right: 32px; }
+  #v-prev, #v-next { top: 50%; transform: translateY(-50%); }
+  #v-prev { left: 32px; }
+  #v-next { right: 32px; }
+  .v-bar { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); display: flex; gap: 16px; align-items: center; white-space: nowrap; padding: 10px 24px; color: #fff; background: #18181b; border: 1px solid #ffffff55; border-radius: 6px; }
+  #v-count { color: #a1a1aa; }
+  #v-link { color: #93c5fd; text-decoration: none; }
+  .back { display: inline-block; margin-bottom: 12px; color: #71717a; text-decoration: none; }
+  .steps { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 20px; }
+  .steps.web { grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); }
+  .steps img { display: block; width: 100%; aspect-ratio: 9/19; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #e4e4e7; background: #fafafa; }
+  .steps.web img { aspect-ratio: 16/10; }
+  .steps figcaption { justify-content: center; color: #71717a; }
+</style>
+</head>
+<body>
+<nav aria-label="Chủ đề">
+  <h1>UI references</h1>
+  <input id="find" type="search" placeholder="Tìm chủ đề…" aria-label="Tìm chủ đề">
+  <div id="menu"></div>
+</nav>
+<main>
+  <a class="back" id="back" hidden></a>
+  <h2 id="title"></h2>
+  <p class="sub" id="sub"></p>
+  <details class="report" id="report" hidden></details>
+  <div class="filters">
+    <div class="chips" id="f-names" role="group" aria-label="Tên"></div>
+    <input id="f-q" type="search" placeholder="Tìm theo tên, tag…" aria-label="Tìm trong chủ đề">
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="pager" id="pager"></div>
+  <div class="steps" id="steps" hidden></div>
+</main>
+<dialog id="viewer" aria-label="Xem ảnh"><div class="v-box">
+  <img id="v-img" alt="">
+  <button type="button" id="v-close" aria-label="Đóng">✕</button>
+  <button type="button" id="v-prev" aria-label="Ảnh trước">‹</button>
+  <button type="button" id="v-next" aria-label="Ảnh sau">›</button>
+  <div class="v-bar"><strong id="v-title"></strong><span id="v-count"></span><a id="v-link" target="_blank" rel="noopener">Xem bản gốc →</a></div>
+</div></dialog>
+
+<script src="conventions.js"></script>
+<script src="manifest.js"></script>
+<script>
+// Routes: #<kind>/<slug>/<page> (list), #<kind>/<slug>/view/<item index> (every screen of one flow). Each topic's data.js is loaded only when opened (works from file://).
+// All rules come from conventions.js (shared with tools/refs.py). Nothing rule-like is hard-coded below.
+const PER_PAGE = CONVENTIONS.per_page;
+const KINDS = CONVENTIONS.kinds;
+const MERGE_IGNORE = new Set(CONVENTIONS.name_merge_ignore);
+const cache = {};
+let current = null;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function REF_LOAD(topic) { cache[topic.kind + "/" + topic.slug] = topic; }
+
+function load(key) {
+  if (cache[key]) return Promise.resolve(cache[key]);
+  return new Promise((ok, fail) => {
+    const s = document.createElement("script");
+    s.src = key + "/data.js";
+    s.onload = () => ok(cache[key]);
+    s.onerror = () => fail(new Error("Không đọc được " + s.src));
+    document.head.appendChild(s);
+  });
+}
+
+function drawMenu() {
+  const q = $("find").value.trim().toLowerCase();
+  $("menu").innerHTML = Object.entries(KINDS).map(([kind, label]) => {
+    const rows = MANIFEST.filter(t => t.kind === kind && t.title.toLowerCase().includes(q));
+    return rows.length ? `<h2>${label}</h2>` + rows.map(t =>
+      `<a href="#${t.kind}/${t.slug}"${current === t.kind + "/" + t.slug ? ' aria-current="page"' : ""}>${esc(t.title)}<span>${t.count}</span></a>`).join("") : "";
+  }).join("") || `<p class="empty">Không có chủ đề</p>`;
+}
+
+function imgSrc(topic, src) {
+  return /^https?:/.test(src) ? src : `${topic.kind}/${topic.slug}/${src}`;
+}
+
+// ponytail: detail link uses the item's index; stable because refs.py merges in place and only appends.
+const viewHash = (topic, d) => `#${topic.kind}/${topic.slug}/view/${topic.items.indexOf(d)}`;
+
+function card(topic, d) {
+  const multi = d.images.length > 1;  // flows: card opens the detail view, which links to the source
+  const shots = d.images.length
+    ? `<div class="shots${d.platform === "web" ? "" : " phone"}">${d.images.map(src =>
+        `<img src="${esc(imgSrc(topic, src))}" alt="${esc(d.name)} – ${esc(d.owner)}" loading="lazy">`).join("")}</div>`
+    : `<div class="noimg">Không có ảnh</div>`;
+  const href = multi ? `href="${viewHash(topic, d)}"` :
+    `href="${esc(d.url)}" target="_blank" rel="noopener"${d.images.length ? ` data-i="${viewable.indexOf(d)}"` : ""}`;
+  return `<figure><a ${href}>${shots}</a>
+    <figcaption><strong>${esc(d.owner)}</strong><span>${esc(d.name)}</span></figcaption>
+    <div class="meta">${esc(d.type)} · ${esc(d.source)} · ${esc(d.platform)}${multi ? ` · ${d.images.length} màn` : ""}</div></figure>`;
+}
+
+// Report: format per kind from conventions' reports[kind] (title, note, parts + layout).
+// Hierarchy: tone counts on top, numbered parts, then items = bold name (icon by tone) + grey text (**x** = bold) + evidence.
+// Colour only on icons: tones from conventions' report_tones; "gap" = not in the data, grey.
+// Evidence: refs [n] into sources, and shots "item:screen" shown as thumbnails that open the viewer on that screen.
+// layout "dodont": entries without do/dont first (full width), then a "do" and a "dont" column (titles from the part).
+// layout "table": name | text (+ shots) | refs. "naming" also gets the real name spread of this topic.
+// layout "matrix": one row per step, one column per item (app) used in any row, "–" = no such step.
+// layout "journey": first entry = the user's goal (box), the rest = stages in a numbered row.
+// layout "groups": one row per group of apps sharing an approach (items = app indices), one column per aspect.
+function drawReport(topic) {
+  const r = topic.report, cfg = CONVENTIONS.reports[topic.kind], tones = CONVENTIONS.report_tones;
+  $("report").hidden = !(r && cfg);
+  if (!r || !cfg) return;
+  const cite = e => (e.refs || []).map(n => `<a href="${esc(r.sources[n - 1].url)}" target="_blank" rel="noopener">[${n}]</a>`).join("");
+  const shots = e => e.shots && e.shots.length ? `<span class="ev">${e.shots.map(s => {
+    const [i, n] = s.split(":").map(Number), d = topic.items[i];
+    return `<a class="shot" href="${esc(d.url)}" data-shot="${s}" title="${esc(d.owner)} · ${esc(d.name)}, màn ${n}">` +
+      `<img src="${esc(imgSrc(topic, d.images[n - 1]))}" alt="${esc(d.owner)}, màn ${n}" loading="lazy"></a>`;
+  }).join("")}</span>` : "";
+  const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
+  const item = (e, withCite = true) => `<div class="it${e.tone ? " t-" + e.tone : ""}"><p class="h" data-icon="${tones[e.tone] || ""}">${esc(e.name)}</p>` +
+    `<p class="d">${md(e.text)}${withCite ? `<span class="cite">${cite(e)}</span>` : ""}</p>${shots(e)}</div>`;
+  const spread = {};
+  for (const d of topic.items) {
+    const g = spread[nameKey(d.name)] ||= { n: 0, spell: {} };
+    g.n++;
+    g.spell[d.name] = (g.spell[d.name] || 0) + 1;
+  }
+  const names = Object.values(spread).sort((a, b) => b.n - a.n)
+    .map(g => `${esc(Object.entries(g.spell).sort((a, b) => b[1] - a[1])[0][0])} (${g.n})`).join(" · ");
+  const dodont = (list, part) => {
+    const box = tone => {
+      const rows = list.filter(e => e.tone === tone);
+      return rows.length ? `<div class="${tone}-box"><h4 class="t-${tone}">${esc(part[tone])}</h4>${rows.map(e => item(e)).join("")}</div>` : "";
+    };
+    return list.filter(e => !["do", "dont"].includes(e.tone)).map(e => item(e)).join("") +
+      `<div class="dodont">${box("do")}${box("dont")}</div>`;
+  };
+  const table = (list, part, k) => `<table><thead><tr><th colspan="2">${esc(part.col)}</th><th style="width:64px">Nguồn</th></tr></thead><tbody>` +
+    list.map(e => `<tr><td colspan="2">${item(e, false)}</td><td class="cite">${cite(e)}</td></tr>`).join("") +
+    (k === "naming" ? `<tr><td colspan="2"><div class="it"><p class="h" data-icon="">Tên thật trong ${topic.items.length} mẫu</p><p class="d">${names}</p></div></td><td class="cite">tự đếm</td></tr>` : "") + `</tbody></table>`;
+  const matrix = (list, part) => {
+    const cols = [...new Set(list.flatMap(row => Object.keys(row.cells).map(Number)))].sort((a, b) => a - b);
+    return `<table class="matrix"><thead><tr><th style="width:16%">${esc(part.col)}</th>${cols.map(i =>
+      `<th>${esc(topic.items[i].owner)}<small>${esc(topic.items[i].name)}</small></th>`).join("")}</tr></thead><tbody>` +
+      list.map(row => `<tr><td class="row">${esc(row.name)}</td>${cols.map(i =>
+        row.cells[i] ? `<td>${item(row.cells[i])}</td>` : `<td class="none">–</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+  };
+  const all = Object.entries(cfg.parts).flatMap(([k, part]) => ["matrix", "groups"].includes(part.layout) ? r[k].flatMap(row => Object.values(row.cells)) : r[k]);
+  const label = Object.values(cfg.parts).find(p => p.layout === "dodont") || {};
+  const count = t => all.filter(e => e.tone === t).length;
+  const sum = Object.keys(tones).filter(count).map(t =>
+    `<div>${esc(t === "gap" ? CONVENTIONS.report_gap_label : label[t] || t)}<b class="t-${t}">${count(t)}</b></div>`).join("");
+  const journey = (list, part) => `<div class="goal"><small>${esc(part.goal)}</small>${item(list[0])}</div>` +
+    `<div class="stages">${list.slice(1).map(e => `<div>${item(e)}</div>`).join("")}</div>`;
+  const groups = (list, part) => {  // one row per group of items (apps), one column per aspect used in any row
+    const aspects = [...new Set(list.flatMap(g => Object.keys(g.cells)))];
+    return `<table><thead><tr><th style="width:16%">${esc(part.col)}</th><th style="width:14%">App</th>${aspects.map(a => `<th>${esc(a)}</th>`).join("")}</tr></thead><tbody>` +
+      list.map(g => `<tr><td class="row">${esc(g.name)}</td><td>${g.items.map(i => `<span class="chip">${esc(topic.items[i].owner)}</span>`).join("")}</td>` +
+        aspects.map(a => g.cells[a] ? `<td>${item(g.cells[a])}</td>` : `<td class="none">–</td>`).join("") + `</tr>`).join("") + `</tbody></table>`;
+  };
+  const draw = { dodont, table, matrix, journey, groups };
+  $("report").innerHTML = `<summary>${esc(cfg.title)} · ${esc(topic.title)}</summary>` + (sum ? `<div class="sum">${sum}</div>` : "") +
+    Object.entries(cfg.parts).map(([k, part], n) => `<h3><i>${n + 1}</i>${esc(part.label)}</h3>` + draw[part.layout](r[k], part, k)).join("") +
+    (r.sources.length ? `<h3><i>${Object.keys(cfg.parts).length + 1}</i>Nguồn</h3><ol class="src">${r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ol>` : "") +
+    `<p class="note">${esc(cfg.note)} Viết ngày ${esc(r.written)}.</p>`;
+}
+
+// Detail view: every screen in order, numbered n/total, each opens full size.
+// Viewer: big image with ‹ › through a list. Flow detail: its screens in order.
+// Topic list: every 1-image item in the current filter (badge + search), across all pages. Flows open their detail page.
+let viewable = [], detailItem = null, view = { list: [], i: 0 };
+const toView = (topic, d, src) => ({ src: imgSrc(topic, src), title: `${d.owner} · ${d.name}`, link: d.url });
+
+function openViewer(list, i) {
+  view = { list, i };
+  showView();
+  if (!$("viewer").open) $("viewer").showModal();
+}
+
+function showView() {
+  const { list, i } = view, v = list[i];
+  $("v-img").src = v.src;
+  $("v-img").alt = `${v.title} (${i + 1}/${list.length})`;
+  $("v-title").textContent = v.title;
+  $("v-count").textContent = `${i + 1}/${list.length}`;
+  $("v-link").href = v.link;
+  $("v-prev").disabled = i === 0;
+  $("v-next").disabled = i === list.length - 1;
+}
+
+const stepView = d => { const j = view.i + d; if (j >= 0 && j < view.list.length) { view.i = j; showView(); } };
+
+// Plain click opens the viewer; Cmd/Ctrl/Shift-click keeps the link's normal behaviour (new tab).
+function viewerClick(e, list) {
+  const a = e.target.closest("a[data-i]");
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  openViewer(list(), +a.dataset.i);
+}
+
+function drawDetail(topic, d) {
+  const n = d.images.length;
+  $("title").textContent = `${d.owner} · ${d.name}`;
+  $("sub").innerHTML = `${esc(d.type)} · ${esc(d.source)} · ${esc(d.platform)} · ${n} màn · <a href="${esc(d.url)}" target="_blank" rel="noopener">Mở trang gốc ↗</a>`;
+  $("steps").className = "steps" + (d.platform === "web" ? " web" : "");
+  detailItem = d;
+  $("steps").innerHTML = d.images.map((src, i) => `<figure><a href="${esc(imgSrc(topic, src))}" target="_blank" rel="noopener" data-i="${i}">
+    <img src="${esc(imgSrc(topic, src))}" alt="${esc(d.owner)} – ${esc(d.name)}, màn ${i + 1}/${n}" loading="lazy"></a>
+    <figcaption>${i + 1}/${n}</figcaption></figure>`).join("");
+}
+
+function showDetail(on, topic) {
+  for (const id of ["grid", "pager"]) $(id).hidden = on;
+  document.querySelector(".filters").hidden = on;
+  $("steps").hidden = $("back").hidden = !on;
+  if (on) $("report").hidden = true;
+  if (on) { $("back").href = `#${topic.kind}/${topic.slug}`; $("back").textContent = `‹ ${topic.title}`; }
+}
+
+// Badges = component names. "IconButton", "Icon button", "Icon Button" are one badge.
+const nameKey = name => [...name.toLowerCase()].filter(ch => !MERGE_IGNORE.has(ch)).join("");
+let sel = "";  // active name key, "" = all
+
+function resetFilters() {
+  sel = "";
+  $("f-q").value = "";
+}
+
+// One badge per name, labelled with its most common spelling, sorted by count. Counts follow the search box.
+function drawChips(topic, q) {
+  const groups = {};
+  for (const d of topic.items) {
+    const g = groups[nameKey(d.name)] ||= { n: 0, spell: {} };
+    if (matches(d, q)) g.n++;
+    g.spell[d.name] = (g.spell[d.name] || 0) + 1;
+  }
+  const label = g => Object.entries(g.spell).sort((a, b) => b[1] - a[1])[0][0];
+  const total = Object.values(groups).reduce((s, g) => s + g.n, 0);
+  const chip = (k, text, n) => `<button type="button" data-v="${esc(k)}" aria-pressed="${sel === k}"${n ? "" : " disabled"}>${esc(text)}<span>${n}</span></button>`;
+  $("f-names").innerHTML = chip("", "Tất cả", total) + Object.entries(groups)
+    .sort((a, b) => b[1].n - a[1].n || label(a[1]).localeCompare(label(b[1])))
+    .map(([k, g]) => chip(k, label(g), g.n)).join("");
+}
+
+const matches = (d, q) => !q || [d.owner, d.name, ...d.tags].join(" ").toLowerCase().includes(q);
+
+function draw(topic, page) {
+  const q = $("f-q").value.trim().toLowerCase();
+  drawChips(topic, q);
+  const rows = topic.items.filter(d => (!sel || nameKey(d.name) === sel) && matches(d, q));
+  viewable = rows.filter(d => d.images.length === 1);
+  const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
+  page = Math.min(Math.max(1, page), pages);
+  const start = (page - 1) * PER_PAGE;
+  $("sub").textContent = `${rows.length} mục · trang ${page}/${pages}`;
+  $("grid").innerHTML = rows.slice(start, start + PER_PAGE).map(d => card(topic, d)).join("") ||
+    `<p class="empty">Không có mục nào khớp bộ lọc</p>`;
+  const base = `#${topic.kind}/${topic.slug}/`;
+  const link = (p, text, on) => `<a href="${base}${p}"${on ? ' aria-current="page"' : ""}${p < 1 || p > pages ? ' aria-disabled="true"' : ""}>${text}</a>`;
+  const nums = [...new Set([1, page - 2, page - 1, page, page + 1, page + 2, pages])].filter(p => p >= 1 && p <= pages).sort((a, b) => a - b);
+  $("pager").innerHTML = pages < 2 ? "" :
+    link(page - 1, "‹") + nums.map(p => link(p, p, p === page)).join("") + link(page + 1, "›");
+}
+
+async function route() {
+  if ($("viewer").open) $("viewer").close();
+  const [kind, slug, page, idx] = location.hash.slice(1).split("/");
+  const fallback = MANIFEST[0];
+  if (!kind || !slug) { if (fallback) location.replace(`#${fallback.kind}/${fallback.slug}`); return; }
+  const key = kind + "/" + slug;
+  try {
+    const topic = await load(key);
+    if (current !== key) { current = key; resetFilters(); }
+    const item = page === "view" && topic.items[parseInt(idx, 10)];
+    if (page === "view" && !item) throw new Error("Không có mục này trong chủ đề");
+    showDetail(!!item, topic);
+    document.title = topic.title + " – UI references";
+    if (item) drawDetail(topic, item);
+    else { $("title").textContent = `${topic.title} · ${KINDS[kind] || kind}`; drawReport(topic); draw(topic, parseInt(page, 10) || 1); }
+    window.scrollTo(0, 0);
+  } catch (e) {
+    $("title").textContent = "Không mở được chủ đề";
+    $("sub").textContent = e.message;
+    $("report").hidden = true;
+    $("grid").innerHTML = $("pager").innerHTML = $("steps").innerHTML = "";
+  }
+  drawMenu();
+}
+
+const refilter = () => { const t = cache[current]; if (t) location.hash = `#${t.kind}/${t.slug}/1`, draw(t, 1); };
+document.querySelector(".filters").onclick = e => {
+  const b = e.target.closest("button[data-v]");
+  if (!b) return;
+  sel = sel === b.dataset.v ? "" : b.dataset.v;  // click again = back to all
+  refilter();
+};
+$("f-q").oninput = refilter;
+$("find").oninput = drawMenu;
+window.onhashchange = route;
+$("grid").onclick = e => viewerClick(e, () => viewable.map(d => toView(cache[current], d, d.images[0])));
+$("steps").onclick = e => viewerClick(e, () => detailItem.images.map(src => toView(cache[current], detailItem, src)));
+$("v-prev").onclick = () => stepView(-1);
+$("v-next").onclick = () => stepView(1);
+$("v-close").onclick = () => $("viewer").close();
+$("viewer").onclick = e => { if (e.target.matches("#viewer, .v-box")) $("viewer").close(); };  // click outside image and controls
+$("report").onclick = e => {  // evidence thumbnail: open that item's screens in the viewer, at that screen
+  const a = e.target.closest("a[data-shot]");
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const topic = cache[current], [i, n] = a.dataset.shot.split(":").map(Number), d = topic.items[i];
+  openViewer(d.images.map(src => toView(topic, d, src)), n - 1);
+};
+$("viewer").onkeydown = e => {
+  if (e.key === "ArrowLeft") stepView(-1);
+  if (e.key === "ArrowRight") stepView(1);
+};
+route();
+</script>
+</body>
+</html>

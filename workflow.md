@@ -1,0 +1,170 @@
+# Kho tham khảo UI
+tags: Setup, Research, Report, Kiểm tra, Duyệt
+- mô tả: Gom tham khảo UI, đánh giá, xem ở index.html
+
+## Nền tảng kho
+- nhóm: Nền tảng
+- mô tả: Quy ước chung, template, tool ghi dữ liệu
+- ai làm: Claude + skill ui-references-setup
+- thư mục: skills/ui-references-setup/
+
+### Quy ước chung
+- mô tả: Nguồn sự thật duy nhất cho mọi quy ước
+- ai làm: Claude + skill ui-references-setup
+- tag: Setup
+- thư mục: skills/ui-references-setup/assets/conventions.js
+
+### Template trang xem
+- mô tả: index.html đọc quy ước để vẽ trang và report
+- ai làm: Claude + skill ui-references-setup
+- tag: Setup
+- thư mục: skills/ui-references-setup/assets/index.html
+
+### Tool ghi dữ liệu
+- mô tả: refs.py: crawl, add, report, check, sync
+- ai làm: Claude + skill ui-references-setup
+- tag: Setup
+- thư mục: skills/ui-references-setup/scripts/refs.py
+
+### Self-test
+- mô tả: Chạy refs.py self-test sau mỗi lần sửa
+- ai làm: Claude + skill ui-references-setup
+- tag: Kiểm tra
+
+### Sync sang dự án
+- mô tả: Chép quy ước, template, tool, README vào dự án
+- ai làm: Claude + skill ui-references-setup
+- tag: Setup
+- thư mục: references/, tools/
+- nối tới: Chọn chủ đề
+
+## Research
+- nhóm: Thu thập
+- mô tả: Kéo component và flow về kho
+- mở sẵn: có
+
+### Chọn chủ đề
+- mô tả: Người dùng nêu component hoặc flow cần tìm
+- ai làm: Con người
+- tag: Research
+- nối tới: Crawl component.gallery, Tìm trên Mobbin
+
+### Research component
+- nhóm: Component
+- mô tả: Mẫu thật từ các design system
+
+#### Crawl component.gallery
+- mô tả: refs.py crawl <slug>, chỉ lưu metadata và link
+- ai làm: Claude + skill ui-research
+- tag: Research
+- thư mục: references/components/
+
+#### Đọc docs design system
+- mô tả: Đọc tài liệu gốc của 5 đến 8 design system
+- ai làm: Claude + skill ui-research
+- tag: Research, Report
+
+#### Viết Mô tả component
+- mô tả: 5 phần, mỗi ý có nguồn
+- ai làm: Claude + skill ui-research
+- tag: Report
+- nối tới: Ghi report
+
+### Research flow
+- nhóm: Flow
+- mô tả: Màn hình và luồng app thật
+
+#### Tìm trên Mobbin
+- mô tả: search_flows hoặc search_screens theo platform
+- ai làm: Claude + Mobbin (MCP)
+- tag: Research
+
+#### Thêm vào kho
+- mô tả: refs.py add, tự tải ảnh về img/
+- ai làm: Claude + skill ui-research
+- tag: Research
+- thư mục: references/patterns/
+- nối tới: Xem từng màn
+
+## Đánh giá flow
+- nhóm: Đánh giá
+- mô tả: So sánh các flow trong cùng chủ đề
+- ai làm: Claude + skill ui-flow-review
+- thư mục: skills/ui-flow-review/
+
+### Xem từng màn
+- mô tả: Ghi màn nào làm bước gì, theo thứ tự
+- ai làm: Claude + skill ui-flow-review
+- tag: Report
+
+### Goal và hành trình
+- mô tả: Goal người dùng và các giai đoạn chung
+- ai làm: Claude + skill ui-flow-review
+- tag: Report
+
+### Trường phái
+- mô tả: Gom app giống nhau, mỗi app đúng 1 cụm
+- ai làm: Claude + skill ui-flow-review
+- tag: Report
+
+### So sánh theo app
+- mô tả: Bước, tiêu chí, trạng thái: mỗi app 1 cột
+- ai làm: Claude + skill ui-flow-review
+- tag: Report
+
+### Học được và cần tránh
+- mô tả: Rút ra từ các bảng so sánh
+- ai làm: Claude + skill ui-flow-review
+- tag: Report
+
+### Gợi ý áp dụng
+- mô tả: Bài học thành việc làm được
+- ai làm: Claude + skill ui-flow-review
+- tag: Report
+- nối tới: Ghi report
+
+## Lưu và kiểm tra
+- nhóm: Kiểm tra
+- mô tả: Ghi report, kiểm toàn kho, người dùng duyệt
+
+### Ghi report
+- mô tả: refs.py report, chặn report sai khuôn
+- ai làm: Claude
+- tag: Report, Kiểm tra
+
+### Check toàn kho
+- mô tả: refs.py check phải ok mọi chủ đề
+- ai làm: Claude
+- tag: Kiểm tra
+
+### Người dùng duyệt
+- mô tả: Xem trên index.html, chốt hoặc trả về
+- ai làm: Con người
+- tag: Duyệt
+- nối tới: Commit mốc, Xem từng màn, Viết Mô tả component
+
+### Commit mốc
+- mô tả: Chỉ commit khi người dùng bảo
+- ai làm: Claude
+- tag: Duyệt
+
+## Trang xem tham khảo
+- nhóm: Dùng chung
+- loại: công cụ
+- mô tả: references/index.html, mở bằng file://
+- thư mục: references/index.html
+
+## component.gallery
+- nhóm: Dùng chung
+- loại: công cụ
+- mô tả: Nguồn component, không dùng train AI
+
+## Mobbin
+- nhóm: Dùng chung
+- loại: công cụ
+- mô tả: Nguồn màn và flow, qua MCP plugin
+
+## Docs design system
+- nhóm: Dùng chung
+- loại: công cụ
+- mô tả: Carbon, GOV.UK, Material, Fluent…

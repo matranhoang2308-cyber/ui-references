@@ -1,0 +1,11 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "references",
+      "runtimeExecutable": "python3",
+      "runtimeArgs": ["-I", "-c", "import os,functools,http.server as h; os.chdir('/tmp/claude/refcheck'); h.ThreadingHTTPServer(('127.0.0.1',8765), h.SimpleHTTPRequestHandler).serve_forever()"],
+      "port": 8765
+    }
+  ]
+}
