@@ -9,7 +9,13 @@
   [hidden] { display: none !important; }
   body { font: 14px/1.5 system-ui, sans-serif; margin: 0; background: #f4f4f5; color: #18181b; display: grid; grid-template-columns: 240px 1fr; min-height: 100vh; }
   nav { background: #fff; border-right: 1px solid #e4e4e7; padding: 20px 12px; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
-  nav h1 { font-size: 16px; margin: 0 8px 12px; }
+  nav h1 { font-size: 16px; margin: 0 0 12px 8px; display: flex; align-items: center; justify-content: space-between; }
+  .navbtn { display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 8px; background: none; color: #52525b; cursor: pointer; }
+  .navbtn:hover { background: #f4f4f5; color: #18181b; }
+  #nav-open { position: fixed; top: 16px; left: 12px; z-index: 5; background: #fff; border: 1px solid #e4e4e7; }
+  body.nav-off { grid-template-columns: 1fr; }
+  body.nav-off nav, body:not(.nav-off) #nav-open { display: none; }
+  body.nav-off main { padding-left: 60px; }
   nav input { width: 100%; margin-bottom: 12px; }
   nav h2 { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #a1a1aa; margin: 16px 8px 4px; }
   nav a { display: flex; justify-content: space-between; padding: 6px 8px; border-radius: 8px; text-decoration: none; color: inherit; }
@@ -121,10 +127,11 @@
 </head>
 <body>
 <nav aria-label="Chủ đề">
-  <h1>UI references</h1>
+  <h1>UI references <button type="button" class="navbtn" id="nav-close" aria-label="Đóng thanh bên" title="Đóng thanh bên"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M16 10l-2 2 2 2"/></svg></button></h1>
   <input id="find" type="search" placeholder="Tìm chủ đề…" aria-label="Tìm chủ đề">
   <div id="menu"></div>
 </nav>
+<button type="button" class="navbtn" id="nav-open" aria-label="Mở thanh bên" title="Mở thanh bên"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/><path d="M14 10l2 2-2 2"/></svg></button>
 <main>
   <a class="back" id="back" hidden></a>
   <h2 id="title"></h2>
@@ -418,6 +425,11 @@ document.querySelector(".filters").onclick = e => {
 $("f-q").oninput = refilter;
 $("find").oninput = drawMenu;
 window.onhashchange = route;
+// Sidebar: close/open, remembered in this browser.
+const setNav = off => { document.body.classList.toggle("nav-off", off); localStorage.setItem("navOff", off ? "1" : ""); };
+$("nav-close").onclick = () => { setNav(true); $("nav-open").focus(); };
+$("nav-open").onclick = () => { setNav(false); $("nav-close").focus(); };
+setNav(localStorage.getItem("navOff") === "1");
 $("grid").onclick = e => viewerClick(e, () => viewable.map(d => toView(cache[current], d, 0)));
 $("steps").onclick = e => viewerClick(e, () => detailItem.images.map((_, k) => toView(cache[current], detailItem, k)));
 $("v-prev").onclick = () => stepView(-1);

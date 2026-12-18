@@ -18,6 +18,10 @@ tools/
 
 Mỗi chủ đề là 1 thư mục tự chứa đủ dữ liệu và ảnh của nó. `index.html` chỉ nạp `data.js` của chủ đề đang mở.
 
+## Thanh bên
+
+Nút đóng ở góc phải tiêu đề thanh bên trái; đóng rồi thì có nút mở ở góc trên bên trái. Trình duyệt nhớ trạng thái đóng/mở (`localStorage`).
+
 ## Badge
 
 Mỗi chủ đề hiện 1 hàng badge theo **tên** của mục (`name`), kèm số lượng, xếp theo số lượng giảm dần. Các cách viết khác nhau của cùng một tên được gộp: bỏ các ký tự trong `name_merge_ignore` (hiện là khoảng trắng, `_`, `-`, `:`) và không phân biệt hoa thường, nên `IconButton`, `Icon button`, `Icon Button` là 1 badge. Badge hiển thị cách viết phổ biến nhất. Số trên badge đi theo ô tìm. Chủ đề có cả component của design system lẫn màn hình app thật (`components/` có thêm Mobbin) thì badge chỉ đếm các item `type: "component"`; "Tất cả" vẫn hiện mọi mục.
