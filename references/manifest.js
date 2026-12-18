@@ -27,6 +27,6 @@ MANIFEST = [
   "kind": "patterns",
   "slug": "ride-booking",
   "title": "Ride booking",
-  "count": 2
+  "count": 3
  }
 ];

@@ -69,6 +69,38 @@ REF_LOAD({
     "rating"
    ],
    "fetched": "2026-12-16"
+  },
+  {
+   "source": "mobbin",
+   "type": "flow",
+   "platform": "ios",
+   "owner": "Waymo",
+   "name": "Booking a ride",
+   "url": "https://mobbin.com/flows/cc12cfa3-b0c0-4087-a293-f9eb23aa9333",
+   "images": [
+    "img/waymo-03d355-1.jpg",
+    "img/waymo-03d355-2.jpg",
+    "img/waymo-03d355-3.jpg",
+    "img/waymo-03d355-4.jpg",
+    "img/waymo-03d355-5.jpg",
+    "img/waymo-03d355-6.jpg",
+    "img/waymo-03d355-7.jpg",
+    "img/waymo-03d355-8.jpg",
+    "img/waymo-03d355-9.jpg",
+    "img/waymo-03d355-10.jpg",
+    "img/waymo-03d355-11.jpg",
+    "img/waymo-03d355-12.jpg",
+    "img/waymo-03d355-13.jpg",
+    "img/waymo-03d355-14.jpg",
+    "img/waymo-03d355-15.jpg"
+   ],
+   "tags": [
+    "map",
+    "pickup time",
+    "price",
+    "rating"
+   ],
+   "fetched": "2026-12-18"
   }
  ],
  "report": {
@@ -78,7 +110,8 @@ REF_LOAD({
     "text": "Biết trước **giá và giờ đến**, xe đến đúng điểm đón, theo dõi được tài xế.",
     "shots": [
      "0:5",
-     "1:6"
+     "1:6",
+     "2:5"
     ]
    },
    {
@@ -86,7 +119,9 @@ REF_LOAD({
     "text": "Gõ hoặc chọn từ gần đây, gợi ý.",
     "shots": [
      "0:2",
-     "1:2"
+     "1:2",
+     "2:2",
+     "2:3"
     ]
    },
    {
@@ -94,7 +129,8 @@ REF_LOAD({
     "text": "Ghim trên bản đồ, thêm ghi chú.",
     "shots": [
      "0:4",
-     "1:7"
+     "1:7",
+     "2:8"
     ]
    },
    {
@@ -102,7 +138,8 @@ REF_LOAD({
     "text": "So giá, thời gian, chọn loại xe.",
     "shots": [
      "0:5",
-     "1:6"
+     "1:6",
+     "2:5"
     ]
    },
    {
@@ -110,7 +147,8 @@ REF_LOAD({
     "text": "Theo dõi tiến trình tìm xe.",
     "shots": [
      "0:8",
-     "1:10"
+     "1:10",
+     "2:8"
     ]
    },
    {
@@ -118,14 +156,18 @@ REF_LOAD({
     "text": "Thẻ tài xế, thời gian tới, liên hệ.",
     "shots": [
      "0:13",
-     "1:12"
+     "1:12",
+     "2:9",
+     "2:11"
     ]
    },
    {
     "name": "Kết thúc chuyến",
-    "text": "Chỉ Uber có trong flow: tip và chấm sao.",
+    "text": "Uber: tip và chấm sao. Waymo: chỉ đường đi bộ tới đích, chấm sao. Grab không có trong flow.",
     "shots": [
-     "1:15"
+     "1:15",
+     "2:13",
+     "2:15"
     ]
    }
   ],
@@ -187,6 +229,38 @@ REF_LOAD({
       "text": "Chọn 1 loại xe, mỗi lựa chọn hiện **giờ đến nơi**.",
       "shots": [
        "1:6"
+      ]
+     }
+    }
+   },
+   {
+    "name": "Xe tự lái, tự phục vụ",
+    "items": [
+     2
+    ],
+    "cells": {
+     "Tính năng": {
+      "name": "Điều khiển xe từ app",
+      "text": "**Pull over**, **Open boot**, **Pull ahead**, Adjust drop-off: thay việc nói với tài xế.",
+      "shots": [
+       "2:11",
+       "2:14"
+      ]
+     },
+     "Cách tiếp cận người dùng": {
+      "name": "Lấy thời gian làm trục",
+      "text": "Trang đầu báo \"Your car can arrive in 12 min\"; chọn **khung giờ đón** bằng chip.",
+      "shots": [
+       "2:1",
+       "2:5"
+      ]
+     },
+     "Logic xử lý": {
+      "name": "Đặt trước, ghép xe sau",
+      "text": "Giá và thanh toán chốt khi Request; sau đó mới \"Finding the best car\", không có bước chọn loại xe.",
+      "shots": [
+       "2:5",
+       "2:8"
       ]
      }
     }
@@ -252,6 +326,21 @@ REF_LOAD({
     ],
     "tone": "dont",
     "name": "Nút chính bị cắt chữ"
+   },
+   {
+    "name": "Chip khung giờ đón",
+    "text": "Waymo gộp chọn giờ vào màn đặt: chip **ASAP / 09:55 / 10:05…** kèm giờ trả khách, không cần bước riêng như Uber.",
+    "shots": [
+     "2:5",
+     "1:4"
+    ]
+   },
+   {
+    "name": "Minh bạch khi không có tài xế",
+    "text": "Waymo nói rõ số chỗ và **camera trong xe đang bật**, có nút (i) giải thích.",
+    "shots": [
+     "2:10"
+    ]
    }
   ],
   "steps": [
@@ -272,6 +361,13 @@ REF_LOAD({
       ],
       "name": "Qua lưới dịch vụ",
       "tone": "dont"
+     },
+     "2": {
+      "name": "Thời gian đến ngay trang đầu",
+      "text": "\"Your car can arrive in 12 min\" + ô \"Where to\", chip Add home/work.",
+      "shots": [
+       "2:1"
+      ]
      }
     }
    },
@@ -293,6 +389,14 @@ REF_LOAD({
        "1:2"
       ],
       "name": "Từ–đến + thêm điểm dừng"
+     },
+     "2": {
+      "name": "Kết quả kèm icon và khoảng cách",
+      "text": "Gõ tìm, mỗi kết quả có icon loại địa điểm và km; có \"Set on map\".",
+      "shots": [
+       "2:2",
+       "2:3"
+      ]
      }
     }
    },
@@ -313,6 +417,14 @@ REF_LOAD({
        "1:4"
       ],
       "name": "Bottom sheet Now / Later"
+     },
+     "2": {
+      "name": "Chip khung giờ ngay màn đặt",
+      "text": "ASAP / 09:55 / 10:05 / 10:15, hiện luôn giờ trả khách.",
+      "shots": [
+       "2:5"
+      ],
+      "tone": "do"
      }
     }
    },
@@ -333,6 +445,14 @@ REF_LOAD({
        "1:7"
       ],
       "name": "Ghim sau bước chọn xe"
+     },
+     "2": {
+      "name": "Chỉ đường đi bộ tới điểm đón",
+      "text": "\"Point to pick-up\" + đường chấm nối tới ghim, \"2-min walk\".",
+      "shots": [
+       "2:4",
+       "2:8"
+      ]
      }
     }
    },
@@ -356,6 +476,14 @@ REF_LOAD({
       ],
       "name": "Giờ đến nơi + tag Faster",
       "tone": "do"
+     },
+     "2": {
+      "name": "Không có lựa chọn",
+      "text": "Một loại xe, chỉ hiện giá và thanh toán rồi \"Request ride\".",
+      "shots": [
+       "2:5",
+       "2:6"
+      ]
      }
     }
    },
@@ -377,6 +505,13 @@ REF_LOAD({
        "1:10"
       ],
       "name": "Skeleton rồi tiến trình"
+     },
+     "2": {
+      "name": "Đã đặt, đang tìm xe",
+      "text": "\"Your ride is booked / Finding the best car\" + spinner.",
+      "shots": [
+       "2:8"
+      ]
      }
     }
    },
@@ -399,6 +534,14 @@ REF_LOAD({
       ],
       "name": "Nói rõ phía đường đón",
       "tone": "do"
+     },
+     "2": {
+      "name": "Thẻ xe + biển số",
+      "text": "\"See you in 3 min\", biển số, số chỗ, camera trong xe, Edit / Add stop / Share.",
+      "shots": [
+       "2:9",
+       "2:10"
+      ]
      }
     }
    },
@@ -417,6 +560,14 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Flow trên Mobbin dừng ở lúc tài xế đang tới.",
       "tone": "gap"
+     },
+     "2": {
+      "name": "Đến nơi rồi chỉ đường tiếp",
+      "text": "\"At drop-off\" + chỉ đường đi bộ tới đích, Open boot; cuối cùng chấm sao, có Dismiss.",
+      "shots": [
+       "2:13",
+       "2:15"
+      ]
      }
     }
    }
@@ -439,6 +590,14 @@ REF_LOAD({
       "shots": [
        "1:1",
        "1:4"
+      ]
+     },
+     "2": {
+      "name": "Ít bước nhất",
+      "text": "Điểm đến, rồi Request: không chọn loại xe, giờ chọn ngay tại chỗ.",
+      "shots": [
+       "2:2",
+       "2:5"
       ]
      }
     }
@@ -468,6 +627,18 @@ REF_LOAD({
        2
       ],
       "tone": "do"
+     },
+     "2": {
+      "name": "Skeleton + giờ cụ thể",
+      "text": "Skeleton khi tải, sau đó luôn có **số phút và giờ đến**.",
+      "shots": [
+       "2:4",
+       "2:11"
+      ],
+      "refs": [
+       1,
+       2
+      ]
      }
     }
    },
@@ -494,6 +665,17 @@ REF_LOAD({
       "refs": [
        1
       ]
+     },
+     "2": {
+      "name": "Chỉ đường đi bộ",
+      "text": "Đường chấm tới điểm đón, cho chỉnh điểm trả.",
+      "shots": [
+       "2:8",
+       "2:13"
+      ],
+      "refs": [
+       1
+      ]
      }
     }
    },
@@ -512,6 +694,13 @@ REF_LOAD({
       "text": "Thêm tag \"Faster\".",
       "shots": [
        "1:6"
+      ]
+     },
+     "2": {
+      "name": "Không có gì để so",
+      "text": "Một loại xe; chỉ so được **khung giờ**.",
+      "shots": [
+       "2:5"
       ]
      }
     }
@@ -537,6 +726,13 @@ REF_LOAD({
       "shots": [
        "1:10"
       ]
+     },
+     "2": {
+      "name": "Không quảng cáo",
+      "text": "Chỉ có thẻ khu vực phục vụ ở trang đầu.",
+      "shots": [
+       "2:1"
+      ]
      }
     }
    },
@@ -560,6 +756,14 @@ REF_LOAD({
       "shots": [
        "1:6"
       ]
+     },
+     "2": {
+      "name": "Động từ rõ",
+      "text": "\"Request ride\", \"Pull over\", \"Open boot\".",
+      "shots": [
+       "2:5",
+       "2:11"
+      ]
      }
     }
    }
@@ -578,6 +782,16 @@ REF_LOAD({
       "text": "\"Gathering options\".",
       "shots": [
        "1:5"
+      ],
+      "refs": [
+       2
+      ]
+     },
+     "2": {
+      "name": "Skeleton",
+      "text": "Bảng dưới bản đồ là skeleton khi tính tuyến.",
+      "shots": [
+       "2:4"
       ],
       "refs": [
        2
@@ -601,6 +815,13 @@ REF_LOAD({
       "shots": [
        "1:10"
       ]
+     },
+     "2": {
+      "name": "Finding the best car",
+      "text": "Spinner, kèm \"Your ride is booked\".",
+      "shots": [
+       "2:8"
+      ]
      }
     }
    },
@@ -621,6 +842,14 @@ REF_LOAD({
       "shots": [
        "1:12"
       ]
+     },
+     "2": {
+      "name": "See you in 3 min",
+      "text": "Thẻ xe, biển số, giờ đón và trả.",
+      "shots": [
+       "2:9",
+       "2:10"
+      ]
      }
     }
    },
@@ -636,6 +865,11 @@ REF_LOAD({
       "tone": "do"
      },
      "1": {
+      "name": "Không có trong ảnh",
+      "text": "Không có trong ảnh: cần research thêm.",
+      "tone": "gap"
+     },
+     "2": {
       "name": "Không có trong ảnh",
       "text": "Không có trong ảnh: cần research thêm.",
       "tone": "gap"
@@ -656,6 +890,39 @@ REF_LOAD({
       "shots": [
        "1:15"
       ]
+     },
+     "2": {
+      "name": "Không khoá",
+      "text": "Chấm sao không bắt buộc, có Dismiss.",
+      "shots": [
+       "2:15"
+      ]
+     }
+    }
+   },
+   {
+    "name": "Thanh toán lỗi",
+    "cells": {
+     "0": {
+      "name": "Không có trong ảnh",
+      "text": "Không có trong ảnh: cần research thêm.",
+      "tone": "gap"
+     },
+     "1": {
+      "name": "Không có trong ảnh",
+      "text": "Không có trong ảnh: cần research thêm.",
+      "tone": "gap"
+     },
+     "2": {
+      "name": "Bottom sheet giải thích",
+      "text": "\"Payment failed\": nói lý do và bảo **chọn phương thức khác**.",
+      "shots": [
+       "2:7"
+      ],
+      "refs": [
+       1
+      ],
+      "tone": "do"
      }
     }
    },
@@ -668,6 +935,11 @@ REF_LOAD({
       "tone": "gap"
      },
      "1": {
+      "name": "Không có trong ảnh",
+      "text": "Không có trong ảnh: cần research thêm.",
+      "tone": "gap"
+     },
+     "2": {
       "name": "Không có trong ảnh",
       "text": "Không có trong ảnh: cần research thêm.",
       "tone": "gap"
@@ -689,6 +961,13 @@ REF_LOAD({
     "text": "Hiện kết quả người dùng quan tâm (giờ đến), không chỉ giá.",
     "shots": [
      "1:6"
+    ]
+   },
+   {
+    "name": "Gộp chọn giờ vào màn đặt",
+    "text": "Chip khung giờ ngay cạnh nút đặt, hiện luôn giờ đến nơi.",
+    "shots": [
+     "2:5"
     ]
    },
    {
@@ -732,6 +1011,6 @@ REF_LOAD({
     "url": "https://www.nngroup.com/articles/skeleton-screens/"
    }
   ],
-  "written": "2026-12-17"
+  "written": "2026-12-18"
  }
 });
