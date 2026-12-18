@@ -1337,6 +1337,197 @@ REF_LOAD({
     "Open source"
    ],
    "fetched": "2026-12-16"
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Dave",
+   "name": "Legal name",
+   "url": "https://mobbin.com/screens/bdbdfb3d-03ed-44d0-a91a-f562a5e04cf7",
+   "images": [
+    "img/dave-bcc124-1.jpg"
+   ],
+   "tags": [
+    "floating label",
+    "outlined"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Dave — 2 ô viền với label nằm trên đường viền: First name, Last name"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Fidelity",
+   "name": "Account name",
+   "url": "https://mobbin.com/screens/1adafa20-03a0-4973-8749-fa2dbc284866",
+   "images": [
+    "img/fidelity-79363d-1.jpg"
+   ],
+   "tags": [
+    "label above"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Fidelity — 3 ô tên với label đậm đặt phía trên, ghi chú bảo mật bên dưới"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Marcus by Goldman Sachs",
+   "name": "Personal information",
+   "url": "https://mobbin.com/screens/3c4e4187-e6c7-4828-8de4-dc93eb91e974",
+   "images": [
+    "img/marcus-by-goldman-sachs-b1581c-1.jpg"
+   ],
+   "tags": [
+    "label above",
+    "placeholder",
+    "info icon"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Marcus — ô First name cạnh ô MI hẹp, ô email có icon (i), placeholder lặp label"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "CVS Health",
+   "name": "Look you up",
+   "url": "https://mobbin.com/screens/43538177-8bce-4eba-bd15-469f39a2001f",
+   "images": [
+    "img/cvs-health-e6e49d-1.jpg"
+   ],
+   "tags": [
+    "label above",
+    "hint",
+    "filled"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "CVS Health — 4 ô đã điền, ghi \"All fields are required\", ô ngày sinh có gợi ý MMDDYYYY"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Atoms",
+   "name": "Your name",
+   "url": "https://mobbin.com/screens/2a616b8b-39ca-4e01-9569-167864569400",
+   "images": [
+    "img/atoms-140c4e-1.jpg"
+   ],
+   "tags": [
+    "focus",
+    "keyboard"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Atoms — ô Last name đang focus viền gradient, bàn phím đang mở"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Fresha",
+   "name": "Business name",
+   "url": "https://mobbin.com/screens/0699779f-0216-47f6-a39e-ae6619344ded",
+   "images": [
+    "img/fresha-73e8b5-1.jpg"
+   ],
+   "tags": [
+    "optional",
+    "label above"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Fresha — ô Business name và ô Website ghi \"(Optional)\" cạnh label"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Wise",
+   "name": "Personal details",
+   "url": "https://mobbin.com/screens/bb7b74ae-90c0-48b0-bd73-c6aa404af180",
+   "images": [
+    "img/wise-8d51e4-1.jpg"
+   ],
+   "tags": [
+    "label above"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Wise — form dài nhiều ô viền, label nhỏ phía trên, nút \"Confirm\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "HoneyBook",
+   "name": "Contact form",
+   "url": "https://mobbin.com/screens/676c7846-af14-4532-ac4e-c94722ccf634",
+   "images": [
+    "img/honeybook-fe3c29-1.jpg"
+   ],
+   "tags": [
+    "underline",
+    "placeholder"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "HoneyBook — form liên hệ kiểu gạch chân, placeholder ví dụ như \"E.g. myemail@email.com\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Homerun",
+   "name": "Job application",
+   "url": "https://mobbin.com/screens/c6e5d7a6-592d-4563-b68b-f6edb92d6c63",
+   "images": [
+    "img/homerun-3fa0ad-1.jpg"
+   ],
+   "tags": [
+    "required",
+    "textarea"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Homerun — form ứng tuyển, ô bắt buộc có dấu *, First name và Last name chung một hàng"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "GitLab",
+   "name": "New label",
+   "url": "https://mobbin.com/screens/1378b252-9605-4200-b347-8ce3d230c5d4",
+   "images": [
+    "img/gitlab-cf2eb1-1.jpg"
+   ],
+   "tags": [
+    "hint",
+    "optional",
+    "textarea"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "GitLab — ô Title có dòng hướng dẫn bên dưới, ô Description ghi \"(optional)\""
+   ]
   }
  ],
  "report": {
@@ -1527,17 +1718,39 @@ REF_LOAD({
   ],
   "naming": [
    {
-    "text": "Text field (Material, Spectrum, Atlassian, Polaris), Text input (Carbon, GOV.UK), Input (Fluent).",
+    "name": "Input",
+    "text": "26 hệ thống: Ant Design, Chakra UI, Lightning, Shoelace, Base Web, Clarity. **Fluent 2** cũng gọi là Input.",
     "refs": [
+     1,
+     8
+    ]
+   },
+   {
+    "name": "Text input",
+    "text": "25 hệ thống: **Carbon**, **GOV.UK**, Primer, USWDS, PatternFly, Workday Canvas.",
+    "refs": [
+     1,
      2,
-     3,
+     3
+    ]
+   },
+   {
+    "name": "Text field",
+    "text": "12 hệ thống nhưng nhiều hệ lớn: **Material**, **Polaris**, **Atlassian**, **Spectrum**, Gestalt.",
+    "refs": [
+     1,
      4,
      5,
      6,
-     7,
-     8
-    ],
-    "name": "Tên component"
+     7
+    ]
+   },
+   {
+    "name": "Input field",
+    "text": "Flowbite, Orbit, SEB, SubZero.",
+    "refs": [
+     1
+    ]
    },
    {
     "text": "Label, value (input text), field (container), helper text, error message, placeholder, prefix/suffix, leading/trailing icon, character counter. Helper text mỗi nơi gọi một kiểu: description, hint, details, supporting text.",
@@ -1575,43 +1788,61 @@ REF_LOAD({
      2
     ],
     "name": "Kích thước"
+   },
+   {
+    "name": "Nên gọi Text field hoặc Text input",
+    "text": "Chọn tên có chữ **Text** để nói rõ loại nhập. **Input** ngắn nhưng dễ lẫn với các ô nhập khác (checkbox, select). Theo hệ đang tham chiếu: Material/Polaris thì Text field, Carbon/GOV.UK thì Text input.",
+    "refs": [
+     1,
+     2,
+     5,
+     7
+    ]
    }
   ],
   "sources": [
    {
     "title": "component.gallery – Text input",
-    "url": "https://component.gallery/components/text-input/"
+    "url": "https://component.gallery/components/text-input/",
+    "note": "số liệu tên gọi và ví dụ"
    },
    {
     "title": "Carbon – Text input usage",
-    "url": "https://carbondesignsystem.com/components/text-input/usage/"
+    "url": "https://carbondesignsystem.com/components/text-input/usage/",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "GOV.UK Design System – Text input",
-    "url": "https://design-system.service.gov.uk/components/text-input/"
+    "url": "https://design-system.service.gov.uk/components/text-input/",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "React Spectrum – TextField",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/TextField.html"
+    "url": "https://react-spectrum.adobe.com/react-spectrum/TextField.html",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Material Web – Text field",
-    "url": "https://github.com/material-components/material-web/blob/main/docs/components/text-field.md"
+    "url": "https://github.com/material-components/material-web/blob/main/docs/components/text-field.md",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Atlassian – Text field",
-    "url": "https://atlassian.design/components/textfield/examples"
+    "url": "https://atlassian.design/components/textfield/examples",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Shopify Polaris – Text field",
-    "url": "https://shopify.dev/docs/api/app-home/web-components/forms/text-field"
+    "url": "https://shopify.dev/docs/api/app-home/web-components/forms/text-field",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Fluent 2 – Input usage",
-    "url": "https://fluent2.microsoft.design/components/web/react/core/input/usage"
+    "url": "https://fluent2.microsoft.design/components/web/react/core/input/usage",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    }
   ],
-  "written": "2026-12-17",
+  "written": "2026-12-18",
   "practice": [
    {
     "name": "Độ rộng theo độ dài dữ liệu",
@@ -1673,6 +1904,7 @@ REF_LOAD({
      3
     ]
    }
-  ]
+  ],
+  "tldr": "**Text field** là ô nhập một dòng chữ tự do, component cơ bản nhất của form. Hay sai nhất: **dùng placeholder thay cho label**. Tên gọi chia 3 phe gần ngang nhau: Input, Text input, Text field."
  }
 });

@@ -17,7 +17,10 @@ REF_LOAD({
     "email",
     "password"
    ],
-   "fetched": "2026-12-16"
+   "fetched": "2026-12-16",
+   "alts": [
+    "ElevenLabs — form \"Login with email\": email, mật khẩu, nút Login dưới đáy"
+   ]
   },
   {
    "source": "mobbin",
@@ -35,7 +38,10 @@ REF_LOAD({
     "SSO",
     "social login"
    ],
-   "fetched": "2026-12-16"
+   "fetched": "2026-12-16",
+   "alts": [
+    "Blinkist — form \"Log in\" email/mật khẩu, SSO và nút Apple, Google, Facebook"
+   ]
   },
   {
    "source": "mobbin",
@@ -53,7 +59,12 @@ REF_LOAD({
     "bottom sheet",
     "social login"
    ],
-   "fetched": "2026-12-16"
+   "fetched": "2026-12-16",
+   "alts": [
+    "Insight Timer — bottom sheet chào mừng: \"Create an account\" hoặc \"I already have an account\"",
+    "Insight Timer — sheet \"Sign in\" email/mật khẩu, đăng nhập Apple, Google, Facebook",
+    "Insight Timer — trang chủ sau đăng nhập, lưới Timer, Mixer, Sleep"
+   ]
   },
   {
    "source": "mobbin",
@@ -71,7 +82,12 @@ REF_LOAD({
     "guest",
     "social login"
    ],
-   "fetched": "2026-12-16"
+   "fetched": "2026-12-16",
+   "alts": [
+    "Fiverr — tab tài khoản khách, mục \"Join Fiverr\" và \"Sign in\"",
+    "Fiverr — modal \"Sign In\" email/mật khẩu, nút Apple, Facebook, Google",
+    "Fiverr — dashboard \"Welcome Back\" sau đăng nhập, cấp độ và chỉ số"
+   ]
   }
  ],
  "report": {

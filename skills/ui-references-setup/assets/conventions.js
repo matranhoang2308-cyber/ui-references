@@ -3,19 +3,22 @@ CONVENTIONS = {
  "types": ["component", "screen", "flow"],
  "platforms": ["web", "ios", "android"],
  "fields": ["source", "type", "platform", "owner", "name", "url", "images", "tags", "fetched"],
+ "optional_fields": ["alts"],
  "slug_pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
  "download_sources": ["mobbin"],
+ "source_labels": {"component.gallery": "component.gallery · cách design system gọi tên và thiết kế", "mobbin": "Mobbin · component trong app thật"},
  "per_page": 24,
  "name_merge_ignore": " _-:",
  "reports": {
   "components": {
    "title": "Mô tả",
    "note": "Phần tổng hợp từ tài liệu các design system. Không phải dữ liệu gốc: kiểm lại ở nguồn khi cần.",
+   "tldr": "Tóm tắt",
    "parts": {
     "purpose": {"label": "Dùng để làm gì", "layout": "dodont", "do": "Nên", "dont": "Không nên"},
     "vs": {"label": "Khác gì component khác", "layout": "table", "col": "Component"},
     "states": {"label": "Các state", "layout": "table", "col": "State"},
-    "naming": {"label": "Đặt tên", "layout": "table", "col": "Mục"},
+    "naming": {"label": "Đặt tên", "layout": "naming", "col": "Mục"},
     "practice": {"label": "Best practice khi dùng", "layout": "table", "col": "Thực hành"}
    }
   },

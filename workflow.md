@@ -51,7 +51,7 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 
 ### Research component
 - nhóm: Component
-- mô tả: Mẫu thật từ các design system
+- mô tả: Mẫu từ các design system và màn app thật trên Mobbin
 
 #### Crawl component.gallery
 - mô tả: refs.py crawl <slug>, chỉ lưu metadata và link
@@ -59,13 +59,19 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - tag: Research
 - thư mục: references/components/
 
+#### Tìm component trên Mobbin
+- mô tả: search_screens ios + web song song, 4–5 mỗi platform, bỏ ảnh lạc đề
+- ai làm: Claude + skill ui-research
+- tag: Research
+- thư mục: references/components/<slug>/img/
+
 #### Đọc docs design system
 - mô tả: Đọc tài liệu gốc của 5 đến 8 design system
 - ai làm: Claude + skill ui-research
 - tag: Research, Report
 
 #### Viết Mô tả component
-- mô tả: 5 phần, mỗi ý có nguồn
+- mô tả: Tóm tắt + 5 phần, đặt tên theo phe, mỗi ý có nguồn
 - ai làm: Claude + skill ui-research
 - tag: Report
 - nối tới: Ghi report
@@ -75,7 +81,7 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - mô tả: Màn hình và luồng app thật
 
 #### Tìm trên Mobbin
-- mô tả: search_flows hoặc search_screens theo platform
+- mô tả: search_flows hoặc search_screens theo platform, xem ảnh rồi viết alt cho từng màn
 - ai làm: Claude + Mobbin (MCP)
 - tag: Research
 
@@ -128,7 +134,7 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - mô tả: Ghi report, kiểm toàn kho, người dùng duyệt
 
 ### Ghi report
-- mô tả: refs.py report, chặn report sai khuôn
+- mô tả: refs.py report, chặn report sai khuôn và nguồn thừa
 - ai làm: Claude
 - tag: Report, Kiểm tra
 

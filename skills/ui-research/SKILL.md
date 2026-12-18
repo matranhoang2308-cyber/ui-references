@@ -31,6 +31,12 @@ Mọi component **bắt buộc** có report theo khuôn chung (bước "Viết r
 python3 tools/refs.py report components/<slug> <report.json>
 ```
 
+**Mobbin cho component** (`components/`): làm **song song** với component.gallery, chung 1 trang:
+
+- `search_screens` mô tả 1 màn có component đó (vd "form with labeled text fields", "popover menu anchored to a button"). Không nói platform thì gọi cả `ios` và `web` song song, `limit` 4 đến 5 mỗi platform.
+- Xem từng ảnh, bỏ kết quả lạc đề (modal thay vì popover, trình dựng wireframe…).
+- Item như Mobbin bên dưới, `type: "screen"`, `name` = tên màn; `add components/<slug>` tự tải ảnh về `img/`. Trang tự tách 2 phần theo nguồn.
+
 **Mobbin** (`patterns/`), qua MCP plugin Mobbin:
 
 - Màn hình: `search_screens`. Luồng: `search_flows`. Luôn chỉ rõ platform (`ios`, `android`, `web`).
@@ -39,6 +45,7 @@ python3 tools/refs.py report components/<slug> <report.json>
   - `owner`: tên app; `name`: tên màn hoặc tên luồng.
   - `url`: link sạch `https://mobbin.com/screens/<id>` hoặc `https://mobbin.com/flows/<id>`.
   - `images`: các `image_url` gốc. Flow: lấy **đủ mọi màn**, xếp theo `position` của Mobbin, vì trang chi tiết đánh số màn theo đúng thứ tự này. `add` tự tải về `img/` vì link hết hạn sau 30 ngày.
+  - `alts`: 1 mô tả cho mỗi ảnh, cùng thứ tự với `images`, dạng "<App> — <màn này làm gì>" (vd "Grab — chọn điểm đón trên bản đồ"). Viết sau khi **xem ảnh thật**, không ghi "bước 1". Thiếu thì `check` FAIL.
   - `tags`: thành phần thấy trên màn (email, password, SSO…); `fetched`: ngày hôm nay `YYYY-MM-DD`.
 - Ghi danh sách item vào 1 file JSON tạm trong `$TMPDIR`, rồi:
 

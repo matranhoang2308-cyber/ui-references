@@ -20,9 +20,11 @@ Mỗi chủ đề là 1 thư mục tự chứa đủ dữ liệu và ảnh của
 
 ## Badge
 
-Mỗi chủ đề hiện 1 hàng badge theo **tên** của mục (`name`), kèm số lượng, xếp theo số lượng giảm dần. Các cách viết khác nhau của cùng một tên được gộp: bỏ các ký tự trong `name_merge_ignore` (hiện là khoảng trắng, `_`, `-`, `:`) và không phân biệt hoa thường, nên `IconButton`, `Icon button`, `Icon Button` là 1 badge. Badge hiển thị cách viết phổ biến nhất. Số trên badge đi theo ô tìm.
+Mỗi chủ đề hiện 1 hàng badge theo **tên** của mục (`name`), kèm số lượng, xếp theo số lượng giảm dần. Các cách viết khác nhau của cùng một tên được gộp: bỏ các ký tự trong `name_merge_ignore` (hiện là khoảng trắng, `_`, `-`, `:`) và không phân biệt hoa thường, nên `IconButton`, `Icon button`, `Icon Button` là 1 badge. Badge hiển thị cách viết phổ biến nhất. Số trên badge đi theo ô tìm. Chủ đề có cả component của design system lẫn màn hình app thật (`components/` có thêm Mobbin) thì badge chỉ đếm các item `type: "component"`; "Tất cả" vẫn hiện mọi mục.
 
 ## Thẻ
+
+Chủ đề có nhiều nguồn thì lưới tách thành từng phần theo `source`, mỗi phần có tiêu đề lấy từ `source_labels` trong `conventions.js`. Nguồn ít mục hơn đứng trước để không bị đẩy xuống trang cuối.
 
 Mỗi mục là 1 thẻ. Ảnh web nằm ngang. Ảnh điện thoại (ios, android) hiện tối đa 3 màn, flow dài hơn thì cuộn ngang trong thẻ.
 
@@ -38,7 +40,7 @@ Mọi chủ đề thuộc nhóm có trong `reports` của `conventions.js` (hi�
 
 | Nhóm | Tiêu đề khối | Các phần | Ai viết |
 |---|---|---|---|
-| `components` | Mô tả | Dùng để làm gì · Khác gì component khác · Các state · Đặt tên · Best practice khi dùng | skill `ui-research`, từ tài liệu các design system |
+| `components` | Mô tả | Tóm tắt (tldr) · Dùng để làm gì · Khác gì component khác · Các state · Đặt tên · Best practice khi dùng | skill `ui-research`, từ tài liệu các design system |
 | `patterns` | Đánh giá flow | Goal và hành trình · Trường phái · Đánh giá chung (Học được / Cần tránh) · So sánh từng bước · Đánh giá theo tiêu chí · Trạng thái và lỗi · Gợi ý áp dụng | skill `ui-flow-review`, từ việc xem từng màn |
 
 Mỗi phần hiện theo `layout` của nó:
@@ -47,11 +49,12 @@ Mỗi phần hiện theo `layout` của nó:
 |---|---|
 | `dodont` | Ý không có `tone` do/dont (kể cả `gap`) lên đầu, full chiều rộng; rồi 2 cột: ý `tone: "do"` và ý `tone: "dont"`. Tên hai cột lấy từ `do`, `dont` của phần |
 | `table` | Bảng: ý (cột đầu, tên cột lấy từ `col`) · Nguồn |
+| `naming` | Biểu đồ cột: số design system dùng mỗi tên, **trang tự đếm** từ các item `type: "component"` (gộp viết hoa, viết liền như badge). Bên dưới là bảng như `table`: các "phe" (tên nào được design system lớn nào dùng) và lời khuyên chọn tên (`tone: "do"`) |
 | `matrix` | Bảng so sánh: mỗi hàng 1 bước, tiêu chí hoặc trạng thái (`name` của hàng), mỗi cột 1 mục của chủ đề (app), mỗi ô là 1 ý. Mục không có thì hiện "–" |
 | `journey` | Ý đầu là goal của người dùng (ô xám, nhãn lấy từ `goal` của phần), các ý sau là giai đoạn hành trình, xếp ngang có đánh số |
 | `groups` | Bảng trường phái: mỗi hàng 1 cụm app giống nhau về cách làm (`name`, `items` = số thứ tự các app), cột App rồi mỗi cột 1 mặt so sánh (`cells`, ví dụ Tính năng, Cách tiếp cận người dùng, Logic xử lý). **Mỗi app thuộc đúng 1 cụm**: thêm app mà chưa xếp cụm thì `check` báo FAIL |
 
-**Phân cấp hiển thị.** Đầu khối: ô đếm số ý theo từng `tone`. Mỗi phần có số thứ tự. Mỗi ý gồm:
+**Phân cấp hiển thị.** Đầu khối: tóm tắt `tldr` (nếu nhóm có `tldr` trong `reports`), rồi ô đếm số ý theo từng `tone`. Mỗi phần có số thứ tự. Mỗi ý gồm:
 - `name`: tiêu đề ngắn 3 đến 6 chữ, in đậm, có icon theo `tone` (✓ xanh, ✗ đỏ, ? xám). **Bắt buộc** ở mọi ý, kể cả ô của matrix.
 - `text`: chi tiết, chữ nhỏ màu xám. Viết `**từ khoá**` để in đậm (chỉ cú pháp này).
 - Ảnh bằng chứng nằm dòng riêng bên dưới.
@@ -78,11 +81,13 @@ Mọi quy ước máy kiểm được nằm trong **`conventions.js`**. Đổi �
 | `types` | Giá trị hợp lệ của `type` |
 | `platforms` | Giá trị hợp lệ của `platform` |
 | `fields` | Đúng các trường mỗi item phải có, không thừa không thiếu |
+| `optional_fields` | Trường được phép có thêm. Hiện là `alts`: bắt buộc với item thuộc `download_sources` (Mobbin) |
 | `slug_pattern` | Dạng slug hợp lệ |
 | `download_sources` | Nguồn nào tải ảnh về `img/` (link hết hạn) |
+| `source_labels` | Tiêu đề phần của từng nguồn trên lưới |
 | `per_page` | Số mục mỗi trang |
 | `name_merge_ignore` | Ký tự bỏ qua khi gộp tên thành badge |
-| `reports` | Khuôn report của từng nhóm chủ đề. Nhóm có ở đây thì bắt buộc có report. Mỗi nhóm: `title` (tiêu đề khối), `note` (ghi chú cuối), `parts` (mỗi phần: `label`, `layout`: `dodont`, `table` hoặc `matrix`, `col` là tên cột đầu, `do`/`dont` là tên hai cột của `dodont`) |
+| `reports` | Khuôn report của từng nhóm chủ đề. Nhóm có ở đây thì bắt buộc có report. Mỗi nhóm: `title` (tiêu đề khối), `note` (ghi chú cuối), `tldr` (nhãn khối tóm tắt; có khoá này thì report bắt buộc có `tldr`), `parts` (mỗi phần: `label`, `layout`: `dodont`, `table`, `naming`, `matrix`, `journey` hoặc `groups`, `col` là tên cột đầu, `do`/`dont` là tên hai cột của `dodont`) |
 | `report_tones` | Giá trị hợp lệ của `tone` và icon: `do` ✓ (nên, xanh), `dont` ✗ (không nên, đỏ), `gap` ? (thiếu dữ liệu, xám) |
 | `report_gap_label` | Nhãn ô đếm ý `gap` ở đầu report |
 
@@ -110,18 +115,22 @@ REF_LOAD({
     "name": "FloatButton",
     "url": "https://…",              // khoá để ghép, luôn trỏ về trang gốc
     "images": ["https://…"],         // flow có nhiều ảnh; đường dẫn tương đối tính từ thư mục chủ đề
+    "alts": ["Grab — chọn điểm đón trên bản đồ"],  // 1 mô tả cho mỗi ảnh, viết theo ảnh thật, không ghi "bước 1".
+                                     // Bắt buộc với nguồn trong download_sources; thiếu thì check FAIL. Không có thì trang dùng "owner – name"
     "tags": ["React", "Open source"],
     "fetched": "2026-12-16"
   }],
   "report": {                          // bắt buộc với nhóm có trong `reports`, ghi bằng `refs.py report`
+    "tldr": "**Text field** là ô nhập 1 dòng. Hay sai nhất: **dùng placeholder thay label**.",  // 1–2 câu, bắt buộc, không rỗng
     "purpose": [{"name": "Nhập 1 dòng", "text": "…", "refs": [1, 2]},   // các phần = parts của nhóm; mỗi phần là 1 danh sách ý
                 {"name": "…", "text": "… **từ khoá** …", "refs": [2], "tone": "do"},  // tone tuỳ chọn: do | dont | gap
                 {"name": "…", "text": "…", "refs": [3], "tone": "dont"}],
     "vs":      [{"name": "Textarea", "text": "…", "refs": [3]}],  // name (tiêu đề ngắn) bắt buộc ở mọi ý
     "states":  [{"name": "Disabled", "text": "…", "refs": [1], "tone": "dont"}],
-    "naming":  [{"name": "Tên component", "text": "…", "refs": [2]}],
+    "naming":  [{"name": "Text field", "text": "Material · Polaris · Atlassian", "refs": [2, 3]},  // mỗi phe 1 ý
+                {"name": "Nên chọn Text field", "text": "…", "refs": [2], "tone": "do"}],          // lời khuyên
     "practice": [{"name": "Độ rộng theo dữ liệu", "text": "…", "refs": [3]}],
-    "sources": [{"title": "Material 3 – Text fields", "url": "https://…"}],  // refs đếm từ 1 theo danh sách này
+    "sources": [{"title": "Material 3 – Text fields", "url": "https://…", "note": "tóm tắt bằng máy"}],  // refs đếm từ 1; note tuỳ chọn; nguồn nào không ý nào dùng thì check FAIL
     "written": "2026-12-17"
   }
 });
@@ -156,17 +165,19 @@ Làm đúng thứ tự này mỗi lần, dù nguồn nào.
 
 1. **Chốt chủ đề.** Đặt `kind/slug` theo Quy ước ở trên. Chủ đề đã có thì dùng lại đúng slug đó (xem menu trái hoặc `manifest.js`).
 2. **Chọn nguồn theo loại:**
-   - Phần tử UI (`components/`): component.gallery.
+   - Phần tử UI (`components/`): **2 nguồn song song, chung 1 trang**: component.gallery (cách design system gọi tên và thiết kế) và Mobbin `search_screens` (component trong app thật, `type: "screen"`). Không nói platform thì tìm cả `ios` và `web`, 2 lệnh song song, `limit` 4 đến 5 mỗi platform. Xem ảnh, bỏ kết quả lạc đề.
    - Màn hình hoặc luồng (`patterns/`): Mobbin, `search_screens` cho màn, `search_flows` cho luồng, ghi rõ `platform`.
 3. **Lấy dữ liệu:**
    - component.gallery: `python3 tools/refs.py crawl <slug>`.
-   - Mobbin hoặc nguồn khác: ghi kết quả thành 1 file JSON (danh sách item theo khuôn ở trên, `images` là link `image_url` bản gốc), rồi `python3 tools/refs.py add <kind>/<slug> <file.json>`. Lệnh tự tải ảnh Mobbin về `img/`.
+   - Mobbin hoặc nguồn khác: ghi kết quả thành 1 file JSON (danh sách item theo khuôn ở trên, `images` là link `image_url` bản gốc, `alts` viết sau khi xem từng ảnh: "<App> — <màn này làm gì>"), rồi `python3 tools/refs.py add <kind>/<slug> <file.json>`. Lệnh tự tải ảnh Mobbin về `img/`.
 4. **Viết report** (bắt buộc với mọi nhóm có trong `reports`; `crawl` in `(needs report)` cho chủ đề còn thiếu). `patterns/`: dùng skill `ui-flow-review`, viết lại mỗi khi chủ đề có thêm mục. `components/`:
    - Đọc tài liệu gốc của 5 đến 8 design system lớn có trong chủ đề (mở `url` của các item), cộng mô tả và mục Resources trên trang component.gallery.
    - Viết tiếng Việt, ngắn, theo `parts` của nhóm. Mỗi ý ghi nguồn. Không bịa: ý nào không có nguồn thì bỏ.
    - "Dùng để làm gì": 1 đến 2 ý mô tả không có `tone`, rồi các ý **nên** (`tone: "do"`) và **không nên** (`tone: "dont"`), mỗi ý một việc.
    - Mọi ý có `name` ngắn (tên component, tên state, mục đặt tên, hoặc tiêu đề 3 đến 6 chữ). Chỉ gắn `tone` khi nguồn khuyên rõ nên hoặc tránh, khoảng 1 đến 3 ý mỗi phần.
-   - "Đặt tên": gợi ý tên component và tên prop/variant hay gặp. Phân bố tên thật trang tự đếm, không cần viết.
+   - "Tóm tắt" (`tldr`): 1 đến 2 câu, component là gì và **điểm hay sai nhất**.
+   - "Đặt tên": biểu đồ phân bố tên trang tự đếm, không cần viết. Viết các **phe**: mỗi ý 1 tên (`name`), `text` liệt kê design system lớn dùng tên đó (Material, Carbon, Polaris, Atlassian, Fluent, GOV.UK…), có nguồn. Cuối cùng 1 ý **lời khuyên** chọn tên nào (`tone: "do"`), có thể kèm tên prop/variant hay gặp.
+   - Nguồn (`sources`): mỗi nguồn phải được ít nhất 1 ý trích, ghi `note` khi là bản tóm tắt bằng máy.
    - "Best practice khi dùng": cách dùng đúng trong thiết kế thật (nội dung, bố cục, kích thước, accessibility, hành vi), mỗi dòng một thực hành, lấy từ tài liệu gốc. Không lặp lại ý nên/không nên ở "Dùng để làm gì".
    - Ghi thành 1 file JSON theo khuôn ở trên, rồi `python3 tools/refs.py report <kind>/<slug> <file.json>`.
 5. **Kiểm tra:** `python3 tools/refs.py check`. Phải ra `ok` cho mọi chủ đề. Mở `index.html` xem chủ đề vừa thêm.

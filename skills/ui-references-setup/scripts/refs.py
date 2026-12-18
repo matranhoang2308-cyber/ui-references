@@ -67,7 +67,7 @@ def validate(kind, slug, items):
     for n, i in enumerate(items):
         where = f"item {n} ({i.get('owner', '?')} / {i.get('name', '?')})"
         missing = [f for f in c["fields"] if f not in i]
-        extra = [f for f in i if f not in c["fields"]]
+        extra = [f for f in i if f not in c["fields"] + c.get("optional_fields", [])]
         if missing or extra:
             errs.append(f"{where}: missing {missing} extra {extra}")
             continue
@@ -83,27 +83,40 @@ def validate(kind, slug, items):
             errs.append(f"{where}: fetched must be YYYY-MM-DD")
         if not (isinstance(i["images"], list) and isinstance(i["tags"], list)):
             errs.append(f"{where}: images and tags must be lists")
+        # alts: one description per image, written from the real screen; required for images we keep (download_sources)
+        alts = i.get("alts")
+        if alts is None and i["source"] in c["download_sources"] and i["images"]:
+            errs.append(f"{where}: needs alts, one per image, describing what that screen shows")
+        elif alts is not None and not (isinstance(alts, list) and len(alts) == len(i["images"])
+                                       and all(isinstance(a, str) and a.strip() for a in alts)):
+            errs.append(f"{where}: alts must be {len(i['images'])} non-empty texts, one per image")
+        elif alts and any(re.fullmatch(r"(.*[—-]\s*)?(bước|step|màn|screen)\s*\d+", a.strip(), re.I) for a in alts):
+            errs.append(f"{where}: alts must describe the screen, not just number it (\"bước 1\")")
     if errs:
         raise ValueError(f"{kind}/{slug}: " + "; ".join(errs))
 
 
 def validate_report(where, r, kind, items):
-    """Report = the parts conventions' reports[kind] lists + sources + written.
+    """Report = the parts conventions' reports[kind] lists + sources + written (+ tldr if the kind has one).
     Every entry has a name (short heading) and text. Every claim has evidence: refs (numbers into sources)
-    and/or shots ("item:screen" into this topic's images); tone "gap" (not in the data) needs none."""
+    and/or shots ("item:screen" into this topic's images); tone "gap" (not in the data) needs none.
+    Every source is cited at least once."""
     c = conventions()
     if kind not in c["reports"]:
         raise ValueError(f"{where}: no report format for kind '{kind}'")
     parts = c["reports"][kind]["parts"]
     errs = []
-    keys = list(parts) + ["sources", "written"]
+    keys = list(parts) + ["sources", "written"] + (["tldr"] if "tldr" in c["reports"][kind] else [])
     if not isinstance(r, dict) or sorted(r) != sorted(keys):
         raise ValueError(f"{where}: report keys must be exactly {keys}")
     src = r["sources"]
-    if not (isinstance(src, list) and all(isinstance(s, dict) and sorted(s) == ["title", "url"]
-            and s["title"] and str(s["url"]).startswith("http") for s in src)):
-        errs.append("sources must be a list of {title, url(http)}")
+    if not (isinstance(src, list) and all(isinstance(s, dict) and {"title", "url"} <= set(s) <= {"title", "url", "note"}
+            and s["title"] and str(s["url"]).startswith("http") and isinstance(s.get("note", ""), str) for s in src)):
+        errs.append("sources must be a list of {title, url(http), note?}")
         src = []
+    if "tldr" in keys and not (isinstance(r["tldr"], str) and r["tldr"].strip()):
+        errs.append("tldr must be a non-empty string")
+    cited = set()
 
     def shot_ok(s):
         m = re.match(r"^(\d+):(\d+)$", str(s))
@@ -117,6 +130,8 @@ def validate_report(where, r, kind, items):
         if not e.get("name"):
             errs.append(f"{at}: needs a name (short heading)")
         refs, shots = e.get("refs", []), e.get("shots", [])
+        if isinstance(refs, list):
+            cited.update(refs)
         if not (refs or shots or e.get("tone") == "gap"):
             errs.append(f"{at}: needs evidence: refs and/or shots")
         if not (isinstance(refs, list) and all(isinstance(x, int) and 1 <= x <= len(src) for x in refs)):
@@ -156,6 +171,9 @@ def validate_report(where, r, kind, items):
                         entry(f"{p}[{n}].cells[{i}]", cell)
     if not re.match(r"^\d{4}-\d{2}-\d{2}$", str(r["written"])):
         errs.append("written must be YYYY-MM-DD")
+    unused = [n for n in range(1, len(src) + 1) if n not in cited]
+    if unused:
+        errs.append(f"sources {unused} are cited by no entry: cite or remove them")
     if errs:
         raise ValueError(f"{where} report: " + "; ".join(errs))
 
@@ -435,6 +453,9 @@ def self_test():
         ("patterns", "login", [dict(items[0], type="page")]),
         ("patterns", "login", [{k: v for k, v in items[0].items() if k != "url"}]),
         ("patterns", "login", [dict(items[0], fetched="16/12/2026")]),
+        ("patterns", "login", [dict(items[0], source="mobbin")]),                       # kept image without alt
+        ("patterns", "login", [dict(items[0], alts=[])]),                               # alts count != images
+        ("patterns", "login", [dict(items[0], source="mobbin", alts=["DS One — bước 1"])]),  # numbering, not a description
     ]:
         try:
             save_topic(bad_kind, bad_slug, "x", bad_items)
@@ -446,7 +467,7 @@ def self_test():
     os.makedirs(os.path.join(REF, "patterns", "signup", "img"))
     open(os.path.join(REF, "patterns", "signup", "img", "a.jpg"), "wb").write(b"x")
     f = os.path.join(REF, "items.json")
-    json.dump([dict(items[0], source="mobbin", type="flow", platform="ios", images=["img/a.jpg"])], open(f, "w"))
+    json.dump([dict(items[0], source="mobbin", type="flow", platform="ios", images=["img/a.jpg"], alts=["DS One — màn chào"])], open(f, "w"))
     add("patterns/signup", f)
     assert read_topic(topic_file("patterns", "signup"))["title"] == "Signup"
     assert check() == 2  # every kind in conventions' reports needs a report: login and signup have none yet
@@ -459,7 +480,9 @@ def self_test():
                  "journey": [{"name": "Goal", "text": "t", "refs": [1]}, cell]}
         r = {p: shape.get(part["layout"], [{"name": "X", "text": "t", "refs": [1]}])
              for p, part in conventions()["reports"][kind]["parts"].items()}
-        r.update(sources=[{"title": "Doc", "url": "https://doc.io"}], written="2026-01-01")
+        r.update(sources=[{"title": "Doc", "url": "https://doc.io", "note": "tóm tắt bằng máy"}], written="2026-01-01")
+        if "tldr" in conventions()["reports"][kind]:
+            r["tldr"] = "t"
         return r
     rep = sample("patterns")
     json.dump(rep, open(f, "w"))
@@ -495,6 +518,16 @@ def self_test():
                 dict(rep, **{jr: rep[jr][:1]})]:                               # goal without stages
         try:
             validate_report("x", bad, "patterns", items[:1])
+            raise AssertionError(f"accepted bad report: {bad}")
+        except ValueError:
+            pass
+    crep = sample("components")
+    for bad in [dict(crep, sources=crep["sources"] * 2),                      # source cited by no entry
+                dict(crep, sources=[dict(crep["sources"][0], by="me")])] + (  # unknown source key
+               [dict(crep, tldr=" "), {k: v for k, v in crep.items() if k != "tldr"}]  # empty / missing tldr
+               if "tldr" in crep else []):
+        try:
+            validate_report("x", bad, "components", items)
             raise AssertionError(f"accepted bad report: {bad}")
         except ValueError:
             pass

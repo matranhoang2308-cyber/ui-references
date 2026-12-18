@@ -2197,6 +2197,181 @@ REF_LOAD({
     "Open source"
    ],
    "fetched": "2026-12-16"
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Queue",
+   "name": "Notification prompt",
+   "url": "https://mobbin.com/screens/e7e48884-8e0a-4551-a2cb-efde494d4ef1",
+   "images": [
+    "img/queue-26cd31-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "secondary"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Queue — hỏi bật thông báo, nút đen \"Notify Me\" và nút xám \"Maybe Later\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Runna",
+   "name": "Training plan empty state",
+   "url": "https://mobbin.com/screens/6996b3f4-4f1b-4079-924a-ecce75f02e61",
+   "images": [
+    "img/runna-1b8f6e-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "outline",
+    "icon"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Runna — màn trống kế hoạch tập, nút đen \"Get started\" có mũi tên và nút viền \"View recent plans\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Obsidian",
+   "name": "Sync setup",
+   "url": "https://mobbin.com/screens/c464d280-72a1-4984-b7b9-02bed72b99db",
+   "images": [
+    "img/obsidian-172a3f-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "secondary",
+    "dark"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Obsidian — nền tối, nút tím \"Continue without sync\" và nút xám \"Set up sync\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Duolingo",
+   "name": "Sign in or get started",
+   "url": "https://mobbin.com/screens/bdbd91f4-be4d-433d-8ca2-bfcf68f2dec3",
+   "images": [
+    "img/duolingo-dba510-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "outline"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Duolingo — nút xanh \"Sign in\" có bóng đổ và nút viền \"Get started\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "inDrive",
+   "name": "Choose mode",
+   "url": "https://mobbin.com/screens/d49d16c7-e096-4c3f-a9f4-570ce4e599d4",
+   "images": [
+    "img/indrive-d55273-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "secondary"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "inDrive — chọn vai trò, nút xanh chanh \"Passenger\" và nút xám \"Driver\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Sentry",
+   "name": "Landing hero",
+   "url": "https://mobbin.com/screens/b74cbcc7-12b5-4b98-be43-027a776e6ef3",
+   "images": [
+    "img/sentry-7d04db-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "outline",
+    "dark"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Sentry — hero trang chủ, nút trắng \"Try Sentry for free\" và nút viền \"Explore the sandbox\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Grammarly",
+   "name": "Landing hero",
+   "url": "https://mobbin.com/screens/8edde093-4739-4a72-9e7d-569c45b888da",
+   "images": [
+    "img/grammarly-1f7ac5-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "secondary",
+    "icon"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Grammarly — hero trang chủ, nút xanh \"Sign up\" và nút viền \"Sign up with Google\" có logo"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Origin",
+   "name": "Tax filing options",
+   "url": "https://mobbin.com/screens/17b06b57-436a-47b4-a12d-4960cf67cd04",
+   "images": [
+    "img/origin-cc3171-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "outline"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Origin — 2 thẻ khai thuế, nút trắng \"Start filing\" và nút viền \"File with expert\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Calm",
+   "name": "Onboarding goals",
+   "url": "https://mobbin.com/screens/da28e6f7-e212-4cc5-a1ea-1ef34cfd2268",
+   "images": [
+    "img/calm-0e254b-1.jpg"
+   ],
+   "tags": [
+    "primary",
+    "secondary"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Calm — chọn mục tiêu, nút gradient \"Continue\" và nút xám \"Skip for now\""
+   ]
   }
  ],
  "report": {
@@ -2365,6 +2540,33 @@ REF_LOAD({
   ],
   "naming": [
    {
+    "name": "Button",
+    "text": "Gần như mọi hệ thống: **Material**, **Carbon**, **Polaris**, **Atlassian**, **Spectrum**, **GOV.UK**, Fluent UI, Primer. Mức nhấn mạnh là variant của cùng một component.",
+    "refs": [
+     1,
+     2,
+     5,
+     6,
+     7
+    ]
+   },
+   {
+    "name": "Icon button",
+    "text": "Tách nút chỉ có icon thành component riêng: Chakra UI, Primer, Gestalt, Shoelace, Forma 36. Carbon và Atlassian coi đó là một kiểu của Button.",
+    "refs": [
+     1,
+     2,
+     7
+    ]
+   },
+   {
+    "name": "Floating action button",
+    "text": "Nút nổi cho hành động chính của màn: Backpack, Quasar, SubZero; Ant Design gọi là FloatButton.",
+    "refs": [
+     1
+    ]
+   },
+   {
     "text": "Mức nhấn mạnh là prop variant/appearance, **không phải component riêng**: Carbon primary, secondary, tertiary, ghost, danger; Material filled, filled tonal, elevated, outlined, text; Spectrum accent, primary, secondary, negative kèm style fill/outline.",
     "refs": [
      2,
@@ -2399,39 +2601,55 @@ REF_LOAD({
     ],
     "name": "Nhãn",
     "tone": "do"
+   },
+   {
+    "name": "Nên gọi là Button",
+    "text": "Đặt **Button**, dùng prop cho mức nhấn mạnh và cho kiểu chỉ có icon. Chỉ tách component riêng khi hành vi khác hẳn (nút nổi, nút bật tắt).",
+    "refs": [
+     1,
+     2,
+     5
+    ]
    }
   ],
   "sources": [
    {
     "title": "component.gallery – Button",
-    "url": "https://component.gallery/components/button/"
+    "url": "https://component.gallery/components/button/",
+    "note": "số liệu tên gọi và ví dụ"
    },
    {
     "title": "Carbon – Button usage",
-    "url": "https://carbondesignsystem.com/components/button/usage/"
+    "url": "https://carbondesignsystem.com/components/button/usage/",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Carbon – Button style",
-    "url": "https://carbondesignsystem.com/components/button/style/"
+    "url": "https://carbondesignsystem.com/components/button/style/",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "GOV.UK Design System – Button",
-    "url": "https://design-system.service.gov.uk/components/button/"
+    "url": "https://design-system.service.gov.uk/components/button/",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Material Web – Button",
-    "url": "https://github.com/material-components/material-web/blob/main/docs/components/button.md"
+    "url": "https://github.com/material-components/material-web/blob/main/docs/components/button.md",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "React Spectrum – Button",
-    "url": "https://react-spectrum.adobe.com/react-spectrum/Button.html"
+    "url": "https://react-spectrum.adobe.com/react-spectrum/Button.html",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Atlassian – Button usage",
-    "url": "https://atlassian.design/components/button/usage"
+    "url": "https://atlassian.design/components/button/usage",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    }
   ],
-  "written": "2026-12-17",
+  "written": "2026-12-18",
   "practice": [
    {
     "name": "Vị trí nút chính theo ngữ cảnh",
@@ -2486,6 +2704,7 @@ REF_LOAD({
      4
     ]
    }
-  ]
+  ],
+  "tldr": "**Button** kích hoạt một hành động ngay trong trang. Hay sai nhất: **dùng button để chuyển trang** (việc của link) và đặt **nhiều nút nhấn mạnh cạnh nhau**."
  }
 });

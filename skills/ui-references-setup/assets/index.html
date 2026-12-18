@@ -29,6 +29,8 @@
   .chips button:disabled { opacity: .4; cursor: default; }
   input, select { font: inherit; padding: 6px 10px; border: 1px solid #d4d4d8; border-radius: 8px; background: #fff; }
   .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+  .grid h3.sec { grid-column: 1 / -1; margin: 8px 0 -6px; font-size: 13px; font-weight: 600; color: #71717a; }
+  .grid h3.sec:not(:first-child) { margin-top: 20px; }
   figure { margin: 0; background: #fff; border-radius: 14px; padding: 14px; box-shadow: 0 1px 3px #0001; }
   .shots { display: flex; gap: 6px; }
   .shots img, .noimg { display: block; flex: 1; min-width: 0; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: top; border-radius: 10px; border: 1px solid #e4e4e7; background: #fafafa; }
@@ -69,6 +71,14 @@
   td > .it .h { font-size: 13px; }
   .t-do { color: #16a34a; } .t-dont { color: #dc2626; } .t-gap .h { color: #a1a1aa; }
   .it.t-do .h, .it.t-dont .h { color: #18181b; } .it.t-do .h::before { color: #16a34a; } .it.t-dont .h::before { color: #dc2626; }
+  .tldr { margin: 4px 0 14px; padding: 14px 18px; background: #f4f4f5; border-radius: 10px; font-size: 15px; line-height: 1.55; }
+  .tldr small { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #71717a; margin-bottom: 4px; }
+  .tldr b { font-weight: 600; }
+  .bars { display: grid; grid-template-columns: max-content 1fr 32px; gap: 6px 12px; align-items: center; margin: 4px 0 16px; font-size: 13px; }
+  .bars i { height: 14px; border-radius: 4px; background: #18181b; width: var(--w); min-width: 2px; }
+  .bars b { font-weight: 600; text-align: right; }
+  .bars p { grid-column: 1 / -1; margin: 0 0 2px; font-size: 12px; color: #71717a; }
+  ol.src small { color: #71717a; }
   .dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 14px; }
   .dodont > div { border-left: 3px solid; padding-left: 14px; }
   .dodont h4 { margin: 0 0 6px; font-size: 12px; }
@@ -173,6 +183,8 @@ function drawMenu() {
   }).join("") || `<p class="empty">Không có chủ đề</p>`;
 }
 
+// Alt of image k: the item's alts (written from the real screen) or owner – name.
+const altOf = (d, k) => (d.alts && d.alts[k]) || `${d.owner} – ${d.name}${d.images.length > 1 ? `, màn ${k + 1}` : ""}`;
 function imgSrc(topic, src) {
   return /^https?:/.test(src) ? src : `${topic.kind}/${topic.slug}/${src}`;
 }
@@ -183,8 +195,8 @@ const viewHash = (topic, d) => `#${topic.kind}/${topic.slug}/view/${topic.items.
 function card(topic, d) {
   const multi = d.images.length > 1;  // flows: card opens the detail view, which links to the source
   const shots = d.images.length
-    ? `<div class="shots${d.platform === "web" ? "" : " phone"}">${d.images.map(src =>
-        `<img src="${esc(imgSrc(topic, src))}" alt="${esc(d.name)} – ${esc(d.owner)}" loading="lazy">`).join("")}</div>`
+    ? `<div class="shots${d.platform === "web" ? "" : " phone"}">${d.images.map((src, k) =>
+        `<img src="${esc(imgSrc(topic, src))}" alt="${esc(altOf(d, k))}" loading="lazy">`).join("")}</div>`
     : `<div class="noimg">Không có ảnh</div>`;
   const href = multi ? `href="${viewHash(topic, d)}"` :
     `href="${esc(d.url)}" target="_blank" rel="noopener"${d.images.length ? ` data-i="${viewable.indexOf(d)}"` : ""}`;
@@ -198,7 +210,10 @@ function card(topic, d) {
 // Colour only on icons: tones from conventions' report_tones; "gap" = not in the data, grey.
 // Evidence: refs [n] into sources, and shots "item:screen" shown as thumbnails that open the viewer on that screen.
 // layout "dodont": entries without do/dont first (full width), then a "do" and a "dont" column (titles from the part).
-// layout "table": name | text (+ shots) | refs. "naming" also gets the real name spread of this topic.
+// layout "table": name | text (+ shots) | refs.
+// layout "naming": bar chart of the names design systems use (component items of this topic, counted per design
+//   system, spellings merged like the badges), then a table (camps: which big systems use which name; advice: tone do).
+// tldr (if the kind's report has one): 1–2 sentences on top.
 // layout "matrix": one row per step, one column per item (app) used in any row, "–" = no such step.
 // layout "journey": first entry = the user's goal (box), the rest = stages in a numbered row.
 // layout "groups": one row per group of apps sharing an approach (items = app indices), one column per aspect.
@@ -209,20 +224,22 @@ function drawReport(topic) {
   const cite = e => (e.refs || []).map(n => `<a href="${esc(r.sources[n - 1].url)}" target="_blank" rel="noopener">[${n}]</a>`).join("");
   const shots = e => e.shots && e.shots.length ? `<span class="ev">${e.shots.map(s => {
     const [i, n] = s.split(":").map(Number), d = topic.items[i];
-    return `<a class="shot" href="${esc(d.url)}" data-shot="${s}" title="${esc(d.owner)} · ${esc(d.name)}, màn ${n}">` +
-      `<img src="${esc(imgSrc(topic, d.images[n - 1]))}" alt="${esc(d.owner)}, màn ${n}" loading="lazy"></a>`;
+    return `<a class="shot" href="${esc(d.url)}" data-shot="${s}" title="${esc(altOf(d, n - 1))}">` +
+      `<img src="${esc(imgSrc(topic, d.images[n - 1]))}" alt="${esc(altOf(d, n - 1))}" loading="lazy"></a>`;
   }).join("")}</span>` : "";
   const md = t => esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>");
   const item = (e, withCite = true) => `<div class="it${e.tone ? " t-" + e.tone : ""}"><p class="h" data-icon="${tones[e.tone] || ""}">${esc(e.name)}</p>` +
     `<p class="d">${md(e.text)}${withCite ? `<span class="cite">${cite(e)}</span>` : ""}</p>${shots(e)}</div>`;
   const spread = {};
-  for (const d of topic.items) {
-    const g = spread[nameKey(d.name)] ||= { n: 0, spell: {} };
-    g.n++;
+  for (const d of topic.items.filter(d => d.type === "component")) {
+    const g = spread[nameKey(d.name)] ||= { ds: new Set(), spell: {} };
+    g.ds.add(d.owner);
     g.spell[d.name] = (g.spell[d.name] || 0) + 1;
   }
-  const names = Object.values(spread).sort((a, b) => b.n - a.n)
-    .map(g => `${esc(Object.entries(g.spell).sort((a, b) => b[1] - a[1])[0][0])} (${g.n})`).join(" · ");
+  const names = Object.values(spread).map(g => ({ n: g.ds.size, name: Object.entries(g.spell).sort((a, b) => b[1] - a[1])[0][0] }))
+    .sort((a, b) => b.n - a.n);
+  const bars = () => names.length ? `<div class="bars" role="list"><p>Số design system dùng mỗi tên, tự đếm từ ${new Set(topic.items.filter(d => d.type === "component").map(d => d.owner)).size} design system (gộp viết hoa, viết liền)</p>` +
+    names.map(g => `<span role="listitem">${esc(g.name)}</span><i style="--w:${100 * g.n / names[0].n}%"></i><b>${g.n}</b>`).join("") + `</div>` : "";
   const dodont = (list, part) => {
     const box = tone => {
       const rows = list.filter(e => e.tone === tone);
@@ -231,9 +248,9 @@ function drawReport(topic) {
     return list.filter(e => !["do", "dont"].includes(e.tone)).map(e => item(e)).join("") +
       `<div class="dodont">${box("do")}${box("dont")}</div>`;
   };
-  const table = (list, part, k) => `<table><thead><tr><th colspan="2">${esc(part.col)}</th><th style="width:64px">Nguồn</th></tr></thead><tbody>` +
-    list.map(e => `<tr><td colspan="2">${item(e, false)}</td><td class="cite">${cite(e)}</td></tr>`).join("") +
-    (k === "naming" ? `<tr><td colspan="2"><div class="it"><p class="h" data-icon="">Tên thật trong ${topic.items.length} mẫu</p><p class="d">${names}</p></div></td><td class="cite">tự đếm</td></tr>` : "") + `</tbody></table>`;
+  const table = (list, part) => `<table><thead><tr><th colspan="2">${esc(part.col)}</th><th style="width:64px">Nguồn</th></tr></thead><tbody>` +
+    list.map(e => `<tr><td colspan="2">${item(e, false)}</td><td class="cite">${cite(e)}</td></tr>`).join("") + `</tbody></table>`;
+  const naming = (list, part) => bars() + table(list, part);
   const matrix = (list, part) => {
     const cols = [...new Set(list.flatMap(row => Object.keys(row.cells).map(Number)))].sort((a, b) => a - b);
     return `<table class="matrix"><thead><tr><th style="width:16%">${esc(part.col)}</th>${cols.map(i =>
@@ -254,10 +271,11 @@ function drawReport(topic) {
       list.map(g => `<tr><td class="row">${esc(g.name)}</td><td>${g.items.map(i => `<span class="chip">${esc(topic.items[i].owner)}</span>`).join("")}</td>` +
         aspects.map(a => g.cells[a] ? `<td>${item(g.cells[a])}</td>` : `<td class="none">–</td>`).join("") + `</tr>`).join("") + `</tbody></table>`;
   };
-  const draw = { dodont, table, matrix, journey, groups };
-  $("report").innerHTML = `<summary>${esc(cfg.title)} · ${esc(topic.title)}</summary>` + (sum ? `<div class="sum">${sum}</div>` : "") +
+  const draw = { dodont, table, naming, matrix, journey, groups };
+  $("report").innerHTML = `<summary>${esc(cfg.title)} · ${esc(topic.title)}</summary>` + (cfg.tldr && r.tldr ? `<p class="tldr"><small>${esc(cfg.tldr)}</small>${md(r.tldr)}</p>` : "") +
+    (sum ? `<div class="sum">${sum}</div>` : "") +
     Object.entries(cfg.parts).map(([k, part], n) => `<h3><i>${n + 1}</i>${esc(part.label)}</h3>` + draw[part.layout](r[k], part, k)).join("") +
-    (r.sources.length ? `<h3><i>${Object.keys(cfg.parts).length + 1}</i>Nguồn</h3><ol class="src">${r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a></li>`).join("")}</ol>` : "") +
+    (r.sources.length ? `<h3><i>${Object.keys(cfg.parts).length + 1}</i>Nguồn</h3><ol class="src">${r.sources.map(s => `<li><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title)}</a>${s.note ? ` <small>· ${esc(s.note)}</small>` : ""}</li>`).join("")}</ol>` : "") +
     `<p class="note">${esc(cfg.note)} Viết ngày ${esc(r.written)}.</p>`;
 }
 
@@ -265,7 +283,7 @@ function drawReport(topic) {
 // Viewer: big image with ‹ › through a list. Flow detail: its screens in order.
 // Topic list: every 1-image item in the current filter (badge + search), across all pages. Flows open their detail page.
 let viewable = [], detailItem = null, view = { list: [], i: 0 };
-const toView = (topic, d, src) => ({ src: imgSrc(topic, src), title: `${d.owner} · ${d.name}`, link: d.url });
+const toView = (topic, d, k) => ({ src: imgSrc(topic, d.images[k]), title: d.alts ? altOf(d, k) : `${d.owner} · ${d.name}`, link: d.url });
 
 function openViewer(list, i) {
   view = { list, i };
@@ -301,8 +319,8 @@ function drawDetail(topic, d) {
   $("steps").className = "steps" + (d.platform === "web" ? " web" : "");
   detailItem = d;
   $("steps").innerHTML = d.images.map((src, i) => `<figure><a href="${esc(imgSrc(topic, src))}" target="_blank" rel="noopener" data-i="${i}">
-    <img src="${esc(imgSrc(topic, src))}" alt="${esc(d.owner)} – ${esc(d.name)}, màn ${i + 1}/${n}" loading="lazy"></a>
-    <figcaption>${i + 1}/${n}</figcaption></figure>`).join("");
+    <img src="${esc(imgSrc(topic, src))}" alt="${esc(altOf(d, i))}" loading="lazy"></a>
+    <figcaption>${i + 1}/${n}${d.alts ? ` · ${esc(d.alts[i].replace(/^.*? — /, ""))}` : ""}</figcaption></figure>`).join("");
 }
 
 function showDetail(on, topic) {
@@ -323,15 +341,17 @@ function resetFilters() {
 }
 
 // One badge per name, labelled with its most common spelling, sorted by count. Counts follow the search box.
+// Topics mixing design-system components with app screens: badges come from the components only.
+const named = topic => topic.items.some(d => d.type === "component") ? topic.items.filter(d => d.type === "component") : topic.items;
 function drawChips(topic, q) {
   const groups = {};
-  for (const d of topic.items) {
+  for (const d of named(topic)) {
     const g = groups[nameKey(d.name)] ||= { n: 0, spell: {} };
     if (matches(d, q)) g.n++;
     g.spell[d.name] = (g.spell[d.name] || 0) + 1;
   }
   const label = g => Object.entries(g.spell).sort((a, b) => b[1] - a[1])[0][0];
-  const total = Object.values(groups).reduce((s, g) => s + g.n, 0);
+  const total = topic.items.filter(d => matches(d, q)).length;
   const chip = (k, text, n) => `<button type="button" data-v="${esc(k)}" aria-pressed="${sel === k}"${n ? "" : " disabled"}>${esc(text)}<span>${n}</span></button>`;
   $("f-names").innerHTML = chip("", "Tất cả", total) + Object.entries(groups)
     .sort((a, b) => b[1].n - a[1].n || label(a[1]).localeCompare(label(b[1])))
@@ -343,13 +363,20 @@ const matches = (d, q) => !q || [d.owner, d.name, ...d.tags].join(" ").toLowerCa
 function draw(topic, page) {
   const q = $("f-q").value.trim().toLowerCase();
   drawChips(topic, q);
-  const rows = topic.items.filter(d => (!sel || nameKey(d.name) === sel) && matches(d, q));
+  // One section per source (heading only if the topic has several); the source with fewer items first so it is not buried on the last page.
+  const size = {};
+  for (const d of topic.items) size[d.source] = (size[d.source] || 0) + 1;
+  const order = Object.keys(size).sort((a, b) => size[a] - size[b]);
+  const rows = topic.items.filter(d => (!sel || (named(topic).includes(d) && nameKey(d.name) === sel)) && matches(d, q))
+    .sort((a, b) => order.indexOf(a.source) - order.indexOf(b.source));
   viewable = rows.filter(d => d.images.length === 1);
   const pages = Math.max(1, Math.ceil(rows.length / PER_PAGE));
   page = Math.min(Math.max(1, page), pages);
   const start = (page - 1) * PER_PAGE;
   $("sub").textContent = `${rows.length} mục · trang ${page}/${pages}`;
-  $("grid").innerHTML = rows.slice(start, start + PER_PAGE).map(d => card(topic, d)).join("") ||
+  const sec = src => `<h3 class="sec">${esc((CONVENTIONS.source_labels || {})[src] || src)}</h3>`;
+  $("grid").innerHTML = rows.slice(start, start + PER_PAGE).map((d, n, list) =>
+    (order.length > 1 && (n === 0 || list[n - 1].source !== d.source) ? sec(d.source) : "") + card(topic, d)).join("") ||
     `<p class="empty">Không có mục nào khớp bộ lọc</p>`;
   const base = `#${topic.kind}/${topic.slug}/`;
   const link = (p, text, on) => `<a href="${base}${p}"${on ? ' aria-current="page"' : ""}${p < 1 || p > pages ? ' aria-disabled="true"' : ""}>${text}</a>`;
@@ -393,8 +420,8 @@ document.querySelector(".filters").onclick = e => {
 $("f-q").oninput = refilter;
 $("find").oninput = drawMenu;
 window.onhashchange = route;
-$("grid").onclick = e => viewerClick(e, () => viewable.map(d => toView(cache[current], d, d.images[0])));
-$("steps").onclick = e => viewerClick(e, () => detailItem.images.map(src => toView(cache[current], detailItem, src)));
+$("grid").onclick = e => viewerClick(e, () => viewable.map(d => toView(cache[current], d, 0)));
+$("steps").onclick = e => viewerClick(e, () => detailItem.images.map((_, k) => toView(cache[current], detailItem, k)));
 $("v-prev").onclick = () => stepView(-1);
 $("v-next").onclick = () => stepView(1);
 $("v-close").onclick = () => $("viewer").close();
@@ -404,7 +431,7 @@ $("report").onclick = e => {  // evidence thumbnail: open that item's screens in
   if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
   e.preventDefault();
   const topic = cache[current], [i, n] = a.dataset.shot.split(":").map(Number), d = topic.items[i];
-  openViewer(d.images.map(src => toView(topic, d, src)), n - 1);
+  openViewer(d.images.map((_, k) => toView(topic, d, k)), n - 1);
 };
 $("viewer").onkeydown = e => {
   if (e.key === "ArrowLeft") stepView(-1);

@@ -924,6 +924,157 @@ REF_LOAD({
     "Tone of voice"
    ],
    "fetched": "2026-12-16"
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Google Gemini",
+   "name": "Share menu",
+   "url": "https://mobbin.com/screens/0e946d39-8b04-403d-ac10-2aa8ba729c4e",
+   "images": [
+    "img/google-gemini-233642-1.jpg"
+   ],
+   "tags": [
+    "menu",
+    "icon"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Google Gemini — menu nổi góc phải: Share, Open in Docs, Export, Copy"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "AllTrails",
+   "name": "More menu",
+   "url": "https://mobbin.com/screens/8d16d8b0-664c-4032-8182-9af2ce33d222",
+   "images": [
+    "img/alltrails-f16cea-1.jpg"
+   ],
+   "tags": [
+    "menu"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "AllTrails — menu nổi từ nút ba chấm: Mark as completed, Send to device…"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Craft",
+   "name": "Document options",
+   "url": "https://mobbin.com/screens/8476ac9b-1491-4196-80d8-5cb248efbaff",
+   "images": [
+    "img/craft-baf660-1.jpg"
+   ],
+   "tags": [
+    "menu",
+    "icon",
+    "sections"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Craft — menu nổi nhiều nhóm, có mục \"View\" mở rộng và icon từng dòng"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Wolt Delivery",
+   "name": "Venue menu",
+   "url": "https://mobbin.com/screens/7e42ba5b-db1e-4552-aade-cee1815568f2",
+   "images": [
+    "img/wolt-delivery-ab0c1e-1.jpg"
+   ],
+   "tags": [
+    "menu",
+    "icon"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Wolt — menu nổi từ nút đóng: More info, Translate, Share venue, Order together"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Canva",
+   "name": "AI writing suggestion",
+   "url": "https://mobbin.com/screens/47453543-36d4-4acd-b775-0a178320e685",
+   "images": [
+    "img/canva-f7ace6-1.jpg"
+   ],
+   "tags": [
+    "actions",
+    "AI"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Canva — popover gợi ý viết bằng AI neo vào khối chữ, nút \"Insert\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Dropbox Dash",
+   "name": "Source hover card",
+   "url": "https://mobbin.com/screens/a94ad93b-ac99-4755-95dd-77fc641083c8",
+   "images": [
+    "img/dropbox-dash-5d0ea0-1.jpg"
+   ],
+   "tags": [
+    "hover card"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Dropbox Dash — thẻ nổi khi rê vào nguồn trích: tên file PDF, loại, ngày sửa"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Contra",
+   "name": "Insert block menu",
+   "url": "https://mobbin.com/screens/35b8ebc2-3dde-4c6f-9c81-b9aabd2f6e84",
+   "images": [
+    "img/contra-33f7d5-1.jpg"
+   ],
+   "tags": [
+    "menu",
+    "icon"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Contra — menu chèn khối neo tại con trỏ: Video, Lottie, Audio, Code Block"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "web",
+   "owner": "Productboard",
+   "name": "Add finding",
+   "url": "https://mobbin.com/screens/08b2f122-c345-4afd-9040-3fc6e581a7bf",
+   "images": [
+    "img/productboard-0bf0d7-1.jpg"
+   ],
+   "tags": [
+    "search",
+    "list"
+   ],
+   "fetched": "2026-12-18",
+   "alts": [
+    "Productboard — popover \"Add finding\" neo vào nút +, có ô tìm và danh sách"
+   ]
   }
  ],
  "report": {
@@ -1077,15 +1228,35 @@ REF_LOAD({
   ],
   "naming": [
    {
-    "text": "Popover (Carbon, Fluent, React Aria, HTML), Popup (Atlassian).",
+    "name": "Popover",
+    "text": "Đa số: **Carbon**, **Polaris**, **Spectrum**, **Primer**, Ant Design, Chakra UI, Radix, Bootstrap. Trùng tên thuộc tính **popover** của HTML.",
     "refs": [
+     1,
      2,
-     3,
-     4,
      5,
      6
-    ],
-    "name": "Tên component"
+    ]
+   },
+   {
+    "name": "Popup",
+    "text": "**Atlassian** gọi là Popup.",
+    "refs": [
+     3
+    ]
+   },
+   {
+    "name": "Popout",
+    "text": "Nord và Seeds gọi là Popout.",
+    "refs": [
+     1
+    ]
+   },
+   {
+    "name": "Biến thể có tên riêng",
+    "text": "Hovercard (Ariakit) mở khi rê chuột; Popconfirm (Ant Design) là popover hỏi xác nhận.",
+    "refs": [
+     1
+    ]
    },
    {
     "text": "Trigger, tip (caret hoặc arrow, beak), content, container.",
@@ -1110,35 +1281,49 @@ REF_LOAD({
      6
     ],
     "name": "HTML gốc"
+   },
+   {
+    "name": "Nên gọi là Popover",
+    "text": "Đặt **Popover**: tên phổ biến nhất và khớp HTML gốc. Biến thể mở bằng hover hay hỏi xác nhận thì đặt tên riêng để không lẫn hành vi.",
+    "refs": [
+     1,
+     6
+    ]
    }
   ],
   "sources": [
    {
     "title": "component.gallery – Popover",
-    "url": "https://component.gallery/components/popover/"
+    "url": "https://component.gallery/components/popover/",
+    "note": "số liệu tên gọi và ví dụ"
    },
    {
     "title": "Carbon – Popover usage",
-    "url": "https://carbondesignsystem.com/components/popover/usage/"
+    "url": "https://carbondesignsystem.com/components/popover/usage/",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Atlassian – Popup usage",
-    "url": "https://atlassian.design/components/popup/usage"
+    "url": "https://atlassian.design/components/popup/usage",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "Fluent 2 – Popover usage",
-    "url": "https://fluent2.microsoft.design/components/web/react/core/popover/usage"
+    "url": "https://fluent2.microsoft.design/components/web/react/core/popover/usage",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "React Aria – Popover",
-    "url": "https://react-aria.adobe.com/Popover"
+    "url": "https://react-aria.adobe.com/Popover",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    },
    {
     "title": "MDN – Popover API",
-    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API"
+    "url": "https://developer.mozilla.org/en-US/docs/Web/API/Popover_API",
+    "note": "tóm tắt bằng máy từ tài liệu gốc"
    }
   ],
-  "written": "2026-12-17",
+  "written": "2026-12-18",
   "practice": [
    {
     "name": "Neo sát phần tử liên quan",
@@ -1193,6 +1378,7 @@ REF_LOAD({
      2
     ]
    }
-  ]
+  ],
+  "tldr": "**Popover** là lớp nổi neo vào một phần tử, mở bằng click, chứa nội dung ngắn và không bắt buộc. Hay sai nhất: **đặt nội dung bắt buộc hoặc form dài** vào popover, hay **lồng popover trong popover**."
  }
 });

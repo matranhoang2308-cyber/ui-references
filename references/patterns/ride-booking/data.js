@@ -33,7 +33,22 @@ REF_LOAD({
     "driver on the way",
     "safety"
    ],
-   "fetched": "2026-12-16"
+   "fetched": "2026-12-16",
+   "alts": [
+    "Grab — trang Transport: ô \"Where to?\", nút Later, địa điểm gần đây",
+    "Grab — chọn điểm đến: tab Recent/Suggested/Saved, điểm đón gợi ý",
+    "Grab — gõ tìm điểm đến \"houm yoga\", danh sách kết quả kèm khoảng cách",
+    "Grab — chọn điểm đón trên bản đồ, ô ghi chú cho tài xế",
+    "Grab — danh sách loại xe kèm giá, thẻ Visa và nút đặt xe",
+    "Grab — chọn cùng lúc 2 loại xe, tuyến đường, nút \"Search 2 ride types\"",
+    "Grab — sheet thông báo tự bật AudioProtect, giữ bật hoặc tắt",
+    "Grab — đang tìm xe từ 2 loại, gợi ý thêm loại xe khác",
+    "Grab — \"Connecting you with drivers\", vòng quét xe quanh điểm đón",
+    "Grab — \"Driver found\", chờ tài xế xác nhận trên bản đồ",
+    "Grab — tài xế đã nhận: ảnh, xe, đánh giá, đến sau 3 phút",
+    "Grab — sheet báo tài xế thấy vị trí bạn đang chờ, nút \"Got It\"",
+    "Grab — \"Driver is on the way\", nút chat và gọi tài xế"
+   ]
   },
   {
    "source": "mobbin",
@@ -68,7 +83,24 @@ REF_LOAD({
     "tip",
     "rating"
    ],
-   "fetched": "2026-12-16"
+   "fetched": "2026-12-16",
+   "alts": [
+    "Uber — trang Services: lưới Ride, Reserve, Hourly và giao hàng",
+    "Uber — \"Plan your ride\": ô điểm đón/điểm đến, gợi ý sân bay",
+    "Uber — \"Plan your ride\" đang gõ điểm đến, danh sách gợi ý",
+    "Uber — bottom sheet chọn đi ngay hay hẹn giờ (Now/Later)",
+    "Uber — \"Gathering options\", tuyến đường và khung xương danh sách xe",
+    "Uber — \"Choose a ride\": UberX, UberXL, Comfort, Share kèm giá",
+    "Uber — \"Confirm the pickup spot\", ghim điểm đón trên bản đồ",
+    "Uber — \"Confirming your ride\", bản đồ và thẻ đang tải",
+    "Uber — \"Connecting you to a driver\", tuyến đường và thanh tiến trình",
+    "Uber — đang nối tài xế, thẻ \"Did you know\" về UberX Share",
+    "Uber — \"Pickup in 3 min\": thông tin tài xế, xe, ô ghi chú đón",
+    "Uber — \"Pickup in 1 min\", xe sắp tới điểm đón trên bản đồ",
+    "Uber — đang chở, \"Dropoff at 7:45 PM\" kèm banner khuyến mãi",
+    "Uber — xe đang chạy tới điểm đến, giờ trả khách dự kiến",
+    "Uber — sheet cuối chuyến: thêm tiền tip và đánh giá sao"
+   ]
   },
   {
    "source": "mobbin",
@@ -100,7 +132,24 @@ REF_LOAD({
     "price",
     "rating"
    ],
-   "fetched": "2026-12-18"
+   "fetched": "2026-12-18",
+   "alts": [
+    "Waymo — trang đầu báo xe tới trong 12 phút, ô \"Where to\", chip Add home/work",
+    "Waymo — ô tìm điểm đến, bàn phím mở, nút \"Set on map\"",
+    "Waymo — kết quả tìm \"Union\" kèm icon loại địa điểm và khoảng cách",
+    "Waymo — bản đồ tuyến tới Japanese Village Plaza, bảng dưới đang tải skeleton",
+    "Waymo — 19 phút tới điểm đón, chip giờ đón ASAP/09:55/10:05, nút \"Request ride\"",
+    "Waymo — bảng đặt xe mở rộng, giờ đón và trả, nút \"+ Add stop\"",
+    "Waymo — bottom sheet \"Payment failed\" bảo chọn phương thức thanh toán khác",
+    "Waymo — \"Finding the best car\", đường đi bộ chấm tới điểm đón",
+    "Waymo — \"See you in 3 min\", thẻ xe có biển số",
+    "Waymo — thẻ xe I-PACE, 4 chỗ, báo camera trong xe đang bật, giờ đón và trả",
+    "Waymo — đang đi, 21 phút tới nơi, nút \"Pull over\"",
+    "Waymo — đang đi, thêm nút Edit, Add stop, Share",
+    "Waymo — tới nơi, chỉ đường đi bộ tới đích, nút Adjust drop-off và Open boot",
+    "Waymo — tới nơi, thêm nút \"Pull ahead\" và giá chốt US$16.06",
+    "Waymo — \"Thank you!\", chấm sao chuyến đi, nút Dismiss"
+   ]
   }
  ],
  "report": {

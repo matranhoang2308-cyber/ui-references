@@ -3,19 +3,19 @@ MANIFEST = [
   "kind": "components",
   "slug": "button",
   "title": "Button",
-  "count": 118
+  "count": 127
  },
  {
   "kind": "components",
   "slug": "popover",
   "title": "Popover",
-  "count": 50
+  "count": 58
  },
  {
   "kind": "components",
   "slug": "text-input",
   "title": "Text input",
-  "count": 72
+  "count": 82
  },
  {
   "kind": "patterns",
