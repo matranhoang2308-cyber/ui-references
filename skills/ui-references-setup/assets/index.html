@@ -54,23 +54,24 @@
   .report .sum b { display: block; font-size: 22px; font-weight: 600; color: #18181b; }
   .report h3 { display: flex; align-items: center; gap: 10px; font-size: 16px; margin: 28px 0 12px; padding-bottom: 8px; border-bottom: 1px solid #d4d4d8; }
   .report h3 i { font-style: normal; width: 26px; height: 26px; border-radius: 50%; background: #f4f4f5; display: grid; place-items: center; font-size: 13px; }
-  .report table { width: 100%; border-collapse: collapse; table-layout: fixed; }
-  .report th, .report td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid #e4e4e7; }
-  .report th { font-size: 12px; font-weight: 500; color: #71717a; }
+  .report table { width: 100%; table-layout: fixed; border-collapse: separate; border-spacing: 0; border: 1px solid #e4e4e7; border-radius: 12px; overflow: hidden; }
+  .report th, .report td { text-align: left; vertical-align: top; padding: 12px 16px; border-bottom: 1px solid #e4e4e7; }
+  .report th + th, .report td + td { border-left: 1px solid #e4e4e7; }
+  .report tbody tr:last-child td { border-bottom: 0; }
+  .report th { font-size: 13px; font-weight: 600; color: #18181b; background: #f8fafc; }
   .report th small { display: block; font-weight: 400; }
   .report td.row { width: 18%; font-weight: 600; font-size: 13px; }
   .report td.cite { width: 64px; }
   .report .none { color: #a1a1aa; }
   .it { padding: 10px 0; border-top: 1px solid #f4f4f5; }
   .it:first-of-type, td > .it { border-top: 0; padding: 0; }
-  .it .h { margin: 0; font-weight: 600; font-size: 14px; display: flex; gap: 6px; }
-  .it .h::before { content: attr(data-icon); width: 16px; flex: none; text-align: center; }
-  .it .d { margin: 2px 0 0 22px; font-size: 13px; color: #71717a; line-height: 1.5; }
+  .it .h { margin: 0; font-weight: 600; font-size: 14px; }
+  .it .h::after { content: attr(data-icon); margin-left: 6px; }
+  .it .d { margin: 2px 0 0; font-size: 13px; color: #71717a; line-height: 1.5; }
   .it .d b { color: #18181b; font-weight: 600; }
-  .it .ev { margin-left: 22px; }
   td > .it .h { font-size: 13px; }
   .t-do { color: #16a34a; } .t-dont { color: #dc2626; } .t-gap .h { color: #a1a1aa; }
-  .it.t-do .h, .it.t-dont .h { color: #18181b; } .it.t-do .h::before { color: #16a34a; } .it.t-dont .h::before { color: #dc2626; }
+  .it.t-do .h, .it.t-dont .h { color: #18181b; } .it.t-do .h::after { color: #16a34a; } .it.t-dont .h::after { color: #dc2626; }
   .tldr { margin: 4px 0 14px; padding: 14px 18px; background: #f4f4f5; border-radius: 10px; font-size: 15px; line-height: 1.55; }
   .tldr small { display: block; font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: #71717a; margin-bottom: 4px; }
   .tldr b { font-weight: 600; }
@@ -79,14 +80,11 @@
   .bars b { font-weight: 600; text-align: right; }
   .bars p { grid-column: 1 / -1; margin: 0 0 2px; font-size: 12px; color: #71717a; }
   ol.src small { color: #71717a; }
-  .dodont { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; margin-top: 14px; }
-  .dodont > div { border-left: 3px solid; padding-left: 14px; }
-  .dodont h4 { margin: 0 0 6px; font-size: 12px; }
-  .do-box { border-color: #86efac; } .dont-box { border-color: #fca5a5; }
+  .report table.dodont { margin-top: 14px; }
   .ev { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
   .goal { background: #f4f4f5; border-radius: 8px; padding: 10px 14px; margin-bottom: 14px; }
   .goal small { display: block; font-size: 12px; color: #71717a; }
-  .goal .it .h { font-size: 15px; } .goal .it .h::before, .stages .it .h::before { display: none; } .goal .it .d, .goal .it .ev, .stages .it .d, .stages .it .ev { margin-left: 0; }
+  .goal .it .h { font-size: 15px; } .goal .it .h::after, .stages .it .h::after { display: none; }
   .stages { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 22px; counter-reset: st; }
   .stages > div { position: relative; counter-increment: st; }
   .stages > div::before { content: counter(st, decimal-leading-zero); font-size: 12px; color: #a1a1aa; }
@@ -209,7 +207,8 @@ function card(topic, d) {
 // Hierarchy: tone counts on top, numbered parts, then items = bold name (icon by tone) + grey text (**x** = bold) + evidence.
 // Colour only on icons: tones from conventions' report_tones; "gap" = not in the data, grey.
 // Evidence: refs [n] into sources, and shots "item:screen" shown as thumbnails that open the viewer on that screen.
-// layout "dodont": entries without do/dont first (full width), then a "do" and a "dont" column (titles from the part).
+// layout "dodont": entries without do/dont first (full width), then a 2-column table "do" | "dont" (titles from the part),
+//   row n pairs the n-th do with the n-th dont so the rows line up. Tone icons sit after the heading text.
 // layout "table": name | text (+ shots) | refs.
 // layout "naming": bar chart of the names design systems use (component items of this topic, counted per design
 //   system, spellings merged like the badges), then a table (camps: which big systems use which name; advice: tone do).
@@ -241,12 +240,11 @@ function drawReport(topic) {
   const bars = () => names.length ? `<div class="bars" role="list"><p>Số design system dùng mỗi tên, tự đếm từ ${new Set(topic.items.filter(d => d.type === "component").map(d => d.owner)).size} design system (gộp viết hoa, viết liền)</p>` +
     names.map(g => `<span role="listitem">${esc(g.name)}</span><i style="--w:${100 * g.n / names[0].n}%"></i><b>${g.n}</b>`).join("") + `</div>` : "";
   const dodont = (list, part) => {
-    const box = tone => {
-      const rows = list.filter(e => e.tone === tone);
-      return rows.length ? `<div class="${tone}-box"><h4 class="t-${tone}">${esc(part[tone])}</h4>${rows.map(e => item(e)).join("")}</div>` : "";
-    };
+    const dos = list.filter(e => e.tone === "do"), donts = list.filter(e => e.tone === "dont");
+    const cell = e => `<td>${e ? item(e) : ""}</td>`;
     return list.filter(e => !["do", "dont"].includes(e.tone)).map(e => item(e)).join("") +
-      `<div class="dodont">${box("do")}${box("dont")}</div>`;
+      (dos.length || donts.length ? `<table class="dodont"><thead><tr><th>${esc(part.do)}</th><th>${esc(part.dont)}</th></tr></thead><tbody>` +
+        Array.from({ length: Math.max(dos.length, donts.length) }, (_, n) => `<tr>${cell(dos[n])}${cell(donts[n])}</tr>`).join("") + `</tbody></table>` : "");
   };
   const table = (list, part) => `<table><thead><tr><th colspan="2">${esc(part.col)}</th><th style="width:64px">Nguồn</th></tr></thead><tbody>` +
     list.map(e => `<tr><td colspan="2">${item(e, false)}</td><td class="cite">${cite(e)}</td></tr>`).join("") + `</tbody></table>`;
@@ -262,7 +260,7 @@ function drawReport(topic) {
   const label = Object.values(cfg.parts).find(p => p.layout === "dodont") || {};
   const count = t => all.filter(e => e.tone === t).length;
   const sum = Object.keys(tones).filter(count).map(t =>
-    `<div>${esc(t === "gap" ? CONVENTIONS.report_gap_label : label[t] || t)}<b class="t-${t}">${count(t)}</b></div>`).join("");
+    `<div>${esc(t === "gap" ? CONVENTIONS.report_gap_label : label[t] || t)} <span class="t-${t}">${tones[t]}</span><b>${count(t)}</b></div>`).join("");
   const journey = (list, part) => `<div class="goal"><small>${esc(part.goal)}</small>${item(list[0])}</div>` +
     `<div class="stages">${list.slice(1).map(e => `<div>${item(e)}</div>`).join("")}</div>`;
   const groups = (list, part) => {  // one row per group of items (apps), one column per aspect used in any row

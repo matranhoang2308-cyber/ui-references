@@ -47,19 +47,19 @@ Mỗi phần hiện theo `layout` của nó:
 
 | layout | Hiển thị |
 |---|---|
-| `dodont` | Ý không có `tone` do/dont (kể cả `gap`) lên đầu, full chiều rộng; rồi 2 cột: ý `tone: "do"` và ý `tone: "dont"`. Tên hai cột lấy từ `do`, `dont` của phần |
+| `dodont` | Ý không có `tone` do/dont (kể cả `gap`) lên đầu, full chiều rộng; rồi **bảng 2 cột**: ý `tone: "do"` và ý `tone: "dont"`, hàng thứ n ghép ý nên thứ n với ý không nên thứ n cho thẳng hàng. Tên hai cột lấy từ `do`, `dont` của phần |
 | `table` | Bảng: ý (cột đầu, tên cột lấy từ `col`) · Nguồn |
 | `naming` | Biểu đồ cột: số design system dùng mỗi tên, **trang tự đếm** từ các item `type: "component"` (gộp viết hoa, viết liền như badge). Bên dưới là bảng như `table`: các "phe" (tên nào được design system lớn nào dùng) và lời khuyên chọn tên (`tone: "do"`) |
 | `matrix` | Bảng so sánh: mỗi hàng 1 bước, tiêu chí hoặc trạng thái (`name` của hàng), mỗi cột 1 mục của chủ đề (app), mỗi ô là 1 ý. Mục không có thì hiện "–" |
 | `journey` | Ý đầu là goal của người dùng (ô xám, nhãn lấy từ `goal` của phần), các ý sau là giai đoạn hành trình, xếp ngang có đánh số |
 | `groups` | Bảng trường phái: mỗi hàng 1 cụm app giống nhau về cách làm (`name`, `items` = số thứ tự các app), cột App rồi mỗi cột 1 mặt so sánh (`cells`, ví dụ Tính năng, Cách tiếp cận người dùng, Logic xử lý). **Mỗi app thuộc đúng 1 cụm**: thêm app mà chưa xếp cụm thì `check` báo FAIL |
 
-**Phân cấp hiển thị.** Đầu khối: tóm tắt `tldr` (nếu nhóm có `tldr` trong `reports`), rồi ô đếm số ý theo từng `tone`. Mỗi phần có số thứ tự. Mỗi ý gồm:
-- `name`: tiêu đề ngắn 3 đến 6 chữ, in đậm, có icon theo `tone` (✓ xanh, ✗ đỏ, ? xám). **Bắt buộc** ở mọi ý, kể cả ô của matrix.
+**Phân cấp hiển thị.** Đầu khối: tóm tắt `tldr` (nếu nhóm có `tldr` trong `reports`), rồi ô đếm số ý theo từng `tone`, nhãn kèm icon của tone (Nên ✓, Không nên ✗, Thiếu dữ liệu ?). Mỗi phần có số thứ tự. Mỗi ý gồm:
+- `name`: tiêu đề ngắn 3 đến 6 chữ, in đậm, icon theo `tone` đặt **sau chữ** (✓ xanh, ✗ đỏ, ? xám; trung tính không có icon). **Bắt buộc** ở mọi ý, kể cả ô của matrix.
 - `text`: chi tiết, chữ nhỏ màu xám. Viết `**từ khoá**` để in đậm (chỉ cú pháp này).
 - Ảnh bằng chứng nằm dòng riêng bên dưới.
 
-**Màu chỉ ở icon**, nền luôn trắng. Chỉ gắn `tone` cho ý thật sự nổi bật (khoảng 1 đến 3 ý mỗi phần), còn lại để trung tính. `tone: "gap"` = dữ liệu không cho thấy (ví dụ không có màn lỗi), cần research thêm.
+**Màu chỉ ở icon**, nền luôn trắng. Mọi bảng trong report cùng một kiểu: viền bo góc, hàng tiêu đề nền xám nhạt, có đường chia giữa các cột. Chỉ gắn `tone` cho ý thật sự nổi bật (khoảng 1 đến 3 ý mỗi phần), còn lại để trung tính. `tone: "gap"` = dữ liệu không cho thấy (ví dụ không có màn lỗi), cần research thêm.
 
 **Bằng chứng.** Mỗi ý phải có ít nhất một trong hai (trừ ý `tone: "gap"`):
 - `refs`: số `[n]` trỏ tới danh sách nguồn ở cuối (tài liệu, guideline).
