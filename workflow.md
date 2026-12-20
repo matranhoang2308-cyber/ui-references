@@ -47,14 +47,20 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - mô tả: Người dùng nêu component hoặc flow cần tìm
 - ai làm: Con người
 - tag: Research
-- nối tới: Crawl component.gallery, Tìm trên Mobbin
+- nối tới: Tìm trang trên component.gallery, Tìm trên Mobbin
 
 ### Research component
 - nhóm: Component
 - mô tả: Mẫu từ các design system và màn app thật trên Mobbin
 
+#### Tìm trang trên component.gallery
+- mô tả: refs.py find <tên>: tên chính, tên gọi khác, tên trong ví dụ (trang gộp)
+- ai làm: Claude + skill ui-research
+- tag: Research
+- nối tới: Crawl component.gallery
+
 #### Crawl component.gallery
-- mô tả: refs.py crawl <slug>, chỉ lưu metadata và link
+- mô tả: refs.py crawl <slug>, trang gộp thì crawl <tên> --from <trang>, chỉ lưu metadata và link
 - ai làm: Claude + skill ui-research
 - tag: Research
 - thư mục: references/components/
@@ -134,12 +140,12 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - mô tả: Ghi report, kiểm toàn kho, người dùng duyệt
 
 ### Ghi report
-- mô tả: refs.py report, chặn report sai khuôn và nguồn thừa
+- mô tả: refs.py report, chặn report sai khuôn, nguồn thừa và link không trả 200
 - ai làm: Claude
 - tag: Report, Kiểm tra
 
 ### Check toàn kho
-- mô tả: refs.py check phải ok mọi chủ đề
+- mô tả: refs.py check phải ok mọi chủ đề, kiểm cả link nguồn (--offline để bỏ qua)
 - ai làm: Claude
 - tag: Kiểm tra
 
@@ -147,11 +153,18 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - mô tả: Xem trên index.html, chốt hoặc trả về
 - ai làm: Con người
 - tag: Duyệt
-- nối tới: Commit mốc, Xem từng màn, Viết Mô tả component
+- nối tới: Ghi steps.md, Xem từng màn, Viết Mô tả component
+
+### Ghi steps.md
+- mô tả: Thêm 1 mục lên đầu steps.md: ngày, prompt nguyên văn, kết quả, lưu ý, câu ship đề xuất
+- ai làm: Claude
+- tag: Duyệt
+- thư mục: steps.md
+- nối tới: Commit mốc
 
 ### Commit mốc
-- mô tả: Chỉ commit khi người dùng bảo
-- ai làm: Claude
+- mô tả: Claude đề xuất ship "<nội dung>", chỉ commit khi người dùng gõ "ship"
+- ai làm: Con người
 - tag: Duyệt
 
 ## Trang xem tham khảo
@@ -169,6 +182,12 @@ tags: Setup, Research, Report, Kiểm tra, Duyệt
 - nhóm: Dùng chung
 - loại: công cụ
 - mô tả: Nguồn màn và flow, qua MCP plugin
+
+## Danh mục nguồn NN/g và Laws of UX
+- nhóm: Dùng chung
+- loại: công cụ
+- mô tả: refs.py index tải tên + url mỗi tháng, find-source tra offline
+- thư mục: skills/ui-references-setup/assets/source-index.json
 
 ## Docs design system
 - nhóm: Dùng chung

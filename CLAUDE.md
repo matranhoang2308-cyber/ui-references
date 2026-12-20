@@ -12,3 +12,5 @@ Kho tham khảo UI gom từ component.gallery và Mobbin. Xem tất cả ở `re
 - Sửa `refs.py` thì chạy `self-test`.
 - Chỉ tạo file đang thật sự cần, không tạo sẵn file cho tương lai.
 - Dữ liệu chỉ để tham khảo: chỉ lưu metadata và link về trang gốc. Ảnh component.gallery hiển thị từ link gốc, không tải về.
+- Mỗi lần research, viết report hoặc sửa quy trình xong thì thêm 1 mục **lên trên cùng** `steps.md`: ngày, prompt người dùng gõ (nguyên văn), kết quả (file tạo/sửa, chủ đề, số mục), điểm cần lưu ý, câu commit đề xuất.
+- Không tự commit. Cuối mỗi lần đề xuất 1 câu ngắn để người dùng chạy: `ship "<nội dung>"`. Chỉ commit và push khi người dùng gõ "ship".

@@ -4,17 +4,21 @@ Source of truth: the `ui-references-setup` skill (scripts/refs.py). Projects hol
 
 Usage (always from the project root):
   python3 <skill>/scripts/refs.py sync                        # set up / update references/ + tools/ from the skill, data untouched
-  python3 tools/refs.py crawl button tabs                     # component.gallery -> components/<slug>/
+  python3 tools/refs.py find chip [--all]                     # which component.gallery page holds it (name, alias, example names)
+  python3 tools/refs.py crawl button tabs [--force]           # component.gallery -> components/<slug>/ (pages cached 30 days)
+  python3 tools/refs.py crawl chip --from badge               # merged page: only the examples named chip
   python3 tools/refs.py add patterns/onboarding items.json    # items from any source (Mobbin…) -> <kind>/<slug>/
   python3 tools/refs.py report components/text-input r.json  # set/replace a topic's report (items untouched)
-  python3 tools/refs.py check                                 # validate every topic, rebuild manifest
+  python3 tools/refs.py check [--offline]                     # validate every topic + source links (200 only), rebuild manifest
+  python3 <skill>/scripts/refs.py index                       # refresh the NN/g + Laws of UX list (monthly), then sync
+  python3 tools/refs.py find-source skeleton screens          # look up a real NN/g / Laws of UX url offline
   python3 tools/refs.py self-test
 
 Every write goes through save_topic(): validate -> merge by url (never drops) -> write data.js -> rebuild manifest.
 component.gallery: robots.txt respected, 1 request / DELAY s, metadata only, images hotlinked (ai-train=no).
 Mobbin: image links expire after 30 days, so `add` downloads them into <kind>/<slug>/img/.
 """
-import datetime, glob, hashlib, http.client, json, os, re, sys, time, urllib.request, urllib.robotparser
+import datetime, glob, hashlib, http.client, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
 from html.parser import HTMLParser
 
 BASE = "https://component.gallery"
@@ -205,8 +209,8 @@ def write_topic(path, topic):
         f.write("REF_LOAD(" + json.dumps(topic, ensure_ascii=False, indent=1).replace("</", "<\\/") + ");\n")
     return path
 
-def save_report(target, report_file):
-    """Set or replace the report of an existing topic. Items are never touched."""
+def save_report(target, report_file, net=True):
+    """Set or replace the report of an existing topic. Items are never touched. Source links are checked first."""
     kind, slug = target.strip("/").split("/")
     path = topic_file(kind, slug)
     if not os.path.exists(path):
@@ -214,6 +218,8 @@ def save_report(target, report_file):
     report = json.load(open(report_file, encoding="utf-8"))
     topic = read_topic(path)
     validate_report(f"{kind}/{slug}", report, kind, topic["items"])
+    if net:
+        report_links(f"{kind}/{slug}", report)
     topic["report"] = report
     write_topic(path, topic)
     print(f"{kind}/{slug}: report saved -> {os.path.relpath(path, ROOT)}")
@@ -227,8 +233,8 @@ def build_manifest():
     print(f"manifest: {len(rows)} topics, {sum(r['count'] for r in rows)} items")
 
 
-def check():
-    """Re-validate every topic on disk; local images must exist."""
+def check(net=False):
+    """Re-validate every topic on disk; local images must exist; with net, report source links must answer 200."""
     bad = 0
     for path in sorted(glob.glob(os.path.join(REF, "*", "*", "data.js"))):
         t = read_topic(path)
@@ -243,11 +249,16 @@ def check():
                     if not p.startswith("http") and not os.path.exists(os.path.join(folder, p))]
             if lost:
                 raise ValueError(f"{t['kind']}/{t['slug']}: missing local images {lost}")
+            if net and "report" in t:
+                report_links(f"{t['kind']}/{t['slug']}", t["report"])
             print(f"ok   {t['kind']}/{t['slug']}: {len(t['items'])} items{' + report' if 'report' in t else ''}")
         except ValueError as e:
             bad += 1
             print("FAIL", e)
     build_manifest()
+    note = index_age_note()
+    if note:
+        print(note)
     return bad
 
 
@@ -369,30 +380,223 @@ def component_urls():
     xml = get(BASE + "/sitemap-0.xml")
     return sorted(set(re.findall(r"<loc>(https://component\.gallery/components/[^/<]+/)</loc>", xml)))
 
+# Cache: parsed pages in tools/cache/ (git-ignored), reused for CACHE_DAYS so nothing is fetched twice.
+CACHE = os.path.join(ROOT, "tools", "cache")
+CACHE_DAYS = 30
+_robots = None
 
-def crawl(slugs):
-    rp = urllib.robotparser.RobotFileParser()
-    rp.parse(get(BASE + "/robots.txt").splitlines())
+def polite_get(url):
+    """component.gallery fetch: robots.txt respected, DELAY after every request."""
+    global _robots
+    if _robots is None:
+        _robots = urllib.robotparser.RobotFileParser()
+        _robots.parse(get(BASE + "/robots.txt").splitlines())
+    if not _robots.can_fetch(UA, url):
+        raise ValueError(f"robots.txt disallows {url}")
+    body = get(url)
+    time.sleep(DELAY)
+    return body
+
+def cached(name, fetch, force=False):
+    """Read tools/cache/<name>.json if younger than CACHE_DAYS, else run fetch() and store it."""
+    path = os.path.join(CACHE, name + ".json")
+    if not force and os.path.exists(path):
+        data = json.load(open(path, encoding="utf-8"))
+        if (datetime.date.today() - datetime.date.fromisoformat(data["fetched"])).days <= CACHE_DAYS:
+            return data
+    data = dict(fetch(), fetched=datetime.date.today().isoformat())
+    os.makedirs(CACHE, exist_ok=True)
+    json.dump(data, open(path, "w", encoding="utf-8"), ensure_ascii=False)
+    return data
+
+def page(slug, force=False):
+    return cached(slug, lambda: parse(polite_get(f"{BASE}/components/{slug}/")), force)
+
+def parse_list(html):
+    """component.gallery/components/: every card = slug, name, example count, aliases (the italic line)."""
+    out = []
+    for chunk in html.split("<h2")[1:]:
+        m = re.search(r'<a href="/components/([a-z0-9-]+)/?"[^>]*>([^<]+)</a>', chunk[:600])
+        if not m:
+            continue
+        alias = re.search(r"<p[^>]*\bitalic\b[^>]*>([^<]*)</p>", chunk)
+        out.append({"slug": m[1], "name": clean(m[2]),
+                    "aliases": [clean(a) for a in alias[1].split(",") if clean(a)] if alias else []})
+    return out
+
+def name_hit(term, name):
+    """Does an example/page name mean <term>? One word: a whole word of the name (plural ok), so "tab"
+    is not "Table". Several words: the merged key contains it ("text field" ~ "TextField")."""
+    ign = conventions()["name_merge_ignore"]
+    key = lambda t: "".join(ch for ch in t.lower() if ch not in ign)
+    t = key(term)
+    if len(term.split()) > 1:
+        return t in key(name)
+    words = re.findall(r"[a-z0-9]+", re.sub(r"([a-z])([A-Z])", r"\1 \2", name).lower())
+    return any(w in (t, t + "s", t + "es") for w in words)
+
+def find(term, scan_all=False, force=False):
+    """Which component.gallery pages hold <term>: by main name, by alias (merged page), by example names."""
+    pages = cached("_list", lambda: {"pages": parse_list(polite_get(BASE + "/components/"))}, force)["pages"]
+    if scan_all:
+        for n, p in enumerate(pages, 1):
+            print(f"\r[{n}/{len(pages)}] {p['slug']:30}", end="", flush=True)
+            page(p["slug"], force)
+        print()
+    hits = []
+    for p in pages:
+        how = ("tên chính" if name_hit(term, p["name"]) else
+               "tên gọi khác" if any(name_hit(term, a) for a in p["aliases"]) else None)
+        if how is None and not os.path.exists(os.path.join(CACHE, p["slug"] + ".json")):
+            continue
+        ex = page(p["slug"])["examples"]
+        matched = [e for e in ex if name_hit(term, e["name"])]
+        if how is None and matched:
+            how = "tên trong ví dụ"
+        if how:
+            hits.append((p, how, len(matched), len(ex)))
+    for p, how, m, n in hits:
+        cmd = f"crawl {p['slug']}" if how == "tên chính" else f"crawl {re.sub(r'[^a-z0-9]+', '-', term.lower()).strip('-')} --from {p['slug']}  (trang gộp)"
+        print(f"{p['slug']:24} {p['name']:24} khớp theo {how:16} {m}/{n} ví dụ tên \"{term}\"  -> {cmd}")
+    if not hits:
+        print(f"không thấy \"{term}\"" + ("" if scan_all else ": thử lại với --all để dò tên trong ví dụ của mọi trang"))
+    return hits
+
+def crawl(slugs, source=None, force=False):
+    """Whole pages; with source: only the examples of that (merged) page whose name means the slug."""
     urls = [f"{BASE}/components/{s}/" for s in slugs] or component_urls()
     today = datetime.date.today().isoformat()
     for n, url in enumerate(urls, 1):
         slug = url.rstrip("/").rsplit("/", 1)[-1]
-        if not rp.can_fetch(UA, url):
-            print("robots.txt disallows", url)
-            continue
         try:
-            page = parse(get(url))
-            if not page["examples"]:  # never touch good data with an empty result
-                print(f"[{n}/{len(urls)}] {slug}: 0 examples, skipped (page markup may have changed)")
-            else:
-                path = save_topic("components", slug, page["component"], to_items(page["examples"], today))
-                todo = "" if "report" in read_topic(path) else " (needs report)"
-                print(f"[{n}/{len(urls)}] {slug}: {len(page['examples'])} examples -> {os.path.relpath(path, ROOT)}{todo}")
+            pg = page(source or slug, force)
+            examples, title = pg["examples"], pg["component"]
+            if source:
+                term = slug.replace("-", " ")
+                examples, title = [e for e in examples if name_hit(term, e["name"])], term.capitalize()
+            if not examples:  # never touch good data with an empty result
+                print(f"[{n}/{len(urls)}] {slug}: 0 examples, skipped" + ("" if source else " (page markup may have changed)"))
+                continue
+            path = save_topic("components", slug, title, to_items(examples, today))
+            todo = "" if "report" in read_topic(path) else " (needs report)"
+            frm = (f" from merged page {source} ({len(examples)}/{len(pg['examples'])}): cite "
+                   f"{BASE}/components/{source}/ in the report, not its guidelines") if source else ""
+            print(f"[{n}/{len(urls)}] {slug}: {len(examples)} examples -> {os.path.relpath(path, ROOT)}{todo}{frm}")
         except Exception as e:
             print(f"[{n}/{len(urls)}] FAIL {url}: {e}")
-        time.sleep(DELAY)
     build_manifest()
 
+# --- source index (NN/g, Laws of UX) and link check -----------------------------------------------
+# A local list of article/law names + urls (no content), so reports cite real pages instead of guessed urls.
+# Lives in the skill (assets/source-index.json), synced to references/. Refresh about once a month.
+
+INDEX_MAX_AGE = 30  # days
+
+class Links(HTMLParser):
+    """Every <a href> with its text."""
+    def __init__(self):
+        super().__init__()
+        self.links, self.cur = [], None
+
+    def handle_starttag(self, tag, attrs):
+        if tag == "a":
+            self.cur = [dict(attrs), ""]
+
+    def handle_data(self, data):
+        if self.cur:
+            self.cur[1] += data
+
+    def handle_endtag(self, tag):
+        if tag == "a" and self.cur:
+            self.links.append((self.cur[0], clean(self.cur[1])))
+            self.cur = None
+
+def parse_nngroup(xml):
+    urls = re.findall(r"<loc>\s*(https://www\.nngroup\.com/articles/([a-z0-9-]+)/?)\s*</loc>", xml)
+    seen = {}
+    for url, slug in urls:
+        seen.setdefault(slug, url if url.endswith("/") else url + "/")
+    return [{"slug": k, "url": v} for k, v in seen.items()]
+
+LAWS_NAV = {"about", "articles", "book", "cards", "info"}  # site menu links on lawsofux.com, not laws
+
+def parse_lawsofux(html):
+    p = Links()
+    p.feed(html)
+    links = [(a, t) for a, t in p.links if t and re.fullmatch(r"(https://lawsofux\.com)?/[a-z0-9-]+/", a.get("href") or "")]
+    if any("data-page-link" in a for a, _ in links):  # the site marks law cards; use only those when present
+        links = [(a, t) for a, t in links if "data-page-link" in a]
+    laws = {}
+    for a, t in links:
+        slug = a["href"].rstrip("/").rsplit("/", 1)[-1]
+        if slug not in LAWS_NAV:
+            laws.setdefault(slug, {"name": t, "url": f"https://lawsofux.com/{slug}/"})
+    return list(laws.values())
+
+def index():
+    """Refresh assets/source-index.json from nngroup.com/sitemap.xml and lawsofux.com (names + urls only)."""
+    out = os.path.join(SKILL, "assets", "source-index.json")
+    if not os.path.isdir(os.path.dirname(out)) or not os.path.exists(os.path.join(SKILL, "assets", "index.html")):
+        raise SystemExit("index must run from the skill: python3 <skill>/scripts/refs.py index, then sync")
+    try:
+        nng = parse_nngroup(get("https://www.nngroup.com/sitemap.xml"))
+        time.sleep(DELAY)
+        laws = parse_lawsofux(get("https://lawsofux.com/"))
+    except OSError as e:  # URLError included
+        raise SystemExit(f"index: không tải được ({getattr(e, 'reason', e)}). Cần mạng tới www.nngroup.com và "
+                         "lawsofux.com: chạy trong Terminal của bạn, hoặc thêm 2 host vào danh sách cho phép.")
+    if len(nng) < 500 or len(laws) < 10:  # page changed or blocked: keep the old file
+        raise SystemExit(f"index looks wrong ({len(nng)} NN/g articles, {len(laws)} laws): old file kept")
+    data = {"fetched": datetime.date.today().isoformat(), "nngroup": nng, "lawsofux": laws}
+    json.dump(data, open(out, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    print(f"source-index.json: {len(nng)} NN/g articles, {len(laws)} Laws of UX. Now run sync.")
+
+def read_index():
+    path = os.path.join(REF, "source-index.json")
+    return json.load(open(path, encoding="utf-8")) if os.path.exists(path) else None
+
+def index_age_note():
+    idx = read_index()
+    if not idx:
+        return "source-index: chưa có. Chạy python3 <skill>/scripts/refs.py index rồi sync"
+    age = (datetime.date.today() - datetime.date.fromisoformat(idx["fetched"])).days
+    return f"source-index: tải {age} ngày trước, nên tải lại (refs.py index rồi sync)" if age > INDEX_MAX_AGE else ""
+
+def find_source(words, idx=None):
+    """Offline lookup: every word must appear in the article slug or law name."""
+    idx = idx or read_index()
+    if not idx:
+        raise SystemExit(index_age_note())
+    key = lambda t: re.sub(r"[^a-z0-9]+", " ", t.lower())
+    ws = [key(w).strip() for w in words if key(w).strip()]
+    rows = [("Laws of UX", l["name"], l["url"]) for l in idx["lawsofux"]] + \
+           [("NN/g", a["slug"].replace("-", " "), a["url"]) for a in idx["nngroup"]]
+    return [r for r in rows if all(w in key(r[1]) for w in ws)]
+
+def check_links(urls):
+    """GET each url once. Returns (broken: [(url, status)], unreachable: [(url, reason)]).
+    Only 200 is good. Broken = the site answered with another status. Unreachable = no answer
+    (blocked by the network allowlist, timeout): not proof the page is gone, so never dropped for it."""
+    broken, unreachable = [], []
+    for url in dict.fromkeys(urls):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": UA}), timeout=15) as r:
+                if r.status != 200:
+                    broken.append((url, r.status))
+        except urllib.error.HTTPError as e:
+            broken.append((url, e.code))
+        except Exception as e:
+            unreachable.append((url, str(getattr(e, "reason", e))[:60]))
+    return broken, unreachable
+
+def report_links(where, report):
+    """Check a report's source urls; raise on broken links, print unreachable hosts."""
+    broken, unreachable = check_links(s["url"] for s in report.get("sources", []))
+    if unreachable:
+        hosts = sorted({urllib.parse.urlparse(u).netloc for u, _ in unreachable})
+        print(f"warn {where}: {len(unreachable)} link không kiểm được (mạng chặn?): {', '.join(hosts)}")
+    if broken:
+        raise ValueError(f"{where}: broken source links (only 200 is kept): " + "; ".join(f"{u} -> {c}" for u, c in broken))
 
 # --- set up / update a project from the skill ---------------------------------------------------
 
@@ -402,7 +606,9 @@ def sync(root=None):
     if not os.path.exists(os.path.join(SKILL, "assets", "index.html")):
         raise SystemExit("sync must run from the skill: python3 <skill>/scripts/refs.py sync")
     import shutil
-    for src, dst in SYNCED:
+    for src, dst in SYNCED + [("assets/source-index.json", "references/source-index.json")]:
+        if not os.path.exists(os.path.join(SKILL, src)):  # source index exists only after the first `index`
+            continue
         os.makedirs(os.path.dirname(os.path.join(root, dst)), exist_ok=True)
         shutil.copyfile(os.path.join(SKILL, src), os.path.join(root, dst))
         print("synced", dst)
@@ -486,19 +692,19 @@ def self_test():
         return r
     rep = sample("patterns")
     json.dump(rep, open(f, "w"))
-    save_report("patterns/signup", f)
+    save_report("patterns/signup", f, net=False)
     json.dump(sample("patterns", 3), open(f, "w"))
-    save_report("patterns/login", f)
+    save_report("patterns/login", f, net=False)
     save_topic("patterns", "signup", "Signup", [dict(items[1], url="https://more.io")])
     t = read_topic(topic_file("patterns", "signup"))
     assert t["report"] == rep and len(t["items"]) == 2, t  # merging items keeps the report
     save_topic("components", "chip", "Chip", items)
     assert check() == 2  # chip has no report; signup's new item is in no group (review must be redone)
     json.dump(sample("patterns", 2), open(f, "w"))
-    save_report("patterns/signup", f)
+    save_report("patterns/signup", f, net=False)
     assert check() == 1
     json.dump(sample("components"), open(f, "w"))
-    save_report("components/chip", f)
+    save_report("components/chip", f, net=False)
     first = next(p for p, part in conventions()["reports"]["patterns"]["parts"].items() if part["layout"] == "dodont")
     step = next(p for p, part in conventions()["reports"]["patterns"]["parts"].items() if part["layout"] == "matrix")
     grp = next(p for p, part in conventions()["reports"]["patterns"]["parts"].items() if part["layout"] == "groups")
@@ -532,22 +738,53 @@ def self_test():
         except ValueError:
             pass
     assert check() == 0
+
+    # component.gallery list page + name matching for merged pages
+    lst = ('<h2 class="x"> <a href="/components/badge" class="primary-link">Badge</a> </h2><span>123</span>'
+           '<p class="text-sm italic"> Tag, Label, Chip </p><h2> <a href="/components/table/">Table</a></h2>')
+    assert parse_list(lst) == [{"slug": "badge", "name": "Badge", "aliases": ["Tag", "Label", "Chip"]},
+                               {"slug": "table", "name": "Table", "aliases": []}], parse_list(lst)
+    assert all(name_hit("chip", n) for n in ["Chip", "Chips", "Filter chip", "ChipGroup", "InputChip"])
+    assert not any(name_hit("chip", n) for n in ["Badge", "Chipmunk"]) and not name_hit("tab", "Table")
+    assert name_hit("text field", "TextField") and name_hit("text field", "Text Field Wrapper")
+
+    # source index: parsers read sitemap / home page; lookup is offline, every word must match
+    xml = ("<url><loc>https://www.nngroup.com/articles/skeleton-screens/</loc></url>"
+           "<url><loc>https://www.nngroup.com/articles/skeleton-screens/</loc></url>"
+           "<url><loc>https://www.nngroup.com/courses/ux-basics/</loc></url>")
+    assert parse_nngroup(xml) == [{"slug": "skeleton-screens", "url": "https://www.nngroup.com/articles/skeleton-screens/"}]
+    home = ('<a href="/about/">About</a><a href=https://lawsofux.com/fittss-law/ data-page-link>Fitts’s Law</a>'
+            '<a href="https://lawsofux.com/about/" data-page-link>About</a><a href="/hicks-law/">x</a><a href="/book/" data-page-link>Book</a>')
+    assert parse_lawsofux(home) == [{"name": "Fitts’s Law", "url": "https://lawsofux.com/fittss-law/"}]
+    idx = {"fetched": "2026-01-01", "nngroup": parse_nngroup(xml), "lawsofux": parse_lawsofux(home)}
+    assert [r[2] for r in find_source(["Skeleton", "screens"], idx)] == ["https://www.nngroup.com/articles/skeleton-screens/"]
+    assert [r[1] for r in find_source(["fitts"], idx)] == ["Fitts’s Law"] and not find_source(["skeleton", "law"], idx)
     print("self-test ok")
 
 
 if __name__ == "__main__":
     cmd, args = (sys.argv[1], sys.argv[2:]) if len(sys.argv) > 1 else ("", [])
-    if cmd in ("crawl", "add", "report", "check") and not os.path.isdir(REF):
+    if cmd in ("crawl", "find", "add", "report", "check") and not os.path.isdir(REF):
         raise SystemExit(f"No references/ in {ROOT}. Run from the project root, or set it up first: "
                          "python3 <skill>/scripts/refs.py sync")
+    flags = {a for a in args if a.startswith("--")}
     if cmd == "crawl":
-        crawl(args)
+        src = args[args.index("--from") + 1] if "--from" in args else None
+        slugs = [a for n, a in enumerate(args) if not a.startswith("--") and not (n and args[n - 1] == "--from")]
+        crawl(slugs, src, "--force" in flags)
+    elif cmd == "find" and [a for a in args if not a.startswith("--")]:
+        find(" ".join(a for a in args if not a.startswith("--")), "--all" in flags, "--force" in flags)
     elif cmd == "add" and len(args) in (2, 3):
         add(*args)
-    elif cmd == "report" and len(args) == 2:
-        save_report(*args)
+    elif cmd == "report" and len([a for a in args if a != "--offline"]) == 2:
+        save_report(*[a for a in args if a != "--offline"], net="--offline" not in args)
     elif cmd == "check":
-        sys.exit(1 if check() else 0)
+        sys.exit(1 if check(net="--offline" not in args) else 0)
+    elif cmd == "index":
+        index()
+    elif cmd == "find-source" and args:
+        for src, name, url in find_source(args)[:20]:
+            print(f"{src:10}  {name}  {url}")
     elif cmd == "sync":
         sync()
     elif cmd == "self-test":

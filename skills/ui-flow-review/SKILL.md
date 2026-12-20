@@ -11,6 +11,7 @@ Skill này chỉ nói **cách làm**. Khuôn report nằm trong dự án: `repor
 
 - **So sánh giữa các flow** trong cùng chủ đề, không đánh giá từng flow riêng lẻ.
 - **Mọi nhận xét phải có bằng chứng.** Nhận xét về màn hình dùng `shots` (`"<mục>:<màn>"`), nguyên tắc chung dùng `refs` tới nguồn (NN/g, Apple HIG, Material, Baymard…). Không thấy trên ảnh thì không viết.
+- **Link NN/g và Laws of UX lấy từ danh mục**, không đoán: `python3 tools/refs.py find-source <từ khoá>` (vd `find-source skeleton`, `find-source hick`). Không có trong danh mục thì không gắn. `refs.py report` tự kiểm mọi link trước khi ghi, chỉ giữ link trả 200.
 - **So theo cột app:** bước, tiêu chí và trạng thái đều là bảng matrix, mỗi app một cột.
 - **Tiêu chí tự do theo từng flow:** chọn 4 đến 7 tiêu chí quan trọng nhất với loại flow đó (ví dụ đặt xe: tốc độ đặt, minh bạch giá, rõ điểm đón, trạng thái chờ). Có thể dựa trên heuristic của NN/g nhưng không bắt buộc đủ 10.
 - **Mỗi ý = `name` + `text`:** `name` là tiêu đề 3 đến 6 chữ nói ý chính, `text` là chi tiết, in đậm từ khoá bằng `**…**`. Áp cả cho ô của matrix.

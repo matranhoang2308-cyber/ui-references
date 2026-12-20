@@ -4,3 +4,6 @@
 node_modules/
 dist/
 .claude/.cc-writes/
+
+# component.gallery page cache (refs.py find/crawl)
+tools/cache/

@@ -9,11 +9,13 @@ references/
   conventions.js             QUY ƯỚC CHUNG (nguồn duy nhất). refs.py và index.html đều đọc file này.
   index.html                 khung trang: menu trái, badge theo tên, ô tìm, phân trang. Không chứa dữ liệu, không chứa quy ước.
   manifest.js                danh sách chủ đề + số mục. Tự sinh, không sửa tay.
+  source-index.json          danh mục bài NN/g + luật Laws of UX (chỉ tên + url, ngày tải). Tra bằng find-source. Tải lại khoảng 1 tháng 1 lần.
   components/<slug>/data.js  phần tử UI (button, text-input…)
   patterns/<slug>/data.js    màn hình và luồng theo việc người dùng làm (login…)
   patterns/<slug>/img/       ảnh tải về của chủ đề đó (Mobbin)
 tools/
-  refs.py                    1 lệnh cho mọi bước: crawl, add, check, sync, self-test
+  cache/                     trang component.gallery đã tải (find, crawl), dùng lại 30 ngày. Không commit.
+  refs.py                    1 lệnh cho mọi bước: crawl, add, report, check, find-source, sync, index, self-test
 ```
 
 Mỗi chủ đề là 1 thư mục tự chứa đủ dữ liệu và ảnh của nó. `index.html` chỉ nạp `data.js` của chủ đề đang mở.
@@ -172,7 +174,7 @@ Làm đúng thứ tự này mỗi lần, dù nguồn nào.
    - Phần tử UI (`components/`): **2 nguồn song song, chung 1 trang**: component.gallery (cách design system gọi tên và thiết kế) và Mobbin `search_screens` (component trong app thật, `type: "screen"`). Không nói platform thì tìm cả `ios` và `web`, 2 lệnh song song, `limit` 4 đến 5 mỗi platform. Xem ảnh, bỏ kết quả lạc đề.
    - Màn hình hoặc luồng (`patterns/`): Mobbin, `search_screens` cho màn, `search_flows` cho luồng, ghi rõ `platform`.
 3. **Lấy dữ liệu:**
-   - component.gallery: `python3 tools/refs.py crawl <slug>`.
+   - component.gallery: **luôn `python3 tools/refs.py find <tên>` trước**, không đoán slug (site gộp nhiều tên vào 1 trang: Chip trong Badge, Snackbar trong Toast). Khớp theo tên chính thì `crawl <slug>`. Khớp theo tên gọi khác hoặc tên trong ví dụ (trang gộp) thì `crawl <tên> --from <trang>`: chỉ lấy ví dụ có tên khớp, không dùng hướng dẫn của trang gộp làm chuẩn, report ghi rõ lấy từ trang gộp nào. Không thấy thì thử `find <tên> --all`.
    - Mobbin hoặc nguồn khác: ghi kết quả thành 1 file JSON (danh sách item theo khuôn ở trên, `images` là link `image_url` bản gốc, `alts` viết sau khi xem từng ảnh: "<App> — <màn này làm gì>"), rồi `python3 tools/refs.py add <kind>/<slug> <file.json>`. Lệnh tự tải ảnh Mobbin về `img/`.
 4. **Viết report** (bắt buộc với mọi nhóm có trong `reports`; `crawl` in `(needs report)` cho chủ đề còn thiếu). `patterns/`: dùng skill `ui-flow-review`, viết lại mỗi khi chủ đề có thêm mục. `components/`:
    - Đọc tài liệu gốc của 5 đến 8 design system lớn có trong chủ đề (mở `url` của các item), cộng mô tả và mục Resources trên trang component.gallery.
@@ -182,12 +184,13 @@ Làm đúng thứ tự này mỗi lần, dù nguồn nào.
    - "Tóm tắt" (`tldr`): 1 đến 2 câu, component là gì và **điểm hay sai nhất**.
    - "Đặt tên": biểu đồ phân bố tên trang tự đếm, không cần viết. Viết các **phe**: mỗi ý 1 tên (`name`), `text` liệt kê design system lớn dùng tên đó (Material, Carbon, Polaris, Atlassian, Fluent, GOV.UK…), có nguồn. Cuối cùng 1 ý **lời khuyên** chọn tên nào (`tone: "do"`), có thể kèm tên prop/variant hay gặp.
    - Nguồn (`sources`): mỗi nguồn phải được ít nhất 1 ý trích, ghi `note` khi là bản tóm tắt bằng máy.
+   - Nguồn nguyên tắc chung (NN/g, Laws of UX): **tra `python3 tools/refs.py find-source <từ khoá>`**, chỉ dùng url có trong danh mục. Không đoán url từ trí nhớ. Không có trong danh mục thì không gắn.
    - "Best practice khi dùng": cách dùng đúng trong thiết kế thật (nội dung, bố cục, kích thước, accessibility, hành vi), mỗi dòng một thực hành, lấy từ tài liệu gốc. Không lặp lại ý nên/không nên ở "Dùng để làm gì".
-   - Ghi thành 1 file JSON theo khuôn ở trên, rồi `python3 tools/refs.py report <kind>/<slug> <file.json>`.
-5. **Kiểm tra:** `python3 tools/refs.py check`. Phải ra `ok` cho mọi chủ đề. Mở `index.html` xem chủ đề vừa thêm.
+   - Ghi thành 1 file JSON theo khuôn ở trên, rồi `python3 tools/refs.py report <kind>/<slug> <file.json>`. Lệnh **kiểm mọi url trong `sources`** trước khi ghi: chỉ link trả 200 được giữ; link trả mã khác (404, 500…) thì không ghi, sửa rồi chạy lại. Link không mở được (mạng chặn, quá giờ) chỉ cảnh báo kèm tên host, không bị xoá.
+5. **Kiểm tra:** `python3 tools/refs.py check`. Lệnh kiểm cả link nguồn như trên; không có mạng thì thêm `--offline`. Danh mục nguồn cũ hơn 30 ngày thì `check` nhắc tải lại. Phải ra `ok` cho mọi chủ đề. Mở `index.html` xem chủ đề vừa thêm.
 6. **Chốt:** đổi quy ước hay khuôn thì sửa README này trong cùng lần. Commit nếu cần lưu mốc.
 
-Sandbox của Claude chỉ ra mạng tới các host trong **Allowed egress hosts** (cấu hình third-party của Claude app). Cần có: `component.gallery`, `mobbin.com`, `bytescale.mobbin.com` (nơi chứa ảnh Mobbin).
+Sandbox của Claude chỉ ra mạng tới các host trong **Allowed egress hosts** (cấu hình third-party của Claude app). Cần có: `component.gallery`, `mobbin.com`, `bytescale.mobbin.com` (nơi chứa ảnh Mobbin). Để `index` và bước kiểm link chạy được trong sandbox còn cần `www.nngroup.com`, `lawsofux.com` và host docs của các design system được trích; nếu chưa có thì chạy 2 lệnh đó trong Terminal của bạn.
 
 Mọi lần ghi đều qua `save_topic()`: kiểm tra khuôn → ghép theo `url` (không xoá mục cũ) → ghi `data.js` → cập nhật `manifest.js`. Dữ liệu sai khuôn bị chặn trước khi ghi.
 
@@ -209,10 +212,15 @@ Mỗi thứ chỉ nằm ở 1 chỗ, muốn đổi thì sửa đúng chỗ đó.
 Chạy từ thư mục gốc dự án:
 
 ```bash
-python3 tools/refs.py crawl card tabs                    # component.gallery -> components/<slug>/
+python3 tools/refs.py find chip [--all]                  # trang component.gallery nào chứa "chip": theo tên chính, tên gọi khác, tên trong ví dụ
+python3 tools/refs.py crawl card tabs [--force]          # component.gallery -> components/<slug>/ (trang cache 30 ngày ở tools/cache/)
+python3 tools/refs.py crawl chip --from badge            # trang gộp: chỉ lấy ví dụ tên chip từ trang Badge
 python3 tools/refs.py add patterns/onboarding items.json # nguồn khác (Mobbin…) -> <kind>/<slug>/
 python3 tools/refs.py report components/text-input r.json # ghi/thay report của 1 chủ đề, không đụng items
-python3 tools/refs.py check                              # kiểm tra mọi chủ đề, cập nhật manifest
+python3 tools/refs.py report components/text-input r.json --offline # như trên, bỏ qua kiểm link (không có mạng)
+python3 tools/refs.py check [--offline]                  # kiểm tra mọi chủ đề + link nguồn (chỉ 200), cập nhật manifest
+python3 tools/refs.py find-source skeleton screens       # tra url NN/g / Laws of UX trong danh mục offline (mọi từ phải khớp)
+python3 <skill>/scripts/refs.py index                    # chỉ chạy từ skill, khoảng 1 tháng 1 lần: tải lại danh mục NN/g + Laws of UX, rồi sync
 python3 tools/refs.py self-test                          # chạy sau khi sửa refs.py
 python3 <skill>/scripts/refs.py sync                     # chỉ chạy từ skill ui-references-setup: chép quy ước, template, script mới nhất vào dự án, không đụng dữ liệu
 ```

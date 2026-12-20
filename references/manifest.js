@@ -7,6 +7,12 @@ MANIFEST = [
  },
  {
   "kind": "components",
+  "slug": "chip",
+  "title": "Chip",
+  "count": 19
+ },
+ {
+  "kind": "components",
   "slug": "popover",
   "title": "Popover",
   "count": 58

@@ -15,16 +15,25 @@ Skill này chỉ nói **cách làm**. Quy ước và quy trình nằm trong dự
 
 ## Lấy dữ liệu theo nguồn
 
-**component.gallery** (`components/`):
+**component.gallery** (`components/`). **Luôn chạy `find` trước, không đoán slug**: site gộp nhiều tên vào 1 trang (Chip nằm trong Badge, Snackbar trong Toast, Stepper trong Progress indicator).
 
 ```bash
-python3 tools/refs.py crawl <slug> [<slug>…]
+python3 tools/refs.py find <tên>            # dò tên chính, tên gọi khác, tên trong ví dụ (trang đã cache)
+python3 tools/refs.py find <tên> --all      # không thấy: tải đủ ~60 trang một lần (~3 phút, cache 30 ngày) rồi dò lại
 ```
+
+`find` in mỗi trang khớp và **khớp theo cách nào**, kèm lệnh nên chạy:
+- **tên chính** → `python3 tools/refs.py crawl <slug>`: lấy cả trang như bình thường.
+- **tên gọi khác** hoặc **tên trong ví dụ** = **trang gộp** → `python3 tools/refs.py crawl <tên> --from <trang>`: chỉ lấy các ví dụ có tên khớp. **Không** dùng hướng dẫn, mô tả, Resources của trang gộp làm chuẩn cho component này (chúng viết cho tên chính, vd hướng dẫn Badge nói về nhãn tĩnh, không đúng với chip bấm được). Đọc docs gốc của các design system trong các ví dụ đã lấy. Trong report, nguồn component.gallery là url trang gộp, `note` ghi "trang gộp <Tên>: chỉ dùng N ví dụ tên <tên>".
+- Không thấy cả khi `--all`: bỏ component.gallery, chỉ dùng Mobbin, không phải lỗi.
+
+Trang tải về được cache ở `tools/cache/` 30 ngày (`--force` để tải mới); robots.txt và nghỉ 3 giây giữa 2 lần tải vẫn giữ.
 
 Mọi component **bắt buộc** có report theo khuôn chung (bước "Viết report" trong README), không có ngoại lệ. `check` báo FAIL nếu thiếu, nên crawl xong là viết report ngay:
 
 - Mở `url` của 5 đến 8 design system lớn trong chủ đề (Material, Carbon, Atlassian, Polaris, GOV.UK, Fluent…), đọc phần usage, states, anatomy.
 - Mỗi ý phải trích nguồn bằng số `refs`. Không có nguồn thì không viết.
+- Nguồn nguyên tắc chung (NN/g, Laws of UX): tra `python3 tools/refs.py find-source <từ khoá>`, chỉ dùng url có trong danh mục, không đoán từ trí nhớ. `report` tự kiểm mọi link trước khi ghi: link trả khác 200 bị chặn; link mạng không tới được thì chỉ cảnh báo.
 - Viết đúng khuôn hiển thị trong README (mục Report): mọi ý có `name` (tiêu đề ngắn) và `text` (chi tiết, `**từ khoá**` để in đậm); chỉ gắn `tone` cho ý nổi bật, thiếu thông tin thì `tone: "gap"`.
 
 ```bash
