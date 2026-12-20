@@ -4,6 +4,33 @@ Mỗi lần research, viết report hoặc sửa quy trình xong thì thêm 1 m�
 
 ---
 
+## 2026-12-20 · Sơ đồ "Cách hoạt động" trong README
+
+**Prompt:**
+
+> Vẽ cho tôi cấu trúc của tree workflow này theo dạng sơ đồ được không, ví chọn vô cái nào sẽ mở ra nội dung cái đó, để dễ dàng quản lý
+>
+> ý là dạng vẽ nhánh mũi tên đồ ắ, có làm được không, cách nó chạy dạng flow
+>
+> tôi cần vẽ workflow cách flow này hoạt động cho người khác nhìn sẽ hiểu nó hoạt động ra sao, đừng để mấy cái như commit gốc làm gì, cái đó chỉ tôi cần biết thôi
+>
+> không, có cách này đưa vào lên phần github trong phần mô tả không
+
+**Kết quả:**
+
+- `README.md` (gốc): thêm mục "Cách hoạt động", sơ đồ Mermaid (GitHub tự vẽ) + 6 dòng giải thích từng bước.
+- Sơ đồ dành cho người ngoài: bỏ phần nội bộ (sync, self-test, steps.md, commit, tên lệnh refs.py).
+
+**Lưu ý:**
+
+- README gốc không phải bản chép, `refs.py` không đọc hay ghi file này, không ảnh hưởng flow.
+- Có 2 chỗ mô tả quy trình: `workflow.md` (chi tiết) và sơ đồ README (gọn). Đổi bước người ngoài thấy được thì sửa cả hai. Người dùng chọn không thêm quy tắc này vào `CLAUDE.md`.
+- GitHub không cho bấm khối Mermaid mở nội dung, nên giải thích nằm ở danh sách dưới sơ đồ.
+
+**Commit:** `ship "README: sơ đồ cách hoạt động"`
+
+---
+
 ## 2026-12-20 · Danh mục nguồn, trang gộp component.gallery, steps.md
 
 **Prompt:**

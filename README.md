@@ -4,6 +4,35 @@ Kho tham khảo UI cho designer: component từ [component.gallery](https://comp
 
 Việc research và viết report do Claude Code làm qua 3 skill trong `skills/`. Mọi quy ước nằm ở một chỗ, nên lần research nào cũng ra cùng một khuôn.
 
+## Cách hoạt động
+
+```mermaid
+flowchart TD
+  A([Chọn chủ đề<br/>component hay flow?]):::nguoi
+  A --> B[Gom mẫu component<br/>design system + app thật]:::ai
+  A --> C[Gom flow app thật<br/>đủ mọi màn, đúng thứ tự]:::ai
+  B --> D[Phân tích component<br/>dùng khi nào, đặt tên]:::ai
+  C --> E[Đánh giá flow<br/>so sánh giữa các app]:::ai
+  D --> F[Viết report<br/>mỗi ý kèm nguồn]:::ai
+  E --> F
+  F --> G{{Kiểm tra tự động<br/>đủ khuôn, link còn sống}}:::may
+  G --> H([Xem và duyệt<br/>trên trang tham khảo]):::nguoi
+  H -. chưa ổn .-> D
+  H -. chưa ổn .-> E
+  classDef nguoi fill:#FAECE7,stroke:#993C1D,color:#4A1B0C
+  classDef ai fill:#EEEDFE,stroke:#534AB7,color:#26215C
+  classDef may fill:#E1F5EE,stroke:#0F6E56,color:#04342C
+```
+
+Màu: cam là người làm, tím là AI làm, xanh là máy tự kiểm tra.
+
+- **Chọn chủ đề:** component (button, chip…) hoặc flow (đặt xe, đăng nhập…).
+- **Gom mẫu:** component lấy từ component.gallery, tài liệu design system và app thật trên Mobbin; flow lấy trọn luồng nhiều app trên Mobbin.
+- **Phân tích / Đánh giá:** component thì dùng khi nào, trạng thái, đặt tên, nên và không nên; flow thì so sánh các app, điều học được và cần tránh.
+- **Report:** mỗi ý trỏ về nguồn, không có nguồn thì không viết.
+- **Kiểm tra tự động:** report sai khuôn hoặc link hỏng bị chặn, không vào được kho.
+- **Xem và duyệt:** mọi thứ hiện trên `references/index.html`, chưa ổn thì làm lại phần phân tích.
+
 ## Xem
 
 Clone repo rồi mở `references/index.html` (bấm đúp, không cần server). Menu trái liệt kê mọi chủ đề và số mục.
