@@ -4,6 +4,36 @@ Mỗi lần research, viết report hoặc sửa quy trình xong thì thêm 1 m�
 
 ---
 
+## 2026-12-21 · 4 flow cho DE05: huỷ, an toàn, lịch sử, thanh toán và đánh giá
+
+**Prompt:**
+
+> có các flow luôn luôn chưa
+
+> có làm luôn
+
+**Kết quả:**
+
+- Mobbin iOS `search_flows`, mỗi chủ đề 3 flow đủ màn, tên và alt tiếng Việt, 57 ảnh tải về `img/`:
+  - `patterns/ride-cancel`: Bolt, Lyft, inDrive.
+  - `patterns/ride-safety`: Lyft, inDrive, Careem.
+  - `patterns/ride-history`: inDrive, Careem, Bolt.
+  - `patterns/ride-payment-rating`: Grab, Gojek, Freenow.
+- Report "Đánh giá flow" cho cả 4, làm song song bằng 4 subagent (chỉ viết JSON); ghi kho qua `refs.py add` và `report`.
+- `de05-output.md`: thêm 4 nguồn ở đầu file, bảng "Flow đầy đủ sau chuyến và khi có sự cố" ở phần 2, cập nhật phần 5.
+- `check --offline` ok 20 chủ đề, 874 mục. Trang xem: ảnh đủ, report hiện.
+
+**Lưu ý:**
+
+- Subagent chỉ xem được 3/4 màn Lyft an toàn; đã mở cả 4 ảnh soát lại, mô tả khớp.
+- Mobbin không trả `ai_usage_notice` cho các lần tìm flow này.
+- Chưa có trên Mobbin: màn đếm ngược SOS, trang link chia sẻ, form báo sự cố, mã ticket, thanh toán lỗi, nhánh 1–3 sao.
+- Repo đang công khai: ship sẽ đưa thêm 57 ảnh Mobbin lên công khai.
+
+**Commit đề xuất:** `ship "DE05: 4 flow huỷ, an toàn, lịch sử, thanh toán"`
+
+---
+
 ## 2026-12-21 · 4 component cho DE05: rating, radio button, list, avatar
 
 **Prompt:**

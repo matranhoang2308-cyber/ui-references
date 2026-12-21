@@ -1,9 +1,13 @@
 # DE05 · Đặt xe chở khách: report flow và component list
 
-Nguồn: PRD và SRS của đề DE05 (đọc toàn bộ), cùng 2 report "Đánh giá flow" trong kho:
+Nguồn: PRD và SRS của đề DE05 (đọc toàn bộ), cùng 6 report "Đánh giá flow" trong kho:
 
 - `patterns/ride-booking`: 3 flow đặt xe đầy đủ của Grab, Uber, Waymo.
 - `patterns/ride-edge-states`: 20 màn ngoại lệ (tìm lâu, huỷ, bị huỷ, an toàn, hoá đơn) của 8 app.
+- `patterns/ride-cancel`: 3 flow huỷ chuyến của Bolt, Lyft, inDrive.
+- `patterns/ride-safety`: 3 flow an toàn và SOS của Lyft, inDrive, Careem.
+- `patterns/ride-history`: 3 flow lịch sử chuyến và báo sự cố của inDrive, Careem, Bolt.
+- `patterns/ride-payment-rating`: 3 flow thanh toán và đánh giá của Grab, Gojek, Freenow.
 
 ## Tóm tắt
 
@@ -87,6 +91,17 @@ Lấy từ chủ đề `ride-edge-states` (20 màn iOS của Bolt, Lyft, Gojek, 
 | Hoá đơn (SCR-06, SCR-08) | Gojek liệt kê từng phí, có nút Need help và Download bill. Lyft ghi giá chuyến kèm km và phút. Freenow tách Price breakdown thành màn riêng | Component Dòng giá: mỗi phí có tên và số tiền, có nút Báo sự cố |
 
 **Vẫn chưa tìm được trên Mobbin:** màn hết giờ mà không có tài xế (MSG-11) và đồng hồ phí chờ (MSG-17). Hai màn này thiết kế theo SRS.
+
+### Flow đầy đủ sau chuyến và khi có sự cố
+
+Lấy từ 4 chủ đề flow, mỗi chủ đề 3 app, xem đủ từng màn theo thứ tự.
+
+| Flow | App làm thế nào | Áp dụng vào DE05 | Còn thiếu |
+| --- | --- | --- | --- |
+| Huỷ chuyến (`ride-cancel`) | Bolt ghi **đúng số phí** ngay trong hộp thoại. Lyft nói rõ "huỷ miễn phí" và hỏi lý do **sau khi** đã huỷ, bỏ qua được. inDrive giữ khách qua 3 bảng liên tiếp (cần tránh, dễ thành deceptive pattern) | MSG-27 ghi số tiền hoặc "Miễn phí vì…", có thể kèm đếm ngược 2 phút miễn phí. Nút chính Giữ chuyến, chỉ giữ khách **một lần**. Lý do ngắn, hỏi sau, bỏ qua được. Xong thì toast rồi về màn chính | |
+| An toàn, SOS (`ride-safety`) | Chỉ Lyft có bước chống bấm nhầm: chọn cách nhờ giúp rồi **trượt** để gửi. inDrive: liên hệ khẩn cấp có chấm đỏ, màn trống ghi "thêm tối đa 5". Careem: chip Safety cố định, tách riêng "Report safety issue". Lyft và Careem đặt quảng cáo gần nút an toàn (cần tránh) | MSG-20 (giữ 2 giây + đếm ngược 3 giây) chặt hơn Lyft, giữ theo SRS. Bảng an toàn không có quảng cáo. Màn trống liên hệ khẩn cấp theo inDrive | Màn đếm ngược, trang mở link chia sẻ, MSG-23 |
+| Lịch sử, báo sự cố (`ride-history`) | inDrive có dòng lịch sử tốt nhất: ngày, A→B, giá, chip "You cancelled", nút Đặt lại / Chuyến về. Careem tách thanh toán theo nguồn, có "Report a problem" ngay từ chuyến. Bolt có danh sách loại sự cố tốt nhưng đẩy FAQ lên trước | Dòng lịch sử theo inDrive. Báo sự cố mở từ chi tiết chuyến, chọn loại trước. Không trộn dịch vụ khác vào danh sách, không để nút đỏ "Xoá khỏi lịch sử" nổi bật | Form báo sự cố, mã ticket (MSG-32), giới hạn 24 giờ / 7 ngày |
+| Thanh toán, đánh giá (`ride-payment-rating`) | Freenow đặt tổng tiền + Price breakdown ngay trên màn đánh giá, tip mặc định 0 €, có nút chữ Skip, chấm 4 sao thì hiện chip lý do. Grab cộng tip vào tổng trong hoá đơn nhưng chen quảng cáo giữa form (cần tránh). Gojek ghi nghĩa thang "1 là thất vọng, 5 là tuyệt vời" nhưng chỉ có 1 mức tip | Màn SCR-08 theo Freenow: tổng tiền ở đầu, tip mặc định 0, bỏ qua được. Ghi nghĩa 2 đầu thang sao. Không app nào bắt buộc nhập lý do, DE05 cũng không nên bắt | Thanh toán lỗi, đổi sang tiền mặt, nhánh 1–3 sao |
 
 ## 3. Nên làm theo hướng nào, tại sao
 
@@ -177,6 +192,7 @@ Chi tiết và nguồn nằm trong report của từng component trong kho (`ref
 ## 5. Còn thiếu, cần làm tiếp
 
 - **Đã research ngoại lệ** (`ride-edge-states`, 20 màn). Còn thiếu màn hết giờ mà không có tài xế và đồng hồ phí chờ: có thể thử tìm trên Android hoặc web.
+- **Đã research 4 flow sau chuyến và sự cố** (huỷ, an toàn, lịch sử, thanh toán và đánh giá). Còn thiếu các màn ghi ở cột "Còn thiếu" phần 2: thiết kế theo SRS.
 - **Đã research đủ 13 component chung.** 15 component riêng cho đặt xe không có trên component.gallery; tham khảo ảnh trong `ride-booking` và `ride-edge-states`.
 - **Hỏi lại người ra đề, hoặc ghi giả định trong bài nộp:**
   - Tip khi chấm đúng 3 sao: BR-38 cho phép, UC-11 thì không.

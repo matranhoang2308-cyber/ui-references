@@ -91,8 +91,32 @@ MANIFEST = [
  },
  {
   "kind": "patterns",
+  "slug": "ride-cancel",
+  "title": "Đặt xe: huỷ chuyến",
+  "count": 3
+ },
+ {
+  "kind": "patterns",
   "slug": "ride-edge-states",
   "title": "Đặt xe: trạng thái ngoại lệ",
   "count": 20
+ },
+ {
+  "kind": "patterns",
+  "slug": "ride-history",
+  "title": "Đặt xe: lịch sử và báo sự cố",
+  "count": 3
+ },
+ {
+  "kind": "patterns",
+  "slug": "ride-payment-rating",
+  "title": "Đặt xe: thanh toán và đánh giá",
+  "count": 3
+ },
+ {
+  "kind": "patterns",
+  "slug": "ride-safety",
+  "title": "Đặt xe: an toàn và SOS",
+  "count": 3
  }
 ];
