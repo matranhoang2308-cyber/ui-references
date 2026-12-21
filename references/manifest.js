@@ -1,6 +1,24 @@
 MANIFEST = [
  {
   "kind": "components",
+  "slug": "alert",
+  "title": "Alert",
+  "count": 117
+ },
+ {
+  "kind": "components",
+  "slug": "avatar",
+  "title": "Avatar",
+  "count": 46
+ },
+ {
+  "kind": "components",
+  "slug": "bottom-sheet",
+  "title": "Bottom sheet",
+  "count": 9
+ },
+ {
+  "kind": "components",
   "slug": "button",
   "title": "Button",
   "count": 127
@@ -13,15 +31,51 @@ MANIFEST = [
  },
  {
   "kind": "components",
+  "slug": "list",
+  "title": "List",
+  "count": 75
+ },
+ {
+  "kind": "components",
+  "slug": "modal",
+  "title": "Modal",
+  "count": 91
+ },
+ {
+  "kind": "components",
   "slug": "popover",
   "title": "Popover",
   "count": 58
  },
  {
   "kind": "components",
+  "slug": "radio-button",
+  "title": "Radio button",
+  "count": 94
+ },
+ {
+  "kind": "components",
+  "slug": "rating",
+  "title": "Rating",
+  "count": 28
+ },
+ {
+  "kind": "components",
+  "slug": "skeleton",
+  "title": "Skeleton",
+  "count": 39
+ },
+ {
+  "kind": "components",
   "slug": "text-input",
   "title": "Text input",
   "count": 82
+ },
+ {
+  "kind": "components",
+  "slug": "toast",
+  "title": "Toast",
+  "count": 50
  },
  {
   "kind": "patterns",
@@ -34,5 +88,11 @@ MANIFEST = [
   "slug": "ride-booking",
   "title": "Ride booking",
   "count": 3
+ },
+ {
+  "kind": "patterns",
+  "slug": "ride-edge-states",
+  "title": "Đặt xe: trạng thái ngoại lệ",
+  "count": 20
  }
 ];

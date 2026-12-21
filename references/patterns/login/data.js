@@ -8,7 +8,7 @@ REF_LOAD({
    "type": "screen",
    "platform": "ios",
    "owner": "ElevenLabs",
-   "name": "Login with email",
+   "name": "Đăng nhập bằng email",
    "url": "https://mobbin.com/screens/f8b661ab-91f4-4730-9ef4-214120b9a84f",
    "images": [
     "img/elevenlabs.jpg"
@@ -27,7 +27,7 @@ REF_LOAD({
    "type": "screen",
    "platform": "ios",
    "owner": "Blinkist",
-   "name": "Log in",
+   "name": "Đăng nhập",
    "url": "https://mobbin.com/screens/d5d7fe5a-d4ff-4dd5-928c-725522c6f6ec",
    "images": [
     "img/blinkist.jpg"
@@ -48,7 +48,7 @@ REF_LOAD({
    "type": "flow",
    "platform": "ios",
    "owner": "Insight Timer",
-   "name": "Logging in",
+   "name": "Đăng nhập",
    "url": "https://mobbin.com/flows/a9e723c3-9a4b-4578-b1ea-c9b91c1102e6",
    "images": [
     "img/insight-1.jpg",
@@ -71,7 +71,7 @@ REF_LOAD({
    "type": "flow",
    "platform": "ios",
    "owner": "Fiverr",
-   "name": "Logging in",
+   "name": "Đăng nhập",
    "url": "https://mobbin.com/flows/01aec28d-5a4e-4bbb-8608-e7732b71fba9",
    "images": [
     "img/fiverr-1.jpg",

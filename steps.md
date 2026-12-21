@@ -4,6 +4,108 @@ Mỗi lần research, viết report hoặc sửa quy trình xong thì thêm 1 m�
 
 ---
 
+## 2026-12-21 · 4 component cho DE05: rating, radio button, list, avatar
+
+**Prompt:**
+
+> làm tiếp 4 cái còn lại đi
+
+**Kết quả:**
+
+- `find` rồi `crawl` component.gallery: rating 19, radio-button 85 (radio group nằm trong trang này), list 67, avatar 38 ví dụ.
+- Mobbin iOS + web, tên và alt tiếng Việt: rating 9, radio-button 9, list 8, avatar 8.
+- Report cho cả 4: rating 12 nguồn, radio-button 12, list 13, avatar 8. Làm song song bằng 4 subagent; subagent chỉ viết file JSON, mọi lần ghi kho vẫn qua `refs.py add` và `report`.
+- `de05-output.md`: cột Kho đủ "có" cho 13 component chung, bảng áp dụng thêm List, Radio group, Rating, Avatar.
+- `check --offline` ok 16 chủ đề, 862 mục. Trang xem: ảnh đủ, report hiện.
+
+**Lưu ý:**
+
+- Các nguồn không thống nhất chuyện chọn sẵn một radio: NN/g và Atlassian khuyên chọn sẵn, GOV.UK và Carbon thì không. Với SCR-03: không chọn sẵn loại xe đắt nhất.
+- Avatar không có bài NN/g hay Laws of UX nào khớp trong danh mục.
+- Repo đang công khai: ship sẽ đưa thêm 34 ảnh Mobbin lên công khai.
+
+**Commit:** `ship "4 component DE05: rating, radio button, list, avatar"`
+
+---
+
+## 2026-12-21 · 5 component cho DE05: alert, modal, bottom sheet, toast, skeleton
+
+**Prompt:**
+
+> bạn đã làm cả component chưa
+>
+> làm tiếp 5 component đầu tiên
+
+**Kết quả:**
+
+- `find` rồi `crawl` component.gallery: alert 108, modal 82, toast 41, skeleton 30 ví dụ; bottom sheet là trang gộp, `crawl bottom-sheet --from drawer` lấy 3 ví dụ.
+- Mobbin iOS + web (tên và alt tiếng Việt): alert 9, modal 9, toast 9, skeleton 9, bottom sheet 6 (web chỉ có 1 vì các kết quả còn lại là drawer trượt bên).
+- Report đủ phần cho cả 5 (5 đến 9 nguồn mỗi cái, NN/g lấy từ danh mục). Làm song song bằng 5 subagent; subagent chỉ viết file JSON vào `/tmp/claude/de05-comp/`, mọi lần ghi kho vẫn qua `refs.py add` và `report`.
+- `de05-output.md`: cột Kho đổi thành "có" cho 5 component, thêm bảng "Rút ra từ research 5 component chung".
+- `check --offline` ok 12 chủ đề, 619 mục. Trang xem: ảnh đủ, report hiện, không lỗi console.
+
+**Lưu ý:**
+
+- Sandbox chặn host tài liệu, nên bước kiểm link chỉ cảnh báo, không loại link nào. Tài liệu được đọc qua WebFetch.
+- Material m3, Spectrum, Workday, Fluent (trang dựng bằng JS, 404 hoặc 403) không đọc được, nên không dùng làm nguồn. Bottom sheet dùng tài liệu Material Components Android trên GitHub và Apple HIG (đọc bản JSON).
+- Repo đang công khai: ship sẽ đưa thêm 42 ảnh Mobbin lên công khai.
+
+**Commit:** `ship "5 component DE05: alert, modal, bottom sheet, toast, skeleton"`
+
+---
+
+## 2026-12-21 · Đặt xe: trạng thái ngoại lệ
+
+**Prompt:**
+
+> Research tiếp
+>
+> A. Chủ đề mới
+>
+> phần này viết bằng tiếng việt được không phần mô tả của mỗi screen ấy
+
+**Kết quả:**
+
+- Chủ đề mới `patterns/ride-edge-states` "Đặt xe: trạng thái ngoại lệ": 20 màn iOS từ Mobbin (Bolt 4, Lyft 3, Gojek 3, inDrive 3, Freenow 3, Careem 2, Grab 1, Tesla Robotaxi 1), mỗi màn có alt. Report đủ 7 phần, 3 nguồn NN/g lấy từ danh mục.
+- `de05-output.md`: thêm bảng "Tình huống ngoại lệ", 2 quyết định mới ở mục hướng làm, cập nhật nguồn và việc còn thiếu.
+- `check --offline` ok 7 chủ đề, 313 mục.
+- Đổi tên 20 màn sang tiếng Việt (vd "Cancel with fee" thành "Huỷ có phí"), ghi lại qua `refs.py add` (ghép theo url, giữ ảnh và report).
+- Theo prompt "Đổi luôn": đổi tên mục `ride-booking` ("Booking a ride" thành "Đặt xe") và `login` ("Log in", "Logging in" thành "Đăng nhập"). Tag vẫn để tiếng Anh.
+
+**Lưu ý:**
+
+- Tách chủ đề riêng vì gộp vào `ride-booking` sẽ làm bảng so sánh thêm hơn 10 cột. Cột bảng so sánh là màn đại diện của mỗi app, ô trỏ ảnh các màn khác của cùng app.
+- Chưa tìm được màn hết giờ mà không có tài xế (MSG-11) và đồng hồ phí chờ (MSG-17).
+- Link NN/g không kiểm được trong sandbox (mạng chặn), nhưng lấy từ danh mục nên đúng url.
+- Repo đang công khai: commit này đưa thêm 20 ảnh Mobbin lên công khai.
+
+**Commit:** `ship "Đặt xe: trạng thái ngoại lệ, cập nhật DE05"`
+
+---
+
+## 2026-12-21 · DE05 Đặt xe: report flow và component list
+
+**Prompt:**
+
+> (ảnh đề bài) 2. Chuẩn bị tài liệu để vibecode. Với flow đã chọn (1 trong 8 bài) đọc hiểu các tài liệu: PRD: mục tiêu, phạm vi, user story của flow; SRS / đặc tả: rule nghiệp vụ, validation, trạng thái, case lỗi. Sau đó sử dụng workflow đã build ở buổi 2 để research: Flow chi tiết; Tổng hợp các UI Component dự định sẽ build. Output: Report của flow, nên làm theo hướng nào, tại sao? Component list dự định build (liệt kê)
+>
+> bạn đã đọc cái đó rồi thì tôi cần bạn làm phần output giúp tôi
+
+**Kết quả:**
+
+- Tạo `de05-output.md`: flow chi tiết (sơ đồ màn, ma trận trạng thái, tình huống), so sánh Grab, Uber, Waymo từ kho, hướng chọn kèm lý do, 28 component (13 chung, 15 riêng), việc còn thiếu.
+- Nguồn: PRD, SRS và PHAN-TICH.md của đề DE05 (thư mục scratch ngoài repo), report `patterns/ride-booking`.
+
+**Lưu ý:**
+
+- Không kéo thêm dữ liệu vào kho. Các trạng thái không tìm được tài xế, tài xế huỷ, SOS, hoá đơn chưa có tham khảo, cần research tiếp.
+- Kho mới có 4 trong 28 component (button, chip, popover, text input).
+- Repo đang công khai: file chỉ có chữ, không có ảnh Mobbin.
+
+**Commit:** `ship "DE05: report flow và component list"`
+
+---
+
 ## 2026-12-20 · Sơ đồ "Cách hoạt động" trong README
 
 **Prompt:**

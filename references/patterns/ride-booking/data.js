@@ -8,7 +8,7 @@ REF_LOAD({
    "type": "flow",
    "platform": "ios",
    "owner": "Grab",
-   "name": "Booking a ride",
+   "name": "Đặt xe",
    "url": "https://mobbin.com/flows/ff2ffe10-d665-482a-852b-797df8d7a228",
    "images": [
     "img/grab-cb1afa-1.jpg",
@@ -55,7 +55,7 @@ REF_LOAD({
    "type": "flow",
    "platform": "ios",
    "owner": "Uber",
-   "name": "Booking a ride",
+   "name": "Đặt xe",
    "url": "https://mobbin.com/flows/c54d8dfb-8f67-4e82-afb6-7943d8886c5b",
    "images": [
     "img/uber-b5c78a-1.jpg",
@@ -107,7 +107,7 @@ REF_LOAD({
    "type": "flow",
    "platform": "ios",
    "owner": "Waymo",
-   "name": "Booking a ride",
+   "name": "Đặt xe",
    "url": "https://mobbin.com/flows/cc12cfa3-b0c0-4087-a293-f9eb23aa9333",
    "images": [
     "img/waymo-03d355-1.jpg",
