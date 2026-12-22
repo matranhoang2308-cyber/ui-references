@@ -4,6 +4,90 @@ Mỗi lần research, viết report hoặc sửa quy trình xong thì thêm 1 m�
 
 ---
 
+## 2026-12-22 · DE05 Phần B: 6 màn còn lại
+
+**Prompt:**
+
+> Làm tiếp 6 màn
+
+**Kết quả:**
+
+- Mobbin, 7 lần `search_screens` (iOS, riêng trang xem hành trình tìm trên web), xem từng ảnh, chọn 17 màn:
+  - `patterns/ride-chat` (mới, 5 màn): nhắn tin với tài xế của Bolt, inDrive, Uber, Gojek, Grab.
+  - `patterns/ride-share-trip` (mới, 3 màn web): trang theo dõi đơn của Uber Eats, DoorDash, sweetgreen.
+  - `patterns/ride-history` thêm 6 màn: form báo sự cố (Waymo, Lime, 7-Eleven), màn đã gửi có mã (Turo), lịch sử trống (Freenow, Lyft).
+  - `patterns/ride-payment-rating` thêm 1 màn: Careem chấm 4 sao hỏi điều cần cải thiện.
+  - `patterns/ride-edge-states` thêm 1 màn: Live Activity của Lyft trên màn khoá.
+- Report: 2 chủ đề mới do 2 subagent viết (chỉ viết JSON, tôi soát nguồn rồi ghi qua `refs.py report`); 3 chủ đề cũ viết lại trên nền report cũ.
+- `de05-output.md`: nguồn ở đầu file (8 report), bảng 9 flow, cột "Còn thiếu" phần 2, cột Kho của số 26, 31, 36, 37, 39, 40, phần 5.
+- `check --offline` ok 22 chủ đề, 900 mục. Trang xem: ảnh đủ, report hiện ở cả 5 chủ đề.
+
+**Lưu ý:**
+
+- Vẫn chưa tìm được, thiết kế theo SRS: nhánh ≤ 3 sao, trang link đã hết hạn (MSG-23), chat gửi lỗi và ẩn sau 30 phút, báo sự cố quá 7 ngày.
+- Trang xem hành trình chỉ có bản giao đồ ăn; DoorDash hiện họ tên và số điện thoại người nhận, trái BR-28, report ghi là cần tránh.
+- Nhiều màn lấy từ app khác ngành (Lime, 7-Eleven, Turo, Uber Eats, DoorDash, sweetgreen); đã ghi rõ trong alt và report.
+- Report ghi với `--offline`: sandbox chặn NN/g và Laws of UX nên chưa kiểm link; các link đều lấy từ danh mục nguồn.
+- Chưa làm phần tuỳ chọn (crawl header, empty-state, file-upload trên component.gallery).
+- Repo đang công khai: ship sẽ đưa thêm 17 ảnh Mobbin lên công khai.
+
+**Commit đề xuất:** `ship "DE05: khớp 40 component với Output, sửa chỗ lệch SRS"`
+
+---
+
+## 2026-12-22 · DE05 Phần B: 4 màn ưu tiên cao
+
+**Prompt:**
+
+> Làm Phần B
+
+**Kết quả:**
+
+- Mobbin iOS, 7 lần `search_screens`, xem từng ảnh, chọn 10 màn, tên và alt tiếng Việt:
+  - `patterns/ride-edge-states` thêm 5 màn (20 → 25): Grab mời thêm loại xe kèm giá, Uber báo hết xe (dịch vụ thuê xe), inDrive đồng hồ chờ, Grab thông báo nhắc phí chờ, Lyft trang luật phí chờ.
+  - `patterns/ride-payment-rating` thêm 3 màn: Zomato (giao đồ ăn) và GoPay (ví) báo thanh toán lỗi, Lyft thanh toán dự phòng.
+  - `patterns/ride-safety` thêm 2 màn: Runbuds (app chạy bộ) đếm ngược có nút huỷ, inDrive màn SOS có biển số.
+- Viết lại report 3 chủ đề trên nền report cũ: thêm trường phái, thay các ô "Không có trong ảnh" đã tìm được, thêm ý áp dụng.
+- `de05-output.md`: nguồn ở đầu file, bảng 9 flow, cột "Còn thiếu" phần 2, cột Kho của số 24, 27, 34, 36, phần 5.
+- `check --offline` ok 20 chủ đề, 884 mục. Trang xem: ảnh đủ, report hiện.
+
+**Lưu ý:**
+
+- Vẫn chưa tìm được, thiết kế theo SRS: hết 3 phút không có xe (MSG-11), đồng hồ chuyển từ miễn phí sang tính phí, đổi sang tiền mặt sau khi ví lỗi, màn SOS đã gửi.
+- 3 màn lấy từ app khác ngành (Zomato, GoPay, Runbuds) và 1 màn Uber thuê xe; đã ghi rõ trong alt và report.
+- Mobbin trả `ai_usage_notice` báo mức dùng AI cao trong tháng (đang beta nên không giới hạn).
+- Còn 6 màn ưu tiên vừa và thấp của Phần B chưa làm.
+- Repo đang công khai: ship sẽ đưa thêm 10 ảnh Mobbin lên công khai.
+
+**Commit đề xuất:** `ship "DE05: khớp 40 component với Output, sửa chỗ lệch SRS"`
+
+---
+
+## 2026-12-22 · DE05: khớp 40 component với Output, sửa chỗ lệch SRS (Phần A)
+
+**Prompt:**
+
+> đọc file .md xem còn thiếu và bổ sung
+
+(file `~/Downloads/cap-nhat-ui-references.md`, nằm ngoài kho)
+
+**Kết quả:**
+
+- `de05-output.md`, chỉ sửa file này:
+  - A1: thay 10 đoạn, đoạn nào cũng tìm thấy đúng 1 lần. Gồm số component, lý do huỷ hỏi trong hộp thoại (UC-10, BR-18), tối đa 3 liên hệ khẩn cấp (BR-29), SCR-07 là Đánh giá, bắt buộc lý do khi ≤ 3 sao (BR-39), ví lỗi, thứ tự build, câu hỏi mức sao hiện tip, thêm 2 câu hỏi và 6 giả định.
+  - A2: thêm bảng "9 flow: bước chính và cách xử lý khi có sự cố" vào trước phần 2.
+  - A3: thay bảng component bằng 40 dòng (13 chung, 18 riêng, 9 hỗ trợ), có thêm cột Thông báo.
+- Kiểm A4: đủ 40 dòng, đánh số 1–40, cột Thông báo có đủ MSG-01 tới MSG-35, không còn "28 component" và "Màn SCR-08 theo Freenow".
+
+**Lưu ý:**
+
+- Đã đối chiếu SRS trước khi sửa: BR-18, BR-29, BR-38, BR-39 và mã SCR-07, SCR-08 khớp với file hướng dẫn.
+- Chưa làm Phần B (10 màn còn thiếu, cần Mobbin) và Phần C.
+
+**Commit đề xuất:** `ship "DE05: khớp 40 component với Output, sửa chỗ lệch SRS"`
+
+---
+
 ## 2026-12-21 · 4 flow cho DE05: huỷ, an toàn, lịch sử, thanh toán và đánh giá
 
 **Prompt:**

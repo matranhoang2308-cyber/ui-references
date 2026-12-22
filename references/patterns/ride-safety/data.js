@@ -1,7 +1,7 @@
 REF_LOAD({
  "kind": "patterns",
  "slug": "ride-safety",
- "title": "Đặt xe: an toàn và SOS",
+ "title": "Ride safety",
  "items": [
   {
    "source": "mobbin",
@@ -77,6 +77,46 @@ REF_LOAD({
     "call police"
    ],
    "fetched": "2026-12-21"
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Runbuds",
+   "name": "Đếm ngược trước khi gửi khẩn cấp",
+   "url": "https://mobbin.com/screens/2067ec81-1618-4da2-9179-1513ce55aec6",
+   "images": [
+    "img/runbuds-a6a44b-1.jpg"
+   ],
+   "tags": [
+    "countdown",
+    "sos",
+    "cancel"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Runbuds — app chạy bộ: màn đỏ toàn màn đếm ngược số to, chỉ có một nút Cancel"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "inDrive",
+   "name": "Màn SOS gọi 911",
+   "url": "https://mobbin.com/screens/3f075a2f-0493-4d53-a905-00549b8b2fa8",
+   "images": [
+    "img/indrive-8eab38-1.jpg"
+   ],
+   "tags": [
+    "sos",
+    "location",
+    "license plate"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "inDrive — màn SOS: bản đồ vị trí, xe và biển số, địa chỉ hiện tại để đọc cho cảnh sát, nút đỏ Call 911"
+   ]
   }
  ],
  "report": {
@@ -166,7 +206,8 @@ REF_LOAD({
    {
     "name": "Nút gọi to, chuẩn bị trước",
     "items": [
-     1
+     1,
+     4
     ],
     "cells": {
      "Tính năng": {
@@ -221,6 +262,38 @@ REF_LOAD({
       "text": "Nút đỏ Call the police nằm thẳng trong bảng, ảnh không thấy bước xác nhận.",
       "shots": [
        "2:2"
+      ]
+     }
+    }
+   },
+   {
+    "name": "Đếm ngược toàn màn, một nút huỷ",
+    "items": [
+     3
+    ],
+    "cells": {
+     "Tính năng": {
+      "name": "Đếm ngược trước khi gửi",
+      "text": "App chạy bộ Runbuds: số đếm to giữa màn đỏ.",
+      "shots": [
+       "3:1"
+      ]
+     },
+     "Cách tiếp cận người dùng": {
+      "name": "Chỉ một việc",
+      "text": "Màn chỉ có số đếm và **một nút Cancel**, không có gì khác.",
+      "shots": [
+       "3:1"
+      ]
+     },
+     "Logic xử lý": {
+      "name": "Không làm gì thì tự gửi",
+      "text": "Hết đếm là gửi; muốn dừng phải bấm Cancel.",
+      "shots": [
+       "3:1"
+      ],
+      "refs": [
+       1
       ]
      }
     }
@@ -680,6 +753,16 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Không thấy bước sau khi bấm Call the police.",
       "tone": "gap"
+     },
+     "3": {
+      "name": "Màn đỏ, số to, nút Cancel",
+      "text": "App chạy bộ, không phải đặt xe.",
+      "shots": [
+       "3:1"
+      ],
+      "refs": [
+       1
+      ]
      }
     }
    },
@@ -700,6 +783,18 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Không thấy.",
       "tone": "gap"
+     }
+    }
+   },
+   {
+    "name": "Thông tin để đọc cho cảnh sát",
+    "cells": {
+     "1": {
+      "name": "Vị trí, xe, biển số",
+      "text": "Màn SOS hiện bản đồ, **hãng xe + biển số**, địa chỉ hiện tại, nút đỏ Call 911.",
+      "shots": [
+       "4:1"
+      ]
      }
     }
    }
@@ -732,7 +827,7 @@ REF_LOAD({
     "text": "Học ý chống nhầm của Lyft nhưng nhanh hơn: giữ 2 s rồi đếm 3 s có nút Huỷ to (MSG-20).",
     "shots": [
      "0:3",
-     "0:4"
+     "3:1"
     ],
     "refs": [
      1
@@ -772,6 +867,13 @@ REF_LOAD({
      "2:1"
     ],
     "tone": "dont"
+   },
+   {
+    "name": "Màn gọi 113 hiện biển số, địa chỉ",
+    "text": "Trong lúc đếm ngược và khi gọi, hiện vị trí, hãng xe, biển số như inDrive để khách đọc cho 113.",
+    "shots": [
+     "4:1"
+    ]
    }
   ],
   "sources": [
@@ -796,6 +898,6 @@ REF_LOAD({
     "url": "https://www.nngroup.com/articles/bottom-sheet/"
    }
   ],
-  "written": "2026-12-21"
+  "written": "2026-12-22"
  }
 });

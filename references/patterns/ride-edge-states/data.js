@@ -1,7 +1,7 @@
 REF_LOAD({
  "kind": "patterns",
  "slug": "ride-edge-states",
- "title": "Đặt xe: trạng thái ngoại lệ",
+ "title": "Ride edge states",
  "items": [
   {
    "source": "mobbin",
@@ -397,6 +397,126 @@ REF_LOAD({
    "alts": [
     "Tesla Robotaxi — hỏi lại khi huỷ: nói rõ huỷ lúc này không mất phí"
    ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Grab",
+   "name": "Gợi ý thêm loại xe khi tìm",
+   "url": "https://mobbin.com/screens/21d9a2ac-93d8-4cc3-aa28-73f299191509",
+   "images": [
+    "img/grab-fe5f57-1.jpg"
+   ],
+   "tags": [
+    "searching",
+    "ride type",
+    "price"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Grab — đang tìm xe, mời thêm loại xe khác kèm giá và giá gạch, chọn bằng ô tick, nút Add ride type, nhận tài xế nào tới trước"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Uber",
+   "name": "Không có xe (thuê xe)",
+   "url": "https://mobbin.com/screens/7e5469b6-8b70-4d52-8a04-8cd5a32e8391",
+   "images": [
+    "img/uber-d34b5a-1.jpg"
+   ],
+   "tags": [
+    "empty state",
+    "no cars",
+    "retry"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Uber — dịch vụ thuê xe, không phải đặt chuyến: màn trống \"No cars available\", giải thích lý do và một nút Change reservation"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "inDrive",
+   "name": "Tài xế đang chờ, đếm ngược",
+   "url": "https://mobbin.com/screens/d3416393-1176-4464-abbd-73ca5443da58",
+   "images": [
+    "img/indrive-1b8556-1.jpg"
+   ],
+   "tags": [
+    "waiting timer",
+    "driver arrived",
+    "contact driver"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "inDrive — tài xế đã đến, đồng hồ đếm ngược 4:50 kèm câu \"đừng trễ, có thể ảnh hưởng đánh giá\", nút Ok, I'm coming"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Grab",
+   "name": "Thông báo tài xế đã đến, nhắc phí chờ",
+   "url": "https://mobbin.com/screens/0f3caf90-4632-468a-b488-5ea860a97a8b",
+   "images": [
+    "img/grab-83357f-1.jpg"
+   ],
+   "tags": [
+    "push notification",
+    "waiting fee",
+    "driver arrived"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Grab — thông báo đẩy \"tài xế đã đến, ra điểm đón sớm để tránh phí chờ hoặc phí không ra\", thẻ Driver has arrived"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Lyft",
+   "name": "Giải thích phí chờ",
+   "url": "https://mobbin.com/screens/28e8ff8d-89af-4882-b537-0a65f04131dc",
+   "images": [
+    "img/lyft-c119e7-1.jpg"
+   ],
+   "tags": [
+    "waiting fee",
+    "help",
+    "policy"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Lyft — trang giải thích phí chờ: 2 phút miễn phí sau khi tài xế đến, sau đó tính theo phút; xe hạng sang 5 phút; loại chuyến không tính phí"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Lyft",
+   "name": "Live Activity trên màn khoá",
+   "url": "https://mobbin.com/screens/a4e04662-36ad-4819-9bd4-9429320c9d71",
+   "images": [
+    "img/lyft-a9ed18-1.jpg"
+   ],
+   "tags": [
+    "live activity",
+    "lock screen",
+    "driver arrived"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Lyft — màn khoá: thẻ Live Activity \"Driver is here\", \"Leaving in 5 min\", hãng xe và màu, thanh tiến trình xe"
+   ]
   }
  ],
  "report": {
@@ -469,7 +589,9 @@ REF_LOAD({
      9,
      10,
      11,
-     12
+     12,
+     22,
+     23
     ],
     "cells": {
      "Tính năng": {
@@ -509,7 +631,9 @@ REF_LOAD({
      14,
      15,
      16,
-     17
+     17,
+     20,
+     24
     ],
     "cells": {
      "Tính năng": {
@@ -569,7 +693,9 @@ REF_LOAD({
    {
     "name": "Tối giản, chỉ báo điều cần biết",
     "items": [
-     19
+     19,
+     21,
+     25
     ],
     "cells": {
      "Tính năng": {
@@ -997,6 +1123,20 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Không có trong ảnh: cần research thêm.",
       "tone": "gap"
+     },
+     "18": {
+      "name": "Mời thêm loại xe kèm giá",
+      "text": "Lúc đang tìm, Grab mời thêm loại xe khác, **mỗi dòng có giá**, chọn bằng ô tick.",
+      "shots": [
+       "20:1"
+      ]
+     },
+     "21": {
+      "name": "Màn trống một lối ra",
+      "text": "Uber (dịch vụ thuê xe, không phải đặt chuyến): \"No cars available\", một câu lý do, một nút đổi lựa chọn.",
+      "shots": [
+       "21:1"
+      ]
      }
     }
    },
@@ -1061,6 +1201,28 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Không có trong ảnh: cần research thêm.",
       "tone": "gap"
+     },
+     "0": {
+      "name": "Đếm ngược thời gian chờ",
+      "text": "\"Driver is waiting for you\" kèm **đồng hồ 4:50** và nút \"Ok, I'm coming\".",
+      "shots": [
+       "22:1"
+      ]
+     },
+     "18": {
+      "name": "Thông báo nhắc phí chờ",
+      "text": "Thông báo đẩy nhắc ra điểm đón sớm để **tránh phí chờ, phí không ra**.",
+      "shots": [
+       "23:1"
+      ]
+     },
+     "10": {
+      "name": "Trang giải thích luật phí",
+      "text": "2 phút miễn phí sau khi tài xế đến, sau đó tính theo phút; ảnh không thấy đồng hồ trên màn chuyến. Live Activity trên màn khoá ghi \"Driver is here · Leaving in 5 min\".",
+      "shots": [
+       "24:1",
+       "25:1"
+      ]
      }
     }
    }
@@ -1122,6 +1284,31 @@ REF_LOAD({
      "5:1",
      "15:1"
     ]
+   },
+   {
+    "name": "Đồng hồ chờ kèm luật phí",
+    "text": "MSG-17: đếm ngược thời gian miễn phí như inDrive, ghi luôn \"sau đó tính phí\" bằng một câu như Lyft; đổi màu và chữ khi bắt đầu tính phí.",
+    "shots": [
+     "22:1",
+     "24:1"
+    ]
+   },
+   {
+    "name": "Hết giờ: một câu, một lối ra",
+    "text": "MSG-11 vẫn chưa có màn mẫu. Ghép màn trống của Uber với danh sách loại xe kèm giá của Grab: nói không mất phí, cho đặt loại khác ngay.",
+    "shots": [
+     "21:1",
+     "20:1"
+    ],
+    "tone": "gap"
+   },
+   {
+    "name": "Báo trạng thái trên màn khoá",
+    "text": "MSG-14, MSG-17: ngoài thông báo đẩy, cân nhắc thẻ trên màn khoá như Lyft, ghi tài xế đã đến và còn bao lâu trước khi tính phí.",
+    "shots": [
+     "25:1",
+     "23:1"
+    ]
    }
   ],
   "sources": [
@@ -1138,6 +1325,6 @@ REF_LOAD({
     "url": "https://www.nngroup.com/articles/error-message-guidelines/"
    }
   ],
-  "written": "2026-12-21"
+  "written": "2026-12-22"
  }
 });

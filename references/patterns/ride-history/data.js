@@ -1,7 +1,7 @@
 REF_LOAD({
  "kind": "patterns",
  "slug": "ride-history",
- "title": "Đặt xe: lịch sử và báo sự cố",
+ "title": "Ride history",
  "items": [
   {
    "source": "mobbin",
@@ -98,6 +98,127 @@ REF_LOAD({
     "faq"
    ],
    "fetched": "2026-12-21"
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Waymo",
+   "name": "Báo sự cố chuyến đi",
+   "url": "https://mobbin.com/screens/de7db712-3534-4160-bde1-fd8033f24330",
+   "images": [
+    "img/waymo-6e4847-1.jpg"
+   ],
+   "tags": [
+    "report issue",
+    "form",
+    "photo upload",
+    "chips"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Waymo — form \"Tell us everything\": ô mô tả gắn giờ chuyến, chip loại sự cố chọn nhiều, thêm ảnh, link email hỗ trợ và chính sách riêng tư, nút Submit"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Lime",
+   "name": "Báo xe hỏng (xe điện)",
+   "url": "https://mobbin.com/screens/a79e71e9-c9ce-4c2d-95f5-d33ce4bd5378",
+   "images": [
+    "img/lime-d644eb-1.jpg"
+   ],
+   "tags": [
+    "report issue",
+    "chips",
+    "photo upload"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Lime — app xe điện: nhắc gọi cấp cứu nếu bị thương, chip bộ phận đánh số khớp hình xe, ảnh đã chụp, nút Submit"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "7-Eleven",
+   "name": "Form liên hệ hỗ trợ có ảnh",
+   "url": "https://mobbin.com/screens/9b67fa61-6bf1-4e9a-800c-a891aed4ecdc",
+   "images": [
+    "img/7-eleven-b06b11-1.jpg"
+   ],
+   "tags": [
+    "support form",
+    "photo upload",
+    "required"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "7-Eleven — app bán lẻ: ô mô tả, ghi rõ giới hạn 1 ảnh, dung lượng và định dạng, ảnh bắt buộc; nút Submit mờ khi chưa đủ"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Turo",
+   "name": "Đã gửi báo cáo, có mã sự cố",
+   "url": "https://mobbin.com/screens/477085fa-07c9-437f-bd6e-ee091a21f250",
+   "images": [
+    "img/turo-c43cad-1.jpg"
+   ],
+   "tags": [
+    "submitted",
+    "incident number",
+    "next steps"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Turo — app thuê xe: màn \"Thank you\", bước tiếp theo trong 24 giờ, mã sự cố, email và số điện thoại đã lưu, nút Done"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Freenow",
+   "name": "Lịch sử chuyến trống",
+   "url": "https://mobbin.com/screens/10820da9-c948-480a-99a6-bb215b7da67b",
+   "images": [
+    "img/freenow-2fe1cc-1.jpg"
+   ],
+   "tags": [
+    "empty state",
+    "history",
+    "new booking"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Freenow — mục In progress có chuyến hẹn và nút New booking; phần History trống: icon đồng hồ, \"No past trips yet\""
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Lyft",
+   "name": "Lịch sử chuyến trống",
+   "url": "https://mobbin.com/screens/d8dd08b0-9e12-405d-bf20-07790df55606",
+   "images": [
+    "img/lyft-6a03c5-1.jpg"
+   ],
+   "tags": [
+    "empty state",
+    "history",
+    "tabs"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Lyft — tab All, Personal, Business, Family; \"No rides yet\", mời đi chuyến đầu, không có nút hành động"
+   ]
   }
  ],
  "report": {
@@ -240,6 +361,76 @@ REF_LOAD({
       "text": "Đẩy bài hướng dẫn, hỏi **Does this information solve your issue?** trước khi gặp người.",
       "shots": [
        "2:6"
+      ]
+     }
+    }
+   },
+   {
+    "name": "Form báo sự cố một màn, chọn loại bằng chip",
+    "items": [
+     3,
+     4,
+     5,
+     6
+    ],
+    "cells": {
+     "Tính năng": {
+      "name": "Mô tả, loại, ảnh trên một màn",
+      "text": "Waymo: ô mô tả, **chip loại sự cố**, thêm ảnh, nút Submit. Lime (xe điện) đánh số chip khớp hình xe.",
+      "shots": [
+       "3:1",
+       "4:1"
+      ]
+     },
+     "Cách tiếp cận người dùng": {
+      "name": "Nói trước giới hạn ảnh",
+      "text": "7-Eleven (bán lẻ) ghi rõ **tối đa 1 ảnh**, dung lượng, định dạng ngay dưới ô tải ảnh.",
+      "shots": [
+       "5:1"
+      ],
+      "refs": [
+       2
+      ]
+     },
+     "Logic xử lý": {
+      "name": "Gửi xong có mã và bước tiếp",
+      "text": "Turo (thuê xe): màn Thank you có **mã sự cố**, phản hồi trong 24 giờ, nút Done.",
+      "shots": [
+       "6:1"
+      ],
+      "refs": [
+       2
+      ]
+     }
+    }
+   },
+   {
+    "name": "Lịch sử trống, nói chỗ này sẽ có gì",
+    "items": [
+     7,
+     8
+    ],
+    "cells": {
+     "Tính năng": {
+      "name": "Có lối đặt chuyến",
+      "text": "Freenow đặt nút **New booking** ngay trên phần lịch sử trống.",
+      "shots": [
+       "7:1"
+      ]
+     },
+     "Cách tiếp cận người dùng": {
+      "name": "Một câu giải thích",
+      "text": "Lyft: \"No rides yet\", mời đi chuyến đầu; Freenow: \"Your previous trips will be here\".",
+      "shots": [
+       "8:1",
+       "7:1"
+      ]
+     },
+     "Logic xử lý": {
+      "name": "Giữ tab lọc khi trống",
+      "text": "Lyft vẫn hiện các tab All, Personal, Business, Family dù chưa có chuyến.",
+      "shots": [
+       "8:1"
       ]
      }
     }
@@ -724,6 +915,21 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Cần research thêm.",
       "tone": "gap"
+     },
+     "7": {
+      "name": "Icon + câu + nút đặt",
+      "text": "\"No past trips yet\", nút New booking ở trên.",
+      "shots": [
+       "7:1"
+      ],
+      "tone": "do"
+     },
+     "8": {
+      "name": "Chỉ có chữ",
+      "text": "\"No rides yet\", không có nút hành động.",
+      "shots": [
+       "8:1"
+      ]
      }
     }
    },
@@ -765,6 +971,42 @@ REF_LOAD({
       "text": "Support cases > Inbox xem các chat đang mở; không thấy mã ticket.",
       "shots": [
        "2:1"
+      ]
+     },
+     "6": {
+      "name": "Mã sự cố + bước tiếp",
+      "text": "App thuê xe: mã sự cố, hẹn phản hồi 24 giờ, thông tin liên hệ đã lưu.",
+      "shots": [
+       "6:1"
+      ],
+      "refs": [
+       2
+      ]
+     }
+    }
+   },
+   {
+    "name": "Đang điền form sự cố",
+    "cells": {
+     "3": {
+      "name": "Chip chọn nhiều + ảnh",
+      "text": "Ô mô tả gắn giờ chuyến, chip loại, ảnh đã thêm.",
+      "shots": [
+       "3:1"
+      ]
+     },
+     "4": {
+      "name": "Ảnh đã chụp",
+      "text": "Ô ảnh hiện ảnh vừa chụp và nút chụp thêm.",
+      "shots": [
+       "4:1"
+      ]
+     },
+     "5": {
+      "name": "Nút gửi mờ khi thiếu",
+      "text": "Ảnh ghi \"(Required)\", nút Submit mờ.",
+      "shots": [
+       "5:1"
       ]
      }
     }
@@ -822,8 +1064,9 @@ REF_LOAD({
    },
    {
     "name": "Xác nhận có mã ticket",
-    "text": "MSG-32 phải hiện **mã ticket** và chỗ xem lại (như Inbox của Bolt); cả ba app không cho thấy màn này.",
+    "text": "MSG-32 phải hiện **mã yêu cầu**, thời gian phản hồi và chỗ xem lại, như màn Thank you của Turo (app thuê xe) và Inbox của Bolt.",
     "shots": [
+     "6:1",
      "2:1"
     ],
     "refs": [
@@ -836,6 +1079,26 @@ REF_LOAD({
     "shots": [
      "0:4"
     ]
+   },
+   {
+    "name": "Form sự cố một màn theo Waymo",
+    "text": "Chip 5 loại của BR-42 (Sai giá, Quên đồ, An toàn, Thái độ, Khác), ô mô tả có đếm 500 ký tự, ô ảnh ghi rõ **tối đa 3 ảnh**; nút Gửi mờ tới khi chọn loại.",
+    "shots": [
+     "3:1",
+     "5:1"
+    ],
+    "refs": [
+     3
+    ]
+   },
+   {
+    "name": "Lịch sử trống có nút Đặt xe",
+    "text": "SCR-08 trống: một câu \"Chuyến của bạn sẽ hiện ở đây\" và nút Đặt xe, như Freenow.",
+    "shots": [
+     "7:1",
+     "8:1"
+    ],
+    "tone": "do"
    }
   ],
   "sources": [
@@ -860,6 +1123,6 @@ REF_LOAD({
     "url": "https://lawsofux.com/jakobs-law/"
    }
   ],
-  "written": "2026-12-21"
+  "written": "2026-12-22"
  }
 });

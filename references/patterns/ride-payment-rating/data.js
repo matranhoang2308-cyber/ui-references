@@ -1,7 +1,7 @@
 REF_LOAD({
  "kind": "patterns",
  "slug": "ride-payment-rating",
- "title": "Đặt xe: thanh toán và đánh giá",
+ "title": "Ride payment rating",
  "items": [
   {
    "source": "mobbin",
@@ -102,6 +102,86 @@ REF_LOAD({
     "price-breakdown"
    ],
    "fetched": "2026-12-21"
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Zomato",
+   "name": "Thanh toán lỗi, thử lại",
+   "url": "https://mobbin.com/screens/2225c0f4-21e4-4ebb-a71f-1cf8aa070700",
+   "images": [
+    "img/zomato-57d08b-1.jpg"
+   ],
+   "tags": [
+    "payment failed",
+    "retry",
+    "refund"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Zomato — app giao đồ ăn: bảng \"Payment of ₹0.90 failed\", nói rõ nếu đã trừ tiền sẽ hoàn trong 24 giờ, nút Retry payment và Try another payment method"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "GoPay",
+   "name": "Thanh toán lỗi, chưa trừ tiền",
+   "url": "https://mobbin.com/screens/bfe3c74e-626b-45e9-809c-e67594c1a7d6",
+   "images": [
+    "img/gopay-c04b14-1.jpg"
+   ],
+   "tags": [
+    "payment failed",
+    "reassurance"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "GoPay — app ví: màn \"Payment failed\", câu trấn an \"ví chưa bị trừ tiền, thử lại sau\", nút Go back và Help"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Lyft",
+   "name": "Giá chốt và thanh toán dự phòng",
+   "url": "https://mobbin.com/screens/cd1c58d1-0fdf-409c-8d3e-93b49e60d83f",
+   "images": [
+    "img/lyft-97560c-1.jpg"
+   ],
+   "tags": [
+    "payment",
+    "fare",
+    "waiting fee",
+    "backup payment"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Lyft — trong chuyến: giá chốt $10.87, nói nếu thanh toán lỗi sẽ thử phương thức dự phòng, ghi luôn luật phí chờ sau 2 phút"
+   ]
+  },
+  {
+   "source": "mobbin",
+   "type": "screen",
+   "platform": "ios",
+   "owner": "Careem",
+   "name": "Chấm 4 sao, hỏi điều cần cải thiện",
+   "url": "https://mobbin.com/screens/9e44d861-25cb-45ae-93e8-38a44a0d4fda",
+   "images": [
+    "img/careem-5ef8fa-1.jpg"
+   ],
+   "tags": [
+    "rating",
+    "low rating",
+    "reasons"
+   ],
+   "fetched": "2026-12-22",
+   "alts": [
+    "Careem — chấm 4 sao thì hiện \"What can be improved?\" với 6 dòng lý do có mũi tên: lái nguy hiểm, điểm đón trả, xe, thái độ, chỉ đường, thanh toán"
+   ]
   }
  ],
  "report": {
@@ -235,7 +315,8 @@ REF_LOAD({
    {
     "name": "Một màn gọn: giá, tip, sao, có bỏ qua",
     "items": [
-     2
+     2,
+     6
     ],
     "cells": {
      "Tính năng": {
@@ -257,6 +338,38 @@ REF_LOAD({
       "text": "4 sao hiện \"Could be better\" với lý do chê.",
       "shots": [
        "2:2"
+      ]
+     }
+    }
+   },
+   {
+    "name": "Thanh toán lỗi: trấn an rồi cho lối ra",
+    "items": [
+     3,
+     4,
+     5
+    ],
+    "cells": {
+     "Tính năng": {
+      "name": "Thử lại hoặc đổi cách trả",
+      "text": "Zomato có **Retry payment** và **Try another payment method** ngay trong bảng lỗi.",
+      "shots": [
+       "3:1"
+      ]
+     },
+     "Cách tiếp cận người dùng": {
+      "name": "Nói tiền đã trừ hay chưa",
+      "text": "GoPay: \"ví **chưa bị trừ tiền**\"; Zomato: nếu đã trừ sẽ **hoàn trong 24 giờ**.",
+      "shots": [
+       "4:1",
+       "3:1"
+      ]
+     },
+     "Logic xử lý": {
+      "name": "Tự thử phương thức dự phòng",
+      "text": "Lyft nói trước: thanh toán lỗi thì **tự thử phương thức dự phòng**.",
+      "shots": [
+       "5:1"
       ]
      }
     }
@@ -809,6 +922,13 @@ REF_LOAD({
       "shots": [
        "2:2"
       ]
+     },
+     "6": {
+      "name": "Dòng lý do có mũi tên",
+      "text": "Careem 4 sao: \"What can be improved?\" với 6 dòng lý do, mỗi dòng mở tiếp.",
+      "shots": [
+       "6:1"
+      ]
      }
     }
    },
@@ -829,6 +949,27 @@ REF_LOAD({
       "name": "Không có trong ảnh",
       "text": "Không có trong ảnh: cần research thêm.",
       "tone": "gap"
+     },
+     "3": {
+      "name": "Bảng lỗi 2 nút",
+      "text": "App giao đồ ăn: số tiền lỗi, câu hoàn tiền, Thử lại và Đổi cách trả.",
+      "shots": [
+       "3:1"
+      ]
+     },
+     "4": {
+      "name": "Màn lỗi trấn an",
+      "text": "App ví: báo chưa trừ tiền, nút Quay lại và Trợ giúp.",
+      "shots": [
+       "4:1"
+      ]
+     },
+     "5": {
+      "name": "Báo trước có dự phòng",
+      "text": "Ghi ngay trong chuyến, không thấy màn lỗi.",
+      "shots": [
+       "5:1"
+      ]
      }
     }
    },
@@ -897,6 +1038,21 @@ REF_LOAD({
      "2": {
       "name": "Không có trong ảnh",
       "text": "Không có trong ảnh: cần research thêm.",
+      "tone": "gap"
+     }
+    }
+   },
+   {
+    "name": "Chấm từ 3 sao trở xuống",
+    "cells": {
+     "2": {
+      "name": "Không có trong ảnh",
+      "text": "Chỉ thấy 4 sao.",
+      "tone": "gap"
+     },
+     "6": {
+      "name": "Không có trong ảnh",
+      "text": "Chỉ thấy 4 sao; không thấy có bắt buộc chọn lý do không.",
       "tone": "gap"
      }
     }
@@ -973,10 +1129,25 @@ REF_LOAD({
     ]
    },
    {
-    "name": "Tự thiết kế màn thanh toán lỗi",
-    "text": "Báo lỗi bằng lời dễ hiểu, nêu nguyên nhân, cho nút \"Trả tiền mặt\" hoặc thử lại.",
+    "name": "Màn ví lỗi nói rõ tiền",
+    "text": "MSG-26: nói ví đã trừ hay chưa (GoPay), số tiền phải trả, nút chính \"Trả tiền mặt\", nút phụ Thử lại (Zomato). Chưa app đặt xe nào có màn đổi sang tiền mặt.",
     "refs": [
      5
+    ],
+    "shots": [
+     "4:1",
+     "3:1"
+    ]
+   },
+   {
+    "name": "Lý do chê nói theo nhóm",
+    "text": "Nhánh ≤ 3 sao (BR-39): danh sách lý do theo nhóm như Careem (lái xe, điểm đón trả, xe, thái độ, chỉ đường, thanh toán), nút Gửi mờ tới khi chọn ít nhất 1.",
+    "shots": [
+     "6:1",
+     "2:2"
+    ],
+    "refs": [
+     2
     ]
    }
   ],
@@ -1006,6 +1177,6 @@ REF_LOAD({
     "url": "https://lawsofux.com/peak-end-rule/"
    }
   ],
-  "written": "2026-12-21"
+  "written": "2026-12-22"
  }
 });

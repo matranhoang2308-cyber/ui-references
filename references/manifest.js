@@ -97,26 +97,38 @@ MANIFEST = [
  },
  {
   "kind": "patterns",
+  "slug": "ride-chat",
+  "title": "Đặt xe: nhắn tin với tài xế",
+  "count": 5
+ },
+ {
+  "kind": "patterns",
   "slug": "ride-edge-states",
-  "title": "Đặt xe: trạng thái ngoại lệ",
-  "count": 20
+  "title": "Ride edge states",
+  "count": 26
  },
  {
   "kind": "patterns",
   "slug": "ride-history",
-  "title": "Đặt xe: lịch sử và báo sự cố",
-  "count": 3
+  "title": "Ride history",
+  "count": 9
  },
  {
   "kind": "patterns",
   "slug": "ride-payment-rating",
-  "title": "Đặt xe: thanh toán và đánh giá",
-  "count": 3
+  "title": "Ride payment rating",
+  "count": 7
  },
  {
   "kind": "patterns",
   "slug": "ride-safety",
-  "title": "Đặt xe: an toàn và SOS",
+  "title": "Ride safety",
+  "count": 5
+ },
+ {
+  "kind": "patterns",
+  "slug": "ride-share-trip",
+  "title": "Đặt xe: trang xem hành trình",
   "count": 3
  }
 ];
